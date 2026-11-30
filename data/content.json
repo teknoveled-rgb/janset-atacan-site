@@ -51,7 +51,7 @@
       {
         "id": "all",
         "type": "all",
-        "visible": true,
+        "visible": false,
         "title": "All work"
       }
     ]
