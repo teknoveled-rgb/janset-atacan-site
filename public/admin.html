@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Janset Atacan</title>
+  <base href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f1efe9; --paper-2:#e8e5dd; --ink:#141414; --mute:#7a766d; --line:#d6d2c8; --accent:#e0532c; --ok:#3d7a4a;
+      --sans:"Inter Tight",Helvetica,Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+    * { box-sizing:border-box; margin:0; padding:0 }
+    body { background:var(--paper); color:var(--ink); font:15px/1.45 var(--sans); }
+    button, input, select, textarea { font:inherit; color:inherit; }
+    button { cursor:pointer; background:none; border:0 }
+    a { color:inherit }
+    .label { font:11px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--mute) }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 24px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper); z-index:5 }
+    header h1 { font-size:18px; font-weight:600; letter-spacing:-.02em }
+    .tabs { display:flex; gap:4px }
+    .tabs button { padding:8px 14px; border-radius:999px; }
+    .tabs button.on { background:var(--ink); color:var(--paper) }
+    .btn { border:1px solid var(--ink); border-radius:999px; padding:8px 16px; font-size:14px; background:var(--paper) }
+    .btn.dark { background:var(--ink); color:var(--paper) }
+    .btn.warn { border-color:var(--accent); color:var(--accent) }
+    .btn:hover { opacity:.8 }
+    main { padding:24px }
+    .panel { display:none } .panel.on { display:block }
+    .bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px }
+    input[type=text], input[type=url], input[type=date], select, textarea { border:1px solid var(--line); background:#fbfaf7; border-radius:6px; padding:8px 10px; width:100%; outline:none }
+    input:focus, select:focus, textarea:focus { border-color:var(--ink) }
+    .bar input, .bar select { width:auto; min-width:180px }
+    table { width:100%; border-collapse:collapse; background:#fbfaf7; border:1px solid var(--line) }
+    th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px }
+    th { font:11px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--mute); background:var(--paper-2); position:sticky; top:65px }
+    tr.row:hover td { background:#f4f2ec; cursor:pointer }
+    td.tags span { display:inline-block; font:11px var(--mono); border:1px solid var(--line); border-radius:999px; padding:1px 7px; margin:0 4px 3px 0 }
+    .star { font-size:18px; color:var(--line) } .star.on { color:var(--accent) }
+    .drawer { position:fixed; top:0; right:0; bottom:0; width:min(620px,100vw); background:var(--paper); border-left:1px solid var(--ink); transform:translateX(100%); transition:transform .45s cubic-bezier(.22,1,.36,1); z-index:20; display:flex; flex-direction:column }
+    .drawer.on { transform:none }
+    .drawer .hd { display:flex; justify-content:space-between; align-items:center; padding:16px 22px; border-bottom:1px solid var(--line) }
+    .drawer form { overflow:auto; padding:20px 22px; display:grid; gap:14px; flex:1 }
+    .drawer .ft { display:flex; gap:10px; justify-content:space-between; padding:14px 22px; border-top:1px solid var(--line) }
+    .f { display:grid; gap:6px } .two { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    .checks { display:flex; flex-wrap:wrap; gap:6px }
+    .checks label { border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:13px; cursor:pointer; user-select:none }
+    .checks input { display:none }
+    .checks label:has(input:checked) { background:var(--ink); color:var(--paper); border-color:var(--ink) }
+    .preview { border:1px dashed var(--line); border-radius:6px; min-height:60px; display:grid; place-items:center; overflow:hidden; background:#fbfaf7 }
+    .preview img { max-height:180px } .preview iframe { width:100%; aspect-ratio:16/9; border:0 }
+    .hint { font-size:12px; color:var(--mute) }
+    .cards { display:grid; gap:10px; max-width:900px }
+    .item { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; background:#fbfaf7; border:1px solid var(--line); border-radius:8px; padding:12px 14px }
+    .item .ord { display:flex; flex-direction:column } .item .ord button { line-height:1; padding:2px 6px }
+    .item .grid { display:grid; grid-template-columns:1.2fr 1fr 2fr auto; gap:10px; align-items:center }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,120px); background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:999px; transition:transform .4s cubic-bezier(.22,1,.36,1); z-index:30 }
+    .toast.on { transform:translate(-50%,0) }
+    h2 { font-size:28px; letter-spacing:-.03em; font-weight:500; margin:6px 0 4px }
+    .sub { color:var(--mute); margin-bottom:18px; max-width:70ch }
+    .stats { display:flex; gap:24px; flex-wrap:wrap; margin-bottom:18px }
+    .stats div { display:flex; flex-direction:column } .stats b { font-size:26px; font-weight:500; letter-spacing:-.03em }
+    .login { position:fixed; inset:0; background:var(--paper); z-index:40; display:none; place-items:center; padding:24px }
+    .login.on { display:grid }
+    .login form { width:min(460px,100%); display:grid; gap:12px }
+    .login input[type=password] { border:1px solid var(--line); background:#fbfaf7; border-radius:6px; padding:10px 12px; width:100%; font-family:var(--mono); font-size:13px }
+    .pub { position:fixed; left:50%; bottom:70px; transform:translate(-50%,160px); background:#fbfaf7; border:1px solid var(--ink); padding:10px 16px; border-radius:999px; font-size:13px; transition:transform .4s cubic-bezier(.22,1,.36,1); z-index:30; white-space:nowrap }
+    .pub.on { transform:translate(-50%,0) }
+    .pub a { text-decoration:underline }
+    body.gh #logout { display:inline-block !important }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Janset Atacan · Admin</h1>
+    <nav class="tabs">
+      <button data-tab="works" class="on">İşler</button>
+      <button data-tab="cats">Kategoriler</button>
+      <button data-tab="home">Ana sayfa</button>
+      <button data-tab="site">Site bilgileri</button>
+    </nav>
+    <div style="display:flex;gap:8px"><a class="btn" href="./" target="_blank">Siteyi aç ↗</a><button class="btn" id="logout" style="display:none">Çıkış</button></div>
+  </header>
+  <main>
+    <section class="panel on" id="p-works">
+      <div class="stats" id="stats"></div>
+      <div class="bar">
+        <button class="btn dark" id="new">+ Yeni iş</button>
+        <input type="text" id="q" placeholder="Ara…">
+        <select id="fc"><option value="">Tüm kategoriler</option></select>
+        <select id="fo"><option value="">Tüm kurumlar</option></select>
+        <label class="label"><input type="checkbox" id="ff"> Yalnız öne çıkanlar</label>
+        <span class="label" id="cnt"></span>
+      </div>
+      <table><thead><tr><th style="width:40px">★</th><th style="width:112px">Tarih</th><th>Başlık</th><th style="width:150px">Kurum</th><th style="width:300px">Kategoriler</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+
+    <section class="panel" id="p-cats">
+      <h2>Kategoriler</h2>
+      <p class="sub">"Biçim" kategorileri ana sayfada kendi renkli panosu olarak, bu sıradaki gibi görünür. "Konu" kategorileri All work sayfasında filtre olur. Site İngilizce olduğu için kategori adlarını İngilizce yazın. Bir iş birden fazla kategoriye girebilir. Sırayı oklarla değiştirin.</p>
+      <div class="bar"><button class="btn dark" id="newcat">+ Yeni kategori</button></div>
+      <div class="cards" id="cats"></div>
+    </section>
+
+    <section class="panel" id="p-home">
+      <h2>Ana sayfa</h2>
+      <p class="sub">Bölümlerin sırasını, görünürlüğünü ve başlıklarını buradan yönetin. "Seçilmiş işler" bölümüne iş eklemek için İşler sekmesinde yıldızı işaretleyin.</p>
+      <div class="cards" id="sections"></div>
+      <div class="bar" style="margin-top:16px"><button class="btn dark" id="savehome">Ana sayfayı kaydet</button></div>
+    </section>
+
+    <section class="panel" id="p-site">
+      <h2>Site bilgileri</h2>
+      <p class="sub">Ad, unvan, giriş metni, biyografi ve bağlantılar.</p>
+      <form id="siteform" class="cards" style="gap:14px"></form>
+      <div class="bar" style="margin-top:16px"><button class="btn dark" id="savesite">Kaydet</button></div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer">
+    <div class="hd"><b id="dtitle">İş</b><button class="btn" id="close">Kapat</button></div>
+    <form id="wf"></form>
+    <div class="ft"><button class="btn warn" id="del">Sil</button><div style="display:flex;gap:8px"><a class="btn" id="view" target="_blank">Sayfayı gör ↗</a><button class="btn dark" id="save">Kaydet</button></div></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <div class="pub" id="pub"></div>
+  <div class="login" id="login">
+    <form id="loginform">
+      <h2>Admin girişi</h2>
+      <p class="sub">Bu panel içeriği doğrudan GitHub'daki site reposuna kaydeder. Giriş için yalnızca bu repoya yazma izni olan bir GitHub erişim anahtarı gerekir.</p>
+      <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" required>
+      <label class="label"><input type="checkbox" id="remember"> Bu tarayıcıda hatırla</label>
+      <button class="btn dark" type="submit">Giriş</button>
+      <p class="hint" id="loginmsg"></p>
+      <details class="hint"><summary>Anahtar nasıl alınır?</summary>
+        <ol style="margin:8px 0 0 18px;display:grid;gap:4px">
+          <li>GitHub'da Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+          <li>Repository access: <b>Only select repositories</b> → bu sitenin reposu.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Başka izin gerekmez.</li>
+          <li>Oluşan anahtarı buraya yapıştırın. Anahtar yalnızca bu tarayıcıda durur.</li>
+        </ol></details>
+    </form>
+  </div>
+  <script src="admin-store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

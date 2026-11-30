@@ -1,0 +1,49 @@
+# Her push'ta (admin kayıtları dahil) siteyi derleyip GitHub Pages'e yayınlar.
+name: Yayınla
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Görsel önbelleği
+        uses: actions/cache@v4
+        with:
+          path: .img-cache
+          key: img-${{ hashFiles('data/content.json', 'uploads/**') }}
+          restore-keys: img-
+      - run: npm install --no-audit --no-fund
+      - name: Derle
+        run: node scripts/build.mjs
+        env:
+          SITE_BASE: ${{ vars.SITE_BASE || format('/{0}/', github.event.repository.name) }}
+          SITE_NOINDEX: ${{ vars.SITE_NOINDEX || '1' }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All work · Janset Atacan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <base href="/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="common.js"></script>
+  <script>
+  (async () => {
+    const { route, pic, smooth, esc, date, load, catMap, formatOf, rise, watch, onScrollClass, nav, footer } = JA;
+    const data = await load();
+    const { categories, works } = data;
+    const cm = catMap(data);
+    const formats = categories.filter(c => c.group === 'format'), topics = categories.filter(c => c.group !== 'format');
+    const count = id => works.filter(w => w.categories?.includes(id)).length;
+    const outlets = [...new Set(works.map(w => w.outlet))].sort((a, b) => works.filter(w => w.outlet === b).length - works.filter(w => w.outlet === a).length);
+    const chips = (list, k) => list.map(c => `<button class="chip" data-k="${k}" data-v="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+
+    document.getElementById('app').innerHTML = nav(data, 'work') + `
+      <header class="pagehead watch"><h1 id="h">${rise('All work')}</h1></header>
+      <div class="filters fade">
+        <div class="grp"><span class="label">Format</span>${chips(formats, 'f')}</div>
+        <div class="grp"><span class="label">Topic</span>${chips(topics, 't')}</div>
+        <div class="grp"><span class="label">Find</span>
+          <select class="field" id="o"><option value="">All outlets</option>${outlets.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>
+          <input class="field" id="q" placeholder="Search titles, people, topics"></div>
+      </div>
+      <ul class="list" id="list"></ul>
+      <button class="more" id="more">Load more</button>` + footer(data.site);
+
+    const state = { f: null, t: null, o: null, q: '', n: 40 };
+    const m = route().match(/^category\/([^/]+)/);
+    if (m) { const c = categories.find(c => c.slug === decodeURIComponent(m[1])); if (c) state[c.group === 'format' ? 'f' : 't'] = c.id; }
+    const listEl = document.getElementById('list');
+    function render() {
+      const q = state.q.toLocaleLowerCase('tr');
+      const rows = works.filter(w => (!state.f || w.categories?.includes(state.f)) && (!state.t || w.categories?.includes(state.t)) && (!state.o || w.outlet === state.o) &&
+        (!q || (w.title + ' ' + w.excerpt + ' ' + w.outlet + ' ' + (w.description || '')).toLocaleLowerCase('tr').includes(q)));
+      const active = cm[state.f] || cm[state.t];
+      document.getElementById('h').innerHTML = rise(active ? esc(active.name) : 'All work');
+      document.getElementById('h').parentElement.classList.add('in');
+      document.title = `${active ? active.name : 'All work'} · ${data.site.name}`;
+      listEl.innerHTML = rows.slice(0, state.n).map((w, i) => `<li class="enter" style="animation-delay:${Math.min(i, 14) * 0.03}s"><a href="work/${esc(w.slug)}">
+        <span class="label">${date(w.date) || '—'}</span><span class="tt">${esc(w.title)}</span>
+        <span class="label">${esc(w.outlet)}</span><span class="label">${esc(formatOf(w, cm)?.name || '')}</span><span class="arrow">→</span></a></li>`).join('');
+      document.getElementById('more').style.display = rows.length > state.n ? '' : 'none';
+      document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', state[b.dataset.k] === b.dataset.v));
+      const c = cm[state.f] || cm[state.t];
+      history.replaceState(null, '', c ? `category/${c.slug}` : 'work');
+    }
+    document.querySelector('.filters').addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      state[b.dataset.k] = state[b.dataset.k] === b.dataset.v ? null : b.dataset.v; state.n = 40; render();
+    });
+    document.getElementById('o').onchange = e => { state.o = e.target.value || null; state.n = 40; render(); };
+    document.getElementById('q').oninput = e => { state.q = e.target.value; state.n = 40; render(); };
+    document.getElementById('more').onclick = () => { state.n += 40; render(); };
+    render(); watch(); smooth(); onScrollClass();
+  })();
+  </script>
+</body>
+</html>

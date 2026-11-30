@@ -1,0 +1,12 @@
+# yalnızca bilgisayarda kalanlar
+node_modules/
+_site/
+.img-cache/
+data/raw/
+data/backups/
+data/img-cache/
+data/content.json.tmp
+tools/
+php/
+ENVANTER.md
+.DS_Store

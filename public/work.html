@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janset Atacan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <base href="/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="common.js"></script>
+  <script>
+  (async () => {
+    const { route, pic, smooth, esc, date, load, img, cover, catMap, formatOf, rise, watch, onScrollClass, nav, footer, embedHTML } = JA;
+    const data = await load();
+    const cm = catMap(data);
+    const works = data.works;
+    const slug = route().split('/')[1] || '';
+    const i = works.findIndex(w => w.slug === slug), w = works[i];
+    const app = document.getElementById('app');
+    if (!w) { app.innerHTML = nav(data) + `<div class="work-hero"><h1>Not found.</h1><a class="cta" href="work">All work →</a></div>` + footer(data.site); return; }
+    document.title = `${w.title} · ${data.site.name}`;
+    const f = formatOf(w, cm);
+    const cats = (w.categories || []).map(id => cm[id]).filter(Boolean);
+    const c = cover(w);
+    const media = w.embed ? embedHTML(w.embed) : c ? pic(c, 1600, true) : `<div class="ph">${esc(w.outlet)}</div>`;
+    const next = works[(i + 1) % works.length];
+    const label = w.embed?.type === 'youtube' ? 'Watch on YouTube' : w.embed?.type === 'instagram' ? 'View on Instagram' : `Read on ${w.outlet}`;
+    const links = g => cats.filter(x => (g === 'format') === (x.group === 'format')).map(x => `<a href="category/${esc(x.slug)}">${esc(x.name)}</a>`).join(', ') || '—';
+    const titleTr = w.lang !== 'en' && /[ğışçöüİĞŞÇÖÜ]/.test(w.title + (w.excerpt || ''));
+
+    app.innerHTML = nav(data) + `
+      <header class="work-hero watch">
+        <a class="back label" href="${f ? `category/${esc(f.slug)}` : 'work'}">← ${esc(f?.name || 'All work')}</a>
+        <div class="label fade" style="margin-bottom:14px">${esc(w.outlet)}${w.section ? ' · ' + esc(w.section) : ''}</div>
+        <h1>${rise(esc(w.title))}</h1>
+      </header>
+      <div class="work-meta fade">
+        <div><span class="label">Outlet</span>${esc(w.outlet)}</div>
+        <div><span class="label">Date</span>${date(w.date, true) || '—'}</div>
+        <div><span class="label">Format</span><span>${links('format')}</span></div>
+        <div><span class="label">Topic</span><span>${links('topic')}</span></div>
+        <div><span class="label">Role</span>${esc(w.role) || 'Writer'}</div>
+      </div>
+      <div class="work-body">
+        <div class="media fade">${media}</div>
+        <div class="text fade">
+          ${titleTr ? `<div class="label lang">Published in Turkish</div>` : ''}
+          ${w.description ? (w.description).split(/\n+/).map((p, k) => `<p class="${k ? '' : 'lead'}">${esc(p)}</p>`).join('') : w.excerpt ? `<p class="lead">${esc(w.excerpt)}</p>` : ''}
+          ${w.description && w.excerpt ? `<p>${esc(w.excerpt)}</p>` : ''}
+          ${w.url ? `<a class="cta" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(label)} <span>↗</span></a>` : ''}
+        </div>
+      </div>
+      <a class="nextwork" href="work/${esc(next.slug)}"><div class="label" style="margin-bottom:12px">Next · ${esc(next.outlet)}</div><div class="t">${esc(next.title)} →</div></a>
+    ` + footer(data.site);
+    watch(); smooth(); onScrollClass();
+  })();
+  </script>
+</body>
+</html>
