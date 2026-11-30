@@ -84,7 +84,7 @@ html.lenis, html.lenis body { height: auto; }
 .about .lede { grid-column: 1 / span 7; font-size: clamp(28px, 3.5vw, 52px); line-height: 1.08; letter-spacing: -.03em; font-weight: 400; }
 .about .lede em { font-family: var(--serif); font-style: italic; letter-spacing: -.01em; }
 .about .bio { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 1em; font-size: 16.5px; color: #34322e; padding-top: .5em; }
-.about .facts { grid-column: 1 / span 12; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(40px, 6vw, 88px); border-top: 1px solid var(--ink); padding-top: 22px; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.22; letter-spacing: -.015em; }
+.about .facts { grid-column: 1 / span 12; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: clamp(40px, 6vw, 88px); border-top: 1px solid var(--ink); padding-top: 22px; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.22; letter-spacing: -.015em; }
 .about .facts > div { display: flex; flex-direction: column; gap: 12px; }
 .about .facts .label { font-size: 12px; letter-spacing: .08em; }
 .about .facts a { border-bottom: 1px solid var(--line); }
