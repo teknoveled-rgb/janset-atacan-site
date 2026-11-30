@@ -35,7 +35,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /* ---------- giriş animasyonları ---------- */
-.rise { overflow: hidden; display: block; }
+.rise { overflow: hidden; display: block; padding-bottom: .16em; margin-bottom: -.16em; }
 .rise > span { display: block; transform: translateY(110%); transition: transform 1.1s var(--ease); }
 .in .rise > span, .rise.in > span { transform: none; }
 .fade { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -140,6 +140,10 @@ html.lenis, html.lenis body { height: auto; }
   .panel .foot { grid-template-columns: 1fr; }
   .panel h2 { letter-spacing: .06em; }
 }
+
+/* pano tam oturduktan sonra bir süre yerinde kalır, sonraki ondan sonra üstüne çıkar */
+.dwell { height: 55svh; pointer-events: none; }
+@media (max-width: 760px) { .dwell { display: none; } }
 
 /* ---------- tüm işler bandı ---------- */
 .allwork { position: relative; z-index: 2; background: var(--ink); color: var(--paper); padding: clamp(60px, 9vw, 120px) var(--gutter); }

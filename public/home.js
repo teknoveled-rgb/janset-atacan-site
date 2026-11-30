@@ -41,7 +41,7 @@
       </section>`;
     },
 
-    panels: () => `<div class="panels">${formats.map((f, n) => panel(f, n)).join('')}</div>`,
+    panels: () => `<div class="panels">${formats.map((f, n) => panel(f, n) + (n < formats.length - 1 ? '<div class="dwell" aria-hidden="true"></div>' : '')).join('')}</div>`,
 
     all: s => `<section class="allwork watch">
       <a class="big" href="work">${rise(`${esc(s.title || 'All work')} <span class="serif">in one place</span>`)}<i>→</i></a>

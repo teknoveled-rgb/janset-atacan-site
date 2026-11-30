@@ -77,7 +77,7 @@ window.JA = (() => {
   let lenis = null;
   function smooth() {
     if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-    lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.8, smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href*="#"]'); if (!a) return;
