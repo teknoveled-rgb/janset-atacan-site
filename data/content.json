@@ -1811,6 +1811,49 @@
       "id": "w065"
     },
     {
+      "id": "wo-kafa-115-ov",
+      "slug": "turk-siirinin-fedaisi-110-yasinda",
+      "title": "Türk Şiirinin Fedaisi 110 Yaşında",
+      "outlet": "KAFA",
+      "date": "2024-04",
+      "role": "Writer",
+      "section": "Orhan Veli · cover story issue",
+      "lang": "tr",
+      "categories": [
+        "basili",
+        "edebiyat"
+      ],
+      "url": "https://www.kafadergi.com/arsiv",
+      "image": "uploads/kafa-115-nisan-2024.jpg",
+      "embed": null,
+      "featured": true,
+      "excerpt": "A portrait of Orhan Veli on his 110th birthday, in KAFA's April 2024 issue (no. 115).",
+      "description": "For KAFA's April 2024 issue (no. 115), whose cover marked Orhan Veli's 110th birthday, Janset wrote \"Türk Şiirinin Fedaisi 110 Yaşında\" (The Devotee of Turkish Poetry Turns 110), a portrait of the poet.\n\nAbout Orhan Veli: Orhan Veli Kanık (1914–1950) was a poet who, with Oktay Rifat and Melih Cevdet Anday, founded the Garip movement and brought everyday speech and ordinary lives into Turkish poetry.",
+      "source": "kafadergi.com/arsiv"
+    },
+    {
+      "id": "wo-kafa-115-eci",
+      "slug": "kafa-sayi-115-emir-can-igrek",
+      "title": "KAFA · Sayı 115 · Emir Can İğrek",
+      "outlet": "KAFA",
+      "date": "2024-04",
+      "role": "Interviewer, Müzik Kafası",
+      "section": "Müzik Kafası",
+      "lang": "tr",
+      "categories": [
+        "basili",
+        "muzik",
+        "roportaj"
+      ],
+      "url": "https://www.kafadergi.com/arsiv",
+      "image": "uploads/kafa-115-nisan-2024.jpg",
+      "embed": null,
+      "featured": false,
+      "excerpt": "A questionnaire with Emir Can İğrek for Müzik Kafası, in KAFA's April 2024 issue (no. 115).",
+      "description": "A questionnaire-style interview with the musician Emir Can İğrek, done for Janset's Müzik Kafası pages in KAFA's April 2024 issue (no. 115).",
+      "source": "kafadergi.com/arsiv"
+    },
+    {
       "title": "Televizyon dizilerinde kadın temsili problemi: ‘‘Sevim koş, feminist geldi!’’",
       "outlet": "Dadanizm",
       "date": "2024-03-09",
