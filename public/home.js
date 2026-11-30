@@ -8,9 +8,11 @@
   const inCat = id => works.filter(w => w.categories?.includes(id));
   const app = document.getElementById('app');
 
+  // panoya girecek işler: önce seçilmiş ve görselli olanlar seçilir, sonra tarihe göre (yeniden eskiye) dizilir
+  const byDate = (a, b) => (b.date || '0').localeCompare(a.date || '0');
   const pick = (id, n) => inCat(id)
     .map((w, i) => ({ w, s: (w.featured ? 2 : 0) + (cover(w) || w.embed ? 1 : 0), i }))
-    .sort((a, b) => b.s - a.s || a.i - b.i).slice(0, n).map(x => x.w);
+    .sort((a, b) => b.s - a.s || a.i - b.i).slice(0, n).map(x => x.w).sort(byDate);
 
   const S = {
     hero: () => {
@@ -59,7 +61,7 @@
 
   function panel(f, n) {
     const kind = f.id === 'sosyal' ? 'post' : (f.id === 'dijital' || f.id === 'bulten') ? 'text' : 'image';
-    const list = pick(f.id, kind === 'post' ? 6 : 10);
+    const list = pick(f.id, f.id === 'basili' ? Infinity : kind === 'post' ? 6 : 12);
     const ratios = ['4/3', '3/4', '16/10', '1/1'];
     const cards = list.map((w, i) => {
       const c = cover(w), href = `work/${esc(w.slug)}`, st = `style="--i:${i}"`;
