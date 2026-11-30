@@ -103,7 +103,8 @@ function openWork(w) {
       <div class="f"><span class="label">Tarih</span><input type="date" name="date" value="${esc(v.date && v.date.length === 10 ? v.date : '')}"></div>
     </div>
     <div class="two">
-      <div class="f"><span class="label">Rol</span><input type="text" name="role" value="${esc(v.role)}" placeholder="Yazar, yapımcı, sunucu…"></div>
+      <div class="f"><span class="label">Rol</span><input type="text" name="role" value="${esc(v.role)}" placeholder="Writer, producer, presenter…"></div>
+      <div class="f"><span class="label">Dergi sayısı (KAFA vb.)</span><input type="text" name="issue" value="${esc(v.issue || '')}" placeholder="örn. 121"></div>
       <div class="f"><span class="label">Dil</span><select name="lang"><option value="tr" ${v.lang === 'tr' ? 'selected' : ''}>Türkçe</option><option value="en" ${v.lang === 'en' ? 'selected' : ''}>İngilizce</option></select></div>
     </div>
     <div class="f"><span class="label">Biçim</span><div class="checks">${group('format')}</div></div>
@@ -139,7 +140,7 @@ $('#save').onclick = async () => {
   const body = {
     title: f.get('title').trim(), outlet: f.get('outlet').trim(), date: f.get('date') || current?.date || '', role: f.get('role').trim(),
     lang: f.get('lang'), url: f.get('url').trim(), image: f.get('image').trim(), excerpt: f.get('excerpt').trim(),
-    description: f.get('description').trim(), categories: f.getAll('cat'), featured: !!f.get('featured'), embed: parseEmbed(f.get('embed')),
+    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, categories: f.getAll('cat'), featured: !!f.get('featured'), embed: parseEmbed(f.get('embed')),
   };
   if (!body.image && body.embed?.type === 'youtube') body.image = `https://i.ytimg.com/vi/${body.embed.id}/hqdefault.jpg`;
   try {

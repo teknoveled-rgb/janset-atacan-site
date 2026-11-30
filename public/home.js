@@ -47,6 +47,16 @@
     </section>`,
   };
 
+  // KAFA sayıları: başlık "KAFA – Sayı N", altında yazının adı
+  function overlay(w) {
+    const lang = t => /[çğıöşüÇĞİÖŞÜ]/.test(t) ? 'tr' : 'en';
+    if (w.outlet === 'KAFA' && w.issue) {
+      const piece = w.title.replace(/^KAFA\s*·\s*Sayı\s*\d+\s*·\s*/, '');
+      return `<h3 lang="tr">KAFA – Sayı ${esc(w.issue)}</h3><p lang="${lang(piece)}">${esc(piece)}</p>`;
+    }
+    return `<h3 lang="${lang(w.title)}">${esc(w.title)}</h3><p>${esc(w.role || w.section || 'Writer')} | ${esc(w.outlet)}</p>`;
+  }
+
   function panel(f, n) {
     const kind = f.id === 'sosyal' ? 'post' : (f.id === 'dijital' || f.id === 'bulten') ? 'text' : 'image';
     const list = pick(f.id, kind === 'post' ? 6 : 10);
@@ -63,7 +73,7 @@
         <h3 lang="${/[çğıöşüÇĞİÖŞÜ]/.test(w.title) ? 'tr' : 'en'}">${esc(w.title)}</h3>${w.excerpt ? `<p>${esc(w.excerpt)}</p>` : ''}</a>`;
       return `<a class="card slide" ${st} href="${href}">
         <div class="img">${c ? pic(c, 1200) : `<div class="ph">${esc(w.outlet)}</div>`}
-          <div class="over"><h3 lang="${/[çğıöşüÇĞİÖŞÜ]/.test(w.title) ? 'tr' : 'en'}">${esc(w.title)}</h3><p>${esc(w.role || w.section || 'Writer')} | ${esc(w.outlet)}</p></div></div></a>`;
+          <div class="over">${overlay(w)}</div></div></a>`;
     }).join('');
     const total = inCat(f.id).length;
     return `<section class="panel watch" id="${esc(f.slug)}" style="--c:${esc(f.color || 'var(--paper-2)')};z-index:${n + 3}">
