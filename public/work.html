@@ -51,8 +51,8 @@
         <div class="media fade">${media}</div>
         <div class="text fade">
           ${titleTr ? `<div class="label lang">Published in Turkish</div>` : ''}
-          ${w.description ? (w.description).split(/\n+/).map((p, k) => `<p class="${k ? '' : 'lead'}">${esc(p)}</p>`).join('') : w.excerpt ? `<p class="lead">${esc(w.excerpt)}</p>` : ''}
-          ${w.description && w.excerpt ? `<p>${esc(w.excerpt)}</p>` : ''}
+          ${w.excerpt ? `<p class="lead">${esc(w.excerpt)}</p>` : ''}
+          ${(w.description || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}
           ${w.url ? `<a class="cta" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(label)} <span>↗</span></a>` : ''}
         </div>
       </div>

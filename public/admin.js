@@ -116,8 +116,8 @@ function openWork(w) {
       <label class="btn" style="white-space:nowrap;cursor:pointer">Dosya yükle<input type="file" id="upl" accept="image/*" hidden></label></div>
       <span class="hint" id="uplmsg">Bağlantı yapıştırın ya da bilgisayardan görsel yükleyin (en fazla 8 MB).</span></div>
     <div class="preview" id="pv"></div>
-    <div class="f"><span class="label">Kısa özet</span><textarea name="excerpt" rows="3">${esc(v.excerpt)}</textarea></div>
-    <div class="f"><span class="label">Ayrıntılı açıklama</span><textarea name="description" rows="7" placeholder="İşin hikâyesi, kimlerle konuşuldu, nerede yayımlandı…">${esc(v.description)}</textarea><span class="hint">Paragrafları boş satırla ayırın.</span></div>
+    <div class="f"><span class="label">Spot</span><textarea name="excerpt" rows="2" placeholder="Tek cümle: bu iş ne?">${esc(v.excerpt)}</textarea><span class="hint">Kartlarda ve iş sayfasının başında görünür. Tarih ve sayı numarasını yazmaya gerek yok; künyede zaten var.</span></div>
+    <div class="f"><span class="label">Detay</span><textarea name="description" rows="7" placeholder="Tam başlık, aynı sayıdaki diğer yazılar, kişiler hakkında kısa not, rol…">${esc(v.description)}</textarea><span class="hint">Spotta yazanı tekrar etmeyin; spottan sonra okunur. Paragrafları boş satırla ayırın.</span></div>
     <label class="label"><input type="checkbox" name="featured" ${v.featured ? 'checked' : ''}> Ana sayfada "Seçilmiş işler"de göster</label>`;
   const pv = () => {
     const f = new FormData($('#wf')), e = parseEmbed(f.get('embed')), img = f.get('image');
