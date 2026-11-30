@@ -1395,23 +1395,24 @@
     {
       "id": "wo-kafa-124",
       "slug": "kafa-sayi-124-selin",
-      "title": "KAFA · Sayı 124 · Selin",
+      "title": "KAFA · Sayı 124 · Selin · Jenny Valentine",
       "outlet": "KAFA",
       "date": "2025-01",
-      "role": "Interviewer, Müzik Kafası",
-      "section": "Müzik Kafası",
+      "role": "Interviewer",
+      "section": "Müzik Kafası · Kitap Kafası",
       "lang": "tr",
       "categories": [
         "basili",
         "muzik",
-        "roportaj"
+        "roportaj",
+        "edebiyat"
       ],
       "url": "https://www.kafadergi.com/arsiv",
       "image": "uploads/kafa-124-ocak-2025.jpg",
       "embed": null,
       "featured": true,
-      "excerpt": "A full-page interview with Selin for Müzik Kafası, in KAFA's January 2025 issue (no. 124).",
-      "description": "A full-page interview with the musician Selin, conducted and written by Janset for her Müzik Kafası column in KAFA's January 2025 issue (no. 124).",
+      "excerpt": "Two interviews in KAFA's January 2025 issue (no. 124): a full-page interview with Selin for Müzik Kafası, and a conversation with Jenny Valentine about Senden Önce Senden Sonra.",
+      "description": "A full-page interview with the musician Selin, conducted and written by Janset for her Müzik Kafası column in KAFA's January 2025 issue (no. 124).\n\nIn the same issue, an interview with Jenny Valentine about her novel Senden Önce Senden Sonra. Janset conducted the interview in English and translated it into Turkish for print.\n\nAbout Jenny Valentine: a British author of young-adult fiction.",
       "source": "kafadergi.com/arsiv",
       "issue": 124
     },
