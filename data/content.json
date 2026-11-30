@@ -1706,6 +1706,50 @@
       "id": "w062"
     },
     {
+      "id": "wo-kafa-118-fa",
+      "slug": "zamansiz-hesapsiz-yeniden",
+      "title": "Zamansız, Hesapsız, Yeniden",
+      "outlet": "KAFA",
+      "date": "2024-07",
+      "role": "Writer",
+      "section": "Review",
+      "lang": "tr",
+      "categories": [
+        "basili",
+        "sinema",
+        "muzik"
+      ],
+      "url": "https://www.kafadergi.com/arsiv",
+      "image": "uploads/kafa-118-temmuz-2024.jpg",
+      "embed": null,
+      "featured": true,
+      "excerpt": "A review of Fatih Akın's documentary İstanbul Hatırası, in KAFA's July 2024 issue (no. 118).",
+      "description": "In KAFA's July 2024 issue (no. 118), Janset reviewed Fatih Akın's documentary İstanbul Hatırası in \"Zamansız, Hesapsız, Yeniden\" (Timeless, Unplanned, Again).\n\nAbout the film: İstanbul Hatırası: Köprüyü Geçmek (Crossing the Bridge: The Sound of Istanbul, 2005) follows musician Alexander Hacke through the city's music scene, from street musicians and arabesk to rock and hip-hop.",
+      "source": "kafadergi.com/arsiv"
+    },
+    {
+      "id": "wo-kafa-118-ak",
+      "slug": "ayse-kulinle-tarihten-cikarilacak-dersler-uzerine",
+      "title": "Ayşe Kulin'le tarihten çıkarılacak dersler üzerine",
+      "outlet": "KAFA",
+      "date": "2024-07",
+      "role": "Interviewer, Kitap Kafası",
+      "section": "Kitap Kafası",
+      "lang": "tr",
+      "categories": [
+        "basili",
+        "edebiyat",
+        "roportaj"
+      ],
+      "url": "https://www.kafadergi.com/arsiv",
+      "image": "uploads/kafa-118-temmuz-2024.jpg",
+      "embed": null,
+      "featured": true,
+      "excerpt": "An interview with Ayşe Kulin on the lessons history leaves us, for KAFA's Kitap Kafası pages (no. 118, July 2024).",
+      "description": "For the Kitap Kafası (book) pages of KAFA's July 2024 issue (no. 118), Janset interviewed Ayşe Kulin about the lessons to be drawn from history, on the occasion of her novel 4 Gün 3 Gece (Everest Yayınları).\n\nAbout Ayşe Kulin: born in Istanbul in 1941, she is one of Türkiye's most widely read novelists. Many of her books, including Adı: Aylin, Sevdalinka, Füreya and Nefes Nefese, build their stories on real lives and historical events.",
+      "source": "kafadergi.com/arsiv"
+    },
+    {
       "title": "Son arzun nedir diye, gelip de bana sorsalar Nicholas Galitzine derim",
       "outlet": "Dadanizm",
       "date": "2024-06-24",
