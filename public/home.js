@@ -36,10 +36,6 @@
         ${site.portrait ? `<div class="portrait fade"><img src="${esc(img(site.portrait))}" alt="${esc(site.name)}"></div>` : ''}
         <p class="lede fade">${esc(site.intro)}</p>
         <div class="bio">${site.bio.map((p, i) => `<p class="fade" style="transition-delay:${.1 + i * .08}s">${esc(p)}</p>`).join('')}</div>
-        <div class="facts fade">
-          <div><span class="label">Languages</span>${esc(site.languages)}</div>
-          <div><span class="label">Elsewhere</span><span>${site.socials.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}</span></div>
-        </div>
       </section>`;
     },
 
