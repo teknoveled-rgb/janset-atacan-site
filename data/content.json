@@ -2828,7 +2828,7 @@
         "proje"
       ],
       "role": "Concept, naming and editor-in-chief",
-      "description": "Janset developed the concept for Andaç, gave it its name and led it as editor-in-chief, carrying it from idea to execution.",
+      "description": "In Turkish, an andaç is a keepsake: something kept so that a moment is remembered. Janset gave Medyascope's newsletter that name, developed its concept and led it as editor-in-chief, carrying it from idea to every edition.",
       "excerpt": "Medyascope's newsletter, from the first idea to every edition.",
       "image": "",
       "embed": null,
@@ -3066,7 +3066,19 @@
       "featured": true,
       "excerpt": "Medyascope's English-language edition.",
       "description": "Janset was part of the founding team of Medyascope English.\n\nHer two published pieces there are interviews, each released as an article and a video: \"17 years on, Istanbul Biennial is still as glorious and captivating\" and \"Tekfen Philharmonic: Roby Lakatos captivates the audience\" (October 2022).",
-      "source": "LinkedIn + medyascope.tv"
+      "source": "LinkedIn + medyascope.tv",
+      "embeds": [
+        {
+          "type": "youtube",
+          "id": "SvmXjVHc8W8",
+          "short": false
+        },
+        {
+          "type": "youtube",
+          "id": "-PIhBkIQXdQ",
+          "short": false
+        }
+      ]
     },
     {
       "title": "Sen yeter ki sev kulun olayım: The Rings of Power incelemesi",
@@ -5060,23 +5072,24 @@
       "id": "w113"
     },
     {
-      "title": "Aposto Daily, Duende and Angst",
+      "title": "Aposto",
       "outlet": "Aposto",
       "date": "2021",
       "url": "https://aposto.com/a/60bdf618f462a10006662989",
       "categories": [
         "proje"
       ],
-      "role": "Duty editor · newsletter editor",
+      "role": "Duty editor, managing editor and copy editor",
       "featured": true,
-      "excerpt": "A year of morning newsletters at Aposto.",
-      "description": "As duty editor for Aposto Daily she selected and wrote the stories that reached subscribers' inboxes each morning. She researched, wrote, translated and published Aposto's newsletters, including Duende and Angst, from first draft to send, and developed coverage of the war in Ukraine, the Taliban's return, the Middle East and EU elections.",
+      "excerpt": "A year inside Aposto's newsletters, from the 6:30 a.m. briefing to the weekend city guide.",
+      "description": "Aposto Daily (today's Aposto Gündem), the flagship daily newsletter: a five-minute briefing in subscribers' inboxes every morning at 6:30. Janset was its duty editor, choosing and writing the stories of the day.\n\nAposto İstanbul, a weekly guide to the city's events, culture agenda and themed routes, and Aposto Cumartesi, the Saturday issue: she ran both in a managing-editor role, producing and publishing each issue herself.\n\nDuende, the weekly newsletter of interviews, reviews and recommendations from music, film, entertainment and the arts: she was its copy editor, the last reader before every issue went out, and wrote for it regularly, interviews included.\n\nShe was also part of the team that created Aposto Radyo, Aposto's home for podcasts and audio documentaries, and contributed to it.",
       "image": "",
       "embed": null,
-      "lang": "tr",
+      "lang": "en",
       "source": "",
-      "slug": "aposto-daily-duende-ve-angst",
-      "id": "w244"
+      "slug": "aposto",
+      "id": "w244",
+      "section": "Newsletters"
     },
     {
       "title": "Arabeskin Kıyısında",
@@ -5819,7 +5832,7 @@
       "title": "KAFA+",
       "outlet": "KAFA",
       "date": "",
-      "role": "Concept, technical lead and creative direction",
+      "role": "Concept, build and creative direction",
       "section": "Newsletter",
       "lang": "en",
       "categories": [

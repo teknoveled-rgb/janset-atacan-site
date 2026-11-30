@@ -111,6 +111,7 @@ function openWork(w) {
     <div class="f"><span class="label">Konu</span><div class="checks">${group('topic')}</div></div>
     <div class="f"><span class="label">Yazının / işin bağlantısı</span><input type="url" name="url" value="${esc(v.url)}" placeholder="https://"></div>
     <div class="f"><span class="label">Gömülü içerik (YouTube veya Instagram bağlantısı)</span><input type="url" name="embed" value="${esc(embedUrl(v.embed))}" placeholder="https://www.youtube.com/watch?v=… ya da https://www.instagram.com/p/…"><span class="hint">Bağlantıyı yapıştırın; video ya da gönderi iş sayfasında oynatılır.</span></div>
+    <div class="f"><span class="label">Ek videolar / gönderiler (her satıra bir bağlantı)</span><textarea name="embeds" rows="2" placeholder="https://www.youtube.com/watch?v=…">${esc((v.embeds || []).map(embedUrl).join('\n'))}</textarea><span class="hint">Doluysa iş sayfasında yukarıdakinin yerine bunların hepsi alt alta gösterilir.</span></div>
     <div class="f"><span class="label">Kapak görseli</span>
       <div style="display:flex;gap:8px"><input type="text" name="image" value="${esc(v.image)}" placeholder="https://… ya da dosya yükleyin" style="flex:1">
       <label class="btn" style="white-space:nowrap;cursor:pointer">Dosya yükle<input type="file" id="upl" accept="image/*" hidden></label></div>
@@ -140,7 +141,7 @@ $('#save').onclick = async () => {
   const body = {
     title: f.get('title').trim(), outlet: f.get('outlet').trim(), date: f.get('date') || current?.date || '', role: f.get('role').trim(),
     lang: f.get('lang'), url: f.get('url').trim(), image: f.get('image').trim(), excerpt: f.get('excerpt').trim(),
-    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, categories: f.getAll('cat'), featured: !!f.get('featured'), embed: parseEmbed(f.get('embed')),
+    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, categories: f.getAll('cat'), featured: !!f.get('featured'), embed: parseEmbed(f.get('embed')), embeds: f.get('embeds').split('\n').map(x => parseEmbed(x.trim())).filter(Boolean),
   };
   if (!body.image && body.embed?.type === 'youtube') body.image = `https://i.ytimg.com/vi/${body.embed.id}/hqdefault.jpg`;
   try {
