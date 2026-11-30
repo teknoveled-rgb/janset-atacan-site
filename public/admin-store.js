@@ -32,9 +32,13 @@
   let token = '', D = null, sha = '';
   const gh = async (url, opts = {}) => {
     const r = await fetch(`https://api.github.com/repos/${REPO}/${url}`, { ...opts, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) } });
-    if (r.status === 401 || r.status === 403) { const e = new Error('Erişim anahtarı geçersiz ya da bu repoya yazma izni yok'); e.auth = true; throw e; }
-    if (r.status === 409 || r.status === 422) throw new Error('İçerik başka bir yerden değişmiş. Sayfayı yenileyip tekrar deneyin.');
-    if (!r.ok) throw new Error(`GitHub: ${r.status}`);
+    if (!r.ok) {
+      let msg = ''; try { msg = (await r.json()).message || ''; } catch {}
+      if (r.status === 401) { const e = new Error(`Anahtar geçersiz ya da süresi dolmuş (GitHub: ${msg || 401})`); e.auth = true; throw e; }
+      if (r.status === 403 || r.status === 404) { const e = new Error(`Bu anahtarın "${REPO}" reposuna yazma izni yok. Anahtarda Repository access içinde bu repo seçili olmalı ve Contents izni "Read and write" olmalı. (GitHub: ${msg || r.status})`); e.auth = true; throw e; }
+      if (r.status === 409) throw new Error('İçerik bu arada başka bir yerden değişmiş. Sayfayı yenileyip tekrar deneyin.');
+      throw new Error(`GitHub ${r.status}: ${msg}`);
+    }
     return r.status === 204 ? null : r.json();
   };
   async function pull() {
@@ -60,6 +64,9 @@
     login: async (t, remember) => {
       token = t.trim();
       await pull();
+      const probe = await fetch(`https://api.github.com/repos/${REPO}/git/refs/heads/ja-izin-testi-${Date.now()}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } });
+      if (probe.status === 401) throw new Error('Anahtar geçersiz ya da süresi dolmuş.');
+      if (probe.status === 403) throw new Error(`Anahtar okuyabiliyor ama yazamıyor. GitHub'da anahtarı açın: Repository access içinde "${REPO.split('/')[1]}" seçili olsun, Permissions → Contents → "Read and write" olsun.`);
       (remember ? localStorage : sessionStorage).setItem(KEY, token);
     },
     logout: () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); token = ''; },
