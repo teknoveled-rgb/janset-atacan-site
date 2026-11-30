@@ -1369,6 +1369,28 @@
       "id": "w052"
     },
     {
+      "id": "wo-kafa-124",
+      "slug": "kafa-sayi-124-selin",
+      "title": "KAFA · Sayı 124 · Selin",
+      "outlet": "KAFA",
+      "date": "2025-01",
+      "role": "Interviewer, Müzik Kafası",
+      "section": "Müzik Kafası",
+      "lang": "tr",
+      "categories": [
+        "basili",
+        "muzik",
+        "roportaj"
+      ],
+      "url": "https://www.kafadergi.com/arsiv",
+      "image": "uploads/kafa-124-ocak-2025.jpg",
+      "embed": null,
+      "featured": true,
+      "excerpt": "A full-page interview with Selin for Müzik Kafası, in KAFA's January 2025 issue (no. 124).",
+      "description": "A full-page interview with the musician Selin, conducted and written by Janset for her Müzik Kafası column in KAFA's January 2025 issue (no. 124).",
+      "source": "kafadergi.com/arsiv"
+    },
+    {
       "title": "Dikkat dikkat: Aradığınız sopranoya ulaşılamıyor",
       "outlet": "Rast Magazine",
       "date": "2024-12-31",
