@@ -210,10 +210,13 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-
 .work-meta a { border-bottom: 1px solid var(--line); }
 @media (max-width: 760px) { .work-meta { grid-template-columns: 1fr 1fr; } }
 .work-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 5vw, 88px); padding: clamp(36px, 5vw, 80px) var(--gutter) 0; align-items: start; }
-.work-body .media { background: var(--paper-2); overflow: hidden; }
+.work-body .media { overflow: hidden; }
+.work-body .media img { display: block; width: auto; max-width: 100%; height: auto; max-height: 86svh; }
+.work-body .media img.wide { width: 100%; max-height: none; }
+.work-body .media img.ytthumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; max-height: none; }
+.work-body .media iframe { background: var(--paper-2); }
 .work-body .media iframe { width: 100%; border: 0; display: block; }
 .work-body .media iframe + iframe { margin-top: 18px; }
-.work-body .media:has(iframe + iframe) { background: none; }
 .work-body .media .yt { aspect-ratio: 16/9; }
 .work-body .media .yt.short { aspect-ratio: 9/16; max-width: 420px; margin: 0 auto; }
 .work-body .media .ig { height: 760px; background: #fff; }

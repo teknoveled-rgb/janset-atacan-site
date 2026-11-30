@@ -28,7 +28,7 @@
     const f = formatOf(w, cm);
     const cats = (w.categories || []).map(id => cm[id]).filter(Boolean);
     const c = cover(w);
-    const media = w.embeds?.length ? w.embeds.map(embedHTML).join('') : w.embed ? embedHTML(w.embed) : c ? pic(c, 1600, true) : `<div class="ph">${esc(w.outlet)}</div>`;
+    const media = w.embeds?.length ? w.embeds.map(embedHTML).join('') : w.embed ? embedHTML(w.embed) : c ? pic(c, 1600, true).replace('class="lz"', `class="lz${/ytimg\.com/.test(c) ? ' ytthumb' : ''}"`) : `<div class="ph">${esc(w.outlet)}</div>`;
     const next = works[(i + 1) % works.length];
     const label = w.embed?.type === 'youtube' ? 'Watch on YouTube' : w.embed?.type === 'instagram' ? 'View on Instagram' : `Read on ${w.outlet}`;
     const links = g => cats.filter(x => (g === 'format') === (x.group === 'format')).map(x => `<a href="category/${esc(x.slug)}">${esc(x.name)}</a>`).join(', ') || '—';
@@ -58,6 +58,9 @@
       </div>
       <a class="nextwork" href="work/${esc(next.slug)}"><div class="label" style="margin-bottom:12px">Next · ${esc(next.outlet)}</div><div class="t">${esc(next.title)} →</div></a>
     ` + footer(data.site);
+    const mi = document.querySelector('.work-body .media img');
+    const fit = () => { if (mi.naturalWidth > mi.naturalHeight) mi.classList.add('wide'); };
+    if (mi) mi.complete ? fit() : mi.addEventListener('load', fit);
     watch(); smooth(); onScrollClass();
   })();
   </script>
