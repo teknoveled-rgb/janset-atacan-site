@@ -2739,9 +2739,10 @@
       "date": "2023-02",
       "url": "https://www.youtube.com/watch?v=7-5eK5LZ9VI",
       "categories": [
-        "video"
+        "video",
+        "proje"
       ],
-      "role": "Field editor · production",
+      "role": "Social media and community management",
       "featured": true,
       "embed": {
         "type": "youtube",
@@ -2750,7 +2751,7 @@
       },
       "image": "https://i.ytimg.com/vi/7-5eK5LZ9VI/hqdefault.jpg",
       "excerpt": "Medyascope's documentary trilogy on the 6 February 2023 earthquakes.",
-      "description": "During the February 2023 earthquake she was Medyascope's field editor, coordinating around ten reporters on the ground, verifying incoming copy, footage and phone reports, and directing the newsroom's real-time response.",
+      "description": "Janset ran social media and community management for Medyascope's documentary trilogy on the February 2023 earthquakes.\n\nIn the days of the earthquake she was also the newsroom's field editor, coordinating around ten reporters on the ground, verifying incoming copy, footage and phone reports, and directing the real-time response.",
       "lang": "tr",
       "source": "",
       "slug": "deprem-belgesel-uclemesi",
@@ -2819,23 +2820,22 @@
       "id": "w242"
     },
     {
-      "title": "Weekly politics newsletter and Medyascope English",
+      "title": "Andaç",
       "outlet": "Medyascope",
       "date": "2023",
       "url": "",
       "categories": [
-        "proje",
-        "siyaset"
+        "proje"
       ],
-      "role": "Chief editor · founder",
-      "description": "Chief editor of Medyascope's weekly politics newsletter; she also founded Medyascope English.",
-      "excerpt": "",
+      "role": "Concept, naming and editor-in-chief",
+      "description": "Janset developed the concept for Andaç, gave it its name and led it as editor-in-chief, carrying it from idea to execution.",
+      "excerpt": "Medyascope's newsletter, from the first idea to every edition.",
       "image": "",
       "embed": null,
       "featured": false,
       "lang": "tr",
       "source": "",
-      "slug": "haftalik-siyaset-bulteni-medyascope-english",
+      "slug": "andac",
       "id": "w243"
     },
     {
@@ -3047,6 +3047,26 @@
       "role": "",
       "slug": "tekfen-philharmonic-roby-lakatos-captivates-the-audience",
       "id": "w018"
+    },
+    {
+      "id": "wo-ms-english",
+      "slug": "medyascope-english",
+      "title": "Medyascope English",
+      "outlet": "Medyascope English",
+      "date": "2022-10",
+      "role": "Founding team",
+      "section": "",
+      "lang": "en",
+      "categories": [
+        "proje"
+      ],
+      "url": "https://medyascope.tv/2022/10/20/17-years-on-istanbul-biennial-is-still-as-glorious-and-captivating/",
+      "image": "https://i.ytimg.com/vi/SvmXjVHc8W8/hqdefault.jpg",
+      "embed": null,
+      "featured": true,
+      "excerpt": "Medyascope's English-language edition.",
+      "description": "Janset was part of the founding team of Medyascope English.\n\nHer two published pieces there are interviews, each released as an article and a video: \"17 years on, Istanbul Biennial is still as glorious and captivating\" and \"Tekfen Philharmonic: Roby Lakatos captivates the audience\" (October 2022).",
+      "source": "LinkedIn + medyascope.tv"
     },
     {
       "title": "Sen yeter ki sev kulun olayım: The Rings of Power incelemesi",
@@ -5792,6 +5812,26 @@
       "role": "",
       "slug": "kilicdaroglu-canakkale-de-soz-verdi-iktidar-olacagiz",
       "id": "w238"
+    },
+    {
+      "id": "wo-kafa-plus",
+      "slug": "kafa-plus",
+      "title": "KAFA+",
+      "outlet": "KAFA",
+      "date": "",
+      "role": "Concept, technical lead and creative direction",
+      "section": "Newsletter",
+      "lang": "en",
+      "categories": [
+        "proje"
+      ],
+      "url": "",
+      "image": "",
+      "embed": null,
+      "featured": true,
+      "excerpt": "KAFA's newsletter, built from the ground up.",
+      "description": "Janset developed the concept for KAFA+, the magazine's newsletter, named it together with the team and took it through launch.\n\nHer role was largely technical: she planned and built the newsletter's infrastructure, set up distribution and ran the sends.\n\nOn the editorial side she shaped the content flow and planning and defined the newsletter's format.\n\nShe also owned the launch and go-to-market, the distribution and social media strategy, and how KAFA+ appears on social media. She created its visual world, from moodboard to execution, and led the creative direction of the logo.",
+      "source": "Kullanıcıdan"
     }
   ]
 }
