@@ -133,7 +133,8 @@ async function original(u) {
   if (fs.existsSync(file)) return { file, type: fs.readFileSync(meta, 'utf8') };
   if (!inflight.has(key)) inflight.set(key, (async () => {
     const { buf, type } = await fetchBuf(u);
-    if (!type.startsWith('image/')) throw new Error('görsel değil');
+    const magic = buf.subarray(0, 12).toString('hex');
+    if (!type.startsWith('image/') && !/^ffd8ff|^89504e47|^47494638|^52494646.{8}57454250/.test(magic)) throw new Error('görsel değil');
     fs.writeFileSync(file, buf); fs.writeFileSync(meta, type);
     return { file, type };
   })().finally(() => inflight.delete(key)));

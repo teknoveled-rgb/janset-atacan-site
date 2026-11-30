@@ -37,8 +37,13 @@ async function original(u) {
   if (u.startsWith('uploads/')) { const src = path.join(ROOT, u); if (fs.existsSync(src)) { fs.copyFileSync(src, f); return f; } return null; }
   try {
     const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36', Accept: 'image/*' }, signal: AbortSignal.timeout(25000) });
-    if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) return null;
-    fs.writeFileSync(f, Buffer.from(await r.arrayBuffer()));
+    if (!r.ok) return null;
+    const buf = Buffer.from(await r.arrayBuffer());
+    // bazı sunucular (ör. KAFA) görsele "octet-stream" der: türü dosyanın başından tanı
+    const magic = buf.subarray(0, 12).toString('hex');
+    const isImg = (r.headers.get('content-type') || '').startsWith('image/') || /^ffd8ff|^89504e47|^47494638|^52494646.{8}57454250/.test(magic);
+    if (!isImg) return null;
+    fs.writeFileSync(f, buf);
     return f;
   } catch { return null; }
 }
