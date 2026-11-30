@@ -94,5 +94,14 @@ window.JA = (() => {
     return '';
   }
 
+  // Instagram gömmeleri yüksekliklerini postMessage ile bildirir; iş sayfasındaki gönderi tam boyuna gelsin
+  addEventListener('message', e => {
+    if (!/instagram\.com$/.test(new URL(e.origin).hostname)) return;
+    let m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    const h = m && m.type === 'MEASURE' && m.details && m.details.height;
+    if (!h) return;
+    document.querySelectorAll('iframe.ig').forEach(f => { if (f.contentWindow === e.source && !f.closest('.card')) f.style.height = Math.ceil(h) + 'px'; });
+  });
+
   return { route, BASE, pic, smooth, esc, date, load, img, cover, catMap, formatOf, rise, watch, onScrollClass, nav, footer, embedHTML };
 })();
