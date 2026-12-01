@@ -3513,9 +3513,10 @@
       "section": "Aposto Gündem",
       "description": "",
       "embed": null,
-      "featured": false,
+      "featured": true,
       "slug": "elon-musk-twitter-da-destekci-mi-rakip-mi",
-      "id": "w121"
+      "id": "w121",
+      "embeds": []
     },
     {
       "title": "Fransa seçimlerinde Ukrayna etkisi: Macron tekrar kazanabilir mi?",
