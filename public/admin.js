@@ -121,7 +121,8 @@ function openWork(w) {
   const outlets = [...new Set(D.works.map(x => x.outlet).concat(D.outlets.map(o => o.name)))].sort();
   const group = g => D.categories.filter(c => c.group === g).map(c => `<label><input type="checkbox" name="cat" value="${c.id}" ${v.categories.includes(c.id) ? 'checked' : ''}>${esc(c.name)}</label>`).join('');
   $('#wf').innerHTML = `
-    <div class="f"><span class="label">Başlık</span><input type="text" name="title" value="${esc(v.title)}" required></div>
+    <div class="f"><span class="label">Başlık (yayımlandığı haliyle)</span><input type="text" name="title" value="${esc(v.title)}" required></div>
+    <div class="f"><span class="label">İngilizce başlık (sitede bu görünür; boşsa yukarıdaki)</span><input type="text" name="titleEn" value="${esc(v.titleEn || '')}"></div>
     <div class="two">
       <div class="f"><span class="label">Kurum</span><input type="text" name="outlet" list="outlets" value="${esc(v.outlet)}"><datalist id="outlets">${outlets.map(o => `<option>${esc(o)}</option>`).join('')}</datalist></div>
       <div class="f"><span class="label">Tarih</span><input type="date" name="date" value="${esc(v.date && v.date.length === 10 ? v.date : '')}"></div>
@@ -195,7 +196,7 @@ $('#save').onclick = async () => {
   const f = new FormData($('#wf'));
   if (!f.get('title').trim()) return toast('Başlık gerekli');
   const body = {
-    title: f.get('title').trim(), outlet: f.get('outlet').trim(), date: f.get('date') || current?.date || '', role: f.get('role').trim(),
+    title: f.get('title').trim(), titleEn: f.get('titleEn').trim(), outlet: f.get('outlet').trim(), date: f.get('date') || current?.date || '', role: f.get('role').trim(),
     lang: f.get('lang'), url: f.get('url').trim(), image: f.get('image').trim(), excerpt: f.get('excerpt').trim(),
     description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, cardTitle: f.get('cardTitle').trim(), categories: f.getAll('cat'), featured: !!f.get('featured'), draft: !!f.get('draft'), embed: parseEmbed(f.get('embed')), embeds: f.get('embeds').split('\n').map(x => parseEmbed(x.trim())).filter(Boolean),
   };

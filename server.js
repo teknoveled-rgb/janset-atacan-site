@@ -188,11 +188,12 @@ async function serveImg(res, url) {
 
 function serveStatic(res, url) {
   let p = decodeURIComponent(url.pathname);
-  if (p === '/' || p === '/index.html') {   // ana sayfa teması: admin'deki seçim, ?theme= önizleme
-    let theme = url.searchParams.get('theme');
-    if (!theme) try { theme = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content.json'), 'utf8')).home?.theme; } catch {}
-    p = theme === 'drawers' ? '/drawers.html' : '/index.html';
-  }
+  // tema: admin'deki seçim (home.theme), ?theme= önizleme. Çekmeceler ana sayfa, tüm işler ve iş sayfasını tek sayfada verir
+  const page = /^\/(index\.html)?$|^\/work(\/[^/]+)?\/?$|^\/category\/[^/]+\/?$/.test(p);
+  let theme = url.searchParams.get('theme');
+  if (page && !theme) try { theme = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content.json'), 'utf8')).home?.theme; } catch {}
+  if (page && theme === 'drawers') p = '/drawers.html';
+  else if (p === '/') p = '/index.html';
   else if (p === '/admin' || p === '/admin/') p = '/admin.html';
   else if (p === '/work' || p === '/work/' || /^\/category\/[^/]+\/?$/.test(p)) p = '/all.html'; // tüm işler, filtreli
   else if (/^\/work\/[^/]+\/?$/.test(p)) p = '/work.html';                                   // /work/<slug>

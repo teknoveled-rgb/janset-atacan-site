@@ -9,7 +9,7 @@ $file = ['index' => 'index.html', 'all' => 'all.html', 'work' => 'work.html'][$f
 $d = json_decode((string)@file_get_contents(CONTENT), true) ?: [];
 // ana sayfa teması: admin'deki seçim (home.theme); ?theme=classic|drawers kaydetmeden önizletir
 $theme = (string)($_GET['theme'] ?? ($d['home']['theme'] ?? 'classic'));
-if ($file === 'index.html' && $theme === 'drawers') $file = 'drawers.html';
+if ($theme === 'drawers') $file = 'drawers.html';   // çekmeceler: ana sayfa, tüm işler ve iş sayfası tek sayfada
 $html = (string)@file_get_contents(__DIR__ . '/' . $file);
 $site = $d['site'] ?? [];
 $name = (string)($site['name'] ?? 'Janset Atacan');
@@ -29,7 +29,7 @@ if ($f === 'work') {
   foreach ($d['works'] ?? [] as $x) if (($x['slug'] ?? '') === $slug && empty($x['draft'])) { $w = $x; break; }
   if (!$w) http_response_code(404);
   else {
-    $title = $w['title'] . ' · ' . $name;
+    $title = (($w['titleEn'] ?? '') ?: $w['title']) . ' · ' . $name;
     $desc = trim((string)($w['excerpt'] ?? '')) ?: trim((string)($w['description'] ?? ''));
     $desc = trim(($w['outlet'] ?? '') . ($desc !== '' ? ' — ' . $desc : ''));
     $image = abs_img(work_cover($w)) ?: $image;
