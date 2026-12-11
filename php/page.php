@@ -6,8 +6,11 @@ require __DIR__ . '/lib.php';
 
 $f = (string)($_GET['f'] ?? 'index');
 $file = ['index' => 'index.html', 'all' => 'all.html', 'work' => 'work.html'][$f] ?? 'index.html';
-$html = (string)@file_get_contents(__DIR__ . '/' . $file);
 $d = json_decode((string)@file_get_contents(CONTENT), true) ?: [];
+// ana sayfa teması: admin'deki seçim (home.theme); ?theme=classic|drawers kaydetmeden önizletir
+$theme = (string)($_GET['theme'] ?? ($d['home']['theme'] ?? 'classic'));
+if ($file === 'index.html' && $theme === 'drawers') $file = 'drawers.html';
+$html = (string)@file_get_contents(__DIR__ . '/' . $file);
 $site = $d['site'] ?? [];
 $name = (string)($site['name'] ?? 'Janset Atacan');
 $path = ltrim(substr(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', strlen(base_path())), '/');

@@ -11,3 +11,7 @@ ENVANTER.md
 .DS_Store
 _hosting/
 .hosting/
+
+# tasarım skill’leri (kaynak: ~/Desktop/personal/_skill-src)
+.claude/skills/
+.taste-skill/

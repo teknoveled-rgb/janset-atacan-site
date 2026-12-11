@@ -256,7 +256,12 @@ $('#newcat').onclick = async () => {
 };
 
 // ---------- ana sayfa ----------
+const THEMES = [['classic', 'Klasik (paneller)'], ['drawers', 'Çekmeceler']];
 function renderHome() {
+  const th = D.home.theme || 'classic';
+  $('#theme').innerHTML = THEMES.map(([v, n]) => `<label class="label" style="margin-right:18px"><input type="radio" name="theme" value="${v}" ${th === v ? 'checked' : ''}> ${n}</label>`).join('') +
+    ` <a class="label" href="./?theme=${th === 'drawers' ? 'classic' : 'drawers'}" target="_blank" rel="noopener" style="margin-left:8px">Diğerini önizle ↗</a>`;
+  $('#sections').style.opacity = th === 'drawers' ? .45 : 1;
   $('#sections').innerHTML = D.home.sections.map((s, i) => `<div class="item" data-i="${i}">
     <div class="ord"><button data-sup="${i}">↑</button><button data-sdown="${i}">↓</button></div>
     <div class="grid">
@@ -273,11 +278,13 @@ $('#sections').addEventListener('click', e => {
   if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; renderHome();
 });
 function collectHome() {
+  const t = document.querySelector('#theme input[name=theme]:checked'); if (t) D.home.theme = t.value;
   document.querySelectorAll('#sections .item').forEach(box => {
     const s = D.home.sections[+box.dataset.i];
     box.querySelectorAll('[data-k]').forEach(el => (s[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value));
   });
 }
+$('#theme').addEventListener('change', () => { collectHome(); renderHome(); });
 $('#savehome').onclick = async () => { collectHome(); D.home = await api('/home', 'PUT', D.home); renderHome(); toast('Ana sayfa kaydedildi'); };
 
 // ---------- site ----------

@@ -84,10 +84,15 @@ const files = [];
 const stamp = Date.now().toString(36);
 for (const f of fs.readdirSync(path.join(ROOT, 'public'))) {
   const src = path.join(ROOT, 'public', f);
+  if (/^(mood.*|m|desk)\.html$|^desk\.(css|js)$/.test(f)) continue;            // tasarım eskizleri yayına girmez
+  if (fs.statSync(src).isDirectory()) {
+    if (f === 'assets') for (const a of fs.readdirSync(src)) files.push(put(`assets/${a}`, fs.readFileSync(path.join(src, a))));
+    continue;                                                                    // media/, ref/: yalnız yerelde
+  }
   if (!f.endsWith('.html')) { files.push(put(f, fs.readFileSync(src))); continue; }
   let html = fs.readFileSync(src, 'utf8')
     .replace('<base href="/">', `<base href="${BASE}">`)
-    .replace(/(src|href)="((?:common|home|admin|admin-store)\.js|styles\.css)"/g, `$1="$2?v=${stamp}"`);
+    .replace(/(src|href)="((?:common|home|admin|admin-store|drawers)\.js|styles\.css|drawers\.css)"/g, `$1="$2?v=${stamp}"`);
   if (C.noindex !== false) html = html.replace('</head>', '  <meta name="robots" content="noindex">\n</head>');
   files.push(put(f, html));
 }
