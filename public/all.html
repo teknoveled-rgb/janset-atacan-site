@@ -16,7 +16,7 @@
   <script src="common.js"></script>
   <script>
   (async () => {
-    const { route, pic, smooth, esc, date, load, catMap, formatOf, rise, watch, onScrollClass, nav, footer } = JA;
+    const { route, ol, pic, smooth, esc, date, load, catMap, formatOf, rise, watch, onScrollClass, nav, footer } = JA;
     const data = await load();
     const { categories, works } = data;
     const cm = catMap(data);
@@ -51,7 +51,7 @@
       document.title = `${active ? active.name : 'All work'} · ${data.site.name}`;
       listEl.innerHTML = rows.slice(0, state.n).map((w, i) => `<li class="enter" style="animation-delay:${Math.min(i, 14) * 0.03}s"><a href="work/${esc(w.slug)}">
         <span class="label">${date(w.date) || '—'}</span><span class="tt">${esc(w.title)}</span>
-        <span class="label">${esc(w.outlet)}</span><span class="label">${esc(formatOf(w, cm)?.name || '')}</span><span class="arrow">→</span></a></li>`).join('');
+        <span class="label">${ol(w)}</span><span class="label">${esc(formatOf(w, cm)?.name || '')}</span><span class="arrow">→</span></a></li>`).join('');
       document.getElementById('more').style.display = rows.length > state.n ? '' : 'none';
       document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', state[b.dataset.k] === b.dataset.v));
       const c = cm[state.f] || cm[state.t];

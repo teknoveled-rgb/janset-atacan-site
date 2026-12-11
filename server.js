@@ -57,6 +57,12 @@ async function api(req, res, url) {
   const data = read();
 
   if (req.method === 'GET' && !col) return send(res, 200, data);
+  // yerelde giriş yok: herkes admin (hostingde PHP kullanıcı adı + şifre ister)
+  if (col === 'me') return send(res, 200, { admin: true, user: 'yerel' });
+  if (['login', 'logout', 'forgot', 'reset', 'password'].includes(col)) return send(res, 200, { ok: true });
+  // yedekler ve "bağlantıdan doldur" yalnızca hostingdeki PHP'de çalışır
+  if (col === 'backups') return send(res, 200, { current: read().works.length, backups: [] });
+  if (col === 'meta') return send(res, 501, { error: 'Bu özellik yalnızca sunucuda (v2 / canlı) çalışır' });
 
   // görsel yükleme: { name, data(base64) } → uploads/
   if (col === 'upload' && req.method === 'POST') {
@@ -128,11 +134,25 @@ const { execFile } = require('child_process');
 const resize = (src, dst, w) => new Promise(ok => execFile('sips', ['-Z', String(w), '-s', 'format', 'jpeg', '-s', 'formatOptions', '78', src, '--out', dst], err => ok(!err && fs.existsSync(dst))));
 const inflight = new Map();
 async function original(u) {
-  const key = crypto.createHash('sha1').update(u).digest('hex');
+  const yt = (u.match(/^https:\/\/i\.ytimg\.com\/vi\/([\w-]{6,})\/hqdefault\.jpg$/) || [])[1];
+  const key = crypto.createHash('sha1').update(u).digest('hex') + (yt ? '-hd' : '');
   const file = path.join(CACHE, key), meta = file + '.type';
   if (fs.existsSync(file)) return { file, type: fs.readFileSync(meta, 'utf8') };
   if (!inflight.has(key)) inflight.set(key, (async () => {
-    const { buf, type } = await fetchBuf(u);
+    // YouTube: maxres (1280×720) → sd → hq; 4:3 olanların siyah bantları kırpılır (img.php ile aynı)
+    let got, crop = false;
+    for (const [i, src] of (yt ? ['maxresdefault', 'sddefault', 'hqdefault'].map(n => `https://i.ytimg.com/vi/${yt}/${n}.jpg`) : [u]).entries()) {
+      try { got = await fetchBuf(src); if (!yt || got.buf.length > 2000) { crop = yt && i > 0; break; } } catch (e) { if (!yt || i === 2) throw e; }
+    }
+    const { buf, type } = got;
+    if (crop) {
+      fs.writeFileSync(file, buf);
+      const w = i => new Promise(ok => execFile('sips', ['-g', 'pixelWidth', file], (e, o) => ok(+((o || '').match(/(\d+)\s*$/) || [])[1])));
+      const pw = await w();
+      if (pw) await new Promise(ok => execFile('sips', ['-c', String(Math.round(pw * 9 / 16)), String(pw), file], ok));
+      fs.writeFileSync(meta, 'image/jpeg');
+      return { file, type: 'image/jpeg' };
+    }
     const magic = buf.subarray(0, 12).toString('hex');
     if (!type.startsWith('image/') && !/^ffd8ff|^89504e47|^47494638|^52494646.{8}57454250/.test(magic)) throw new Error('görsel değil');
     fs.writeFileSync(file, buf); fs.writeFileSync(meta, type);

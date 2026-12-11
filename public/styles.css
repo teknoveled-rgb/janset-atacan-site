@@ -196,7 +196,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-
 .list a:hover .arrow { opacity: 1; transform: none; }
 .list .enter { animation: up .6s var(--ease) both; }
 @keyframes up { from { opacity: 0; transform: translateY(16px); } }
-.more { display: block; margin: 28px auto 0; border: 1px solid var(--ink); border-radius: 999px; padding: 12px 26px; font-size: 14px; }
+.more { display: block; margin: 28px auto clamp(64px, 9vw, 120px); border: 1px solid var(--ink); border-radius: 999px; padding: 12px 26px; font-size: 14px; }
 .more:hover { background: var(--ink); color: var(--paper); }
 @media (max-width: 900px) { .list a { grid-template-columns: 1fr; gap: 2px; } .list .arrow { display: none; } .pagehead { grid-template-columns: 1fr; } }
 

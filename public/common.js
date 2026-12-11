@@ -11,7 +11,7 @@ window.JA = (() => {
   // Yerelde Node sunucusu (api, img), GitHub Pages'te derlenmiş data.json ve img/ klasörü
   const STATIC = !!window.JA_STATIC;
   let IMG = {};
-  const load = () => fetch(STATIC ? 'data.json' : 'api', { cache: 'no-store' }).then(r => r.json()).then(d => { IMG = d._img || {}; return d; });
+  const load = () => fetch(STATIC ? 'data.json' : 'api', { cache: 'no-store' }).then(r => r.json()).then(d => { IMG = d._img || {}; d.works = (d.works || []).filter(w => !w.draft); return d; }); // taslaklar sitede görünmez
   // sitenin kurulu olduğu klasöre göre yol: /v2/work/x → work/x
   const BASE = new URL(document.baseURI).pathname;
   const route = () => decodeURIComponent(location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname.replace(/^\//, '')).replace(/\/+$/, '');
@@ -24,11 +24,29 @@ window.JA = (() => {
       return `img/${k}-w${ww}.jpg`;
     }
     if (u.startsWith('uploads/')) return `img?u=${encodeURIComponent(u)}${w ? '&w=' + w : ''}`;
-    return u.startsWith('/') ? u : 'img?u=' + encodeURIComponent(u) + (w ? '&w=' + w : '');
+    // &hd: YouTube kapakları artık büyük boyuttan geliyor; eski (bulanık) önbelleği atlat
+    return u.startsWith('/') ? u : 'img?u=' + encodeURIComponent(u) + (w ? '&w=' + w : '') + (/ytimg\.com/.test(u) ? '&hd' : '');
   };
   // görsel yüklenince yumuşakça belirir; yüklenene kadar zemin rengi görünür
   const pic = (u, w, eager) => `<img src="${esc(img(u, w))}" alt="" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="lz" onload="this.classList.add('ok')">`;
   const cover = w => w.image || (w.embed?.type === 'youtube' ? `https://i.ytimg.com/vi/${w.embed.id}/hqdefault.jpg` : '');
+  // yayın adları büyük harfle (.label) gösteriliyor: Türkçe adlar lang="tr" alsın ki Oksijen → OKSİJEN olsun
+  // kartlarda yalnız kurum adı; KAFA'da iş hangi ekteyse o (Müzik Kafası / Kitap Kafası / ikisi)
+  const outletName = w => {
+    if (w.outlet !== 'KAFA') return w.outlet || '';
+    const s = w.section || '', m = /Müzik Kafası/.test(s), k = /Kitap Kafası/.test(s);
+    return m && k ? 'Müzik Kafası · Kitap Kafası' : m ? 'Müzik Kafası' : k ? 'Kitap Kafası' : 'KAFA';
+  };
+  const ol = x => { const o = typeof x === 'object' && x ? outletName(x) : x; return `<span lang="${/English|Magazine|Deutschlandfunk/.test(o || '') ? 'en' : 'tr'}">${esc(o)}</span>`; };
+  // büyük harfle gösterilen başlıklar: İngilizce kelimeler I, Türkçe kelime ve isimler İ (Yasemin → YASEMİN, with → WITH)
+  // İngilizce metinde büyük harfle başlayan kelimeler (isimler) Türkçe sayılır; EN_WORDS bunun istisnaları
+  const EN_WORDS = new Set('a an the on in of and with at for to from by conversation conversations essay interview interviews review portrait newsletter september kanye west jenny valentine netflix instagram english magazine executive editor kit media sebastian istanbul biennial philharmonic'.split(' '));
+  const caps = (text, base = 'en') => String(text || '').split(/(\s+)/).map(t => {
+    if (!t.trim()) return t;
+    const bare = t.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').replace(/['’]s$/, '');
+    const tr = /[çğıöşüÇĞİÖŞÜ]/.test(bare) || (base === 'tr' ? !EN_WORDS.has(bare.toLowerCase()) || bare === bare.toUpperCase() : /^\p{Lu}/u.test(bare) && !EN_WORDS.has(bare.toLowerCase()));
+    return `<span lang="${tr ? 'tr' : 'en'}">${esc(t)}</span>`;
+  }).join('');
   const catMap = data => Object.fromEntries(data.categories.map(c => [c.id, c]));
   const formatOf = (w, cm) => (w.categories || []).map(id => cm[id]).find(c => c && c.group === 'format');
   const rise = (html, cls = '') => `<span class="rise ${cls}"><span>${html}</span></span>`;
@@ -103,5 +121,5 @@ window.JA = (() => {
     document.querySelectorAll('iframe.ig').forEach(f => { if (f.contentWindow === e.source && !f.closest('.card')) f.style.height = Math.ceil(h) + 'px'; });
   });
 
-  return { route, BASE, pic, smooth, esc, date, load, img, cover, catMap, formatOf, rise, watch, onScrollClass, nav, footer, embedHTML };
+  return { route, BASE, ol, outletName, caps, pic, smooth, esc, date, load, img, cover, catMap, formatOf, rise, watch, onScrollClass, nav, footer, embedHTML };
 })();

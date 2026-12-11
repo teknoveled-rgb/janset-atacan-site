@@ -1,6 +1,6 @@
 // Home: hero → about → one panel per format (each rises over the last) → all work. Order/visibility from admin.
 (async () => {
-  const { pic, smooth, esc, date, load, img, cover, catMap, formatOf, rise, watch, onScrollClass, nav, footer, embedHTML } = JA;
+  const { ol, caps, pic, smooth, esc, date, load, img, cover, catMap, formatOf, rise, watch, onScrollClass, nav, footer, embedHTML } = JA;
   const data = await load();
   const { site, home, categories, works } = data;
   const cm = catMap(data);
@@ -62,14 +62,15 @@
     </section>`,
   };
 
-  // KAFA sayıları: başlık "KAFA – Sayı N", altında yazının adı
+  // KAFA sayıları: başlık "Müzik Kafası · A conversation with …" (cardTitle), altında "KAFA · Sayı N"
   function overlay(w) {
     const lang = t => /[çğıöşüÇĞİÖŞÜ]/.test(t) ? 'tr' : 'en';
     if (w.outlet === 'KAFA' && w.issue) {
-      const piece = w.title.replace(/^KAFA\s*·\s*Sayı\s*\d+\s*·\s*/, '');
-      return `<h3 lang="tr">KAFA – Sayı ${esc(w.issue)}</h3><p lang="${lang(piece)}">${esc(piece)}</p>`;
+      const head = w.cardTitle || w.title.replace(/^KAFA\s*·\s*Sayı\s*\d+\s*·\s*/, '');
+      const brand = JA.outletName(w);
+      return `<h3>${brand !== 'KAFA' ? caps(brand, 'tr') + ' · ' : ''}${caps(head, w.cardTitle ? 'en' : lang(head))}</h3><p lang="tr">KAFA · Sayı ${esc(w.issue)}</p>`;
     }
-    return `<h3 lang="${lang(w.title)}">${esc(w.title)}</h3><p>${esc(w.role || w.section || 'Writer')} | ${esc(w.outlet)}</p>`;
+    return `<h3>${caps(w.title, w.lang === 'en' ? 'en' : w.lang === 'tr' ? 'tr' : lang(w.title))}</h3><p>${ol(w)}</p>`;
   }
 
   function panel(f, n) {
@@ -79,15 +80,15 @@
     const cards = list.map((w, i) => {
       const c = cover(w), href = `work/${esc(w.slug)}`, st = `style="--i:${i}"`;
       if (kind === 'post' && w.embed?.type === 'instagram') return `<div class="card post slide" ${st}>
-        <button class="stub" data-embed='${esc(JSON.stringify(w.embed))}'><span class="acct">${esc(w.outlet)} on Instagram</span>
+        <button class="stub" data-embed='${esc(JSON.stringify(w.embed))}'><span class="acct">${ol(w)} on Instagram</span>
           <q>${esc((w.excerpt || w.title).slice(0, 260))}</q><span class="play">Loading post…</span></button>
-        <a class="meta" href="${href}"><span>${esc(w.title)}</span><span class="label">${esc(w.outlet)}</span></a></div>`;
+        <a class="meta" href="${href}"><span>${esc(w.title)}</span><span class="label">${ol(w)}</span></a></div>`;
       if (kind === 'text') return `<a class="card text slide" ${st} href="${href}">
-        <div class="img">${c ? pic(c, 800) : `<div class="ph">${esc(w.outlet)}</div>`}</div>
-        <span class="label">${esc(w.outlet)}${w.date ? ' · ' + date(w.date) : ''}</span>
+        <div class="img">${c ? pic(c, 800) : `<div class="ph">${ol(w)}</div>`}</div>
+        <span class="label">${ol(w)}${w.date ? ' · ' + date(w.date) : ''}</span>
         <h3 lang="${/[çğıöşüÇĞİÖŞÜ]/.test(w.title) ? 'tr' : 'en'}">${esc(w.title)}</h3>${w.excerpt ? `<p>${esc(w.excerpt)}</p>` : ''}</a>`;
       return `<a class="card slide" ${st} href="${href}">
-        <div class="img">${c ? pic(c, 1200) : `<div class="ph">${esc(w.outlet)}</div>`}
+        <div class="img">${c ? pic(c, 1200) : `<div class="ph">${ol(w)}</div>`}
           <div class="over">${overlay(w)}</div></div></a>`;
     }).join('');
     const total = inCat(f.id).length;
@@ -111,7 +112,7 @@
   const show = () => {
     reel.forEach((im, i) => im.classList.toggle('on', i === k));
     const w = reelWorks[k];
-    if (cap && w) { cap.innerHTML = `<b>${esc(w.title)}</b><br><span class="label">${esc(w.outlet)}</span>`; cap.href = `work/${w.slug}`; }
+    if (cap && w) { cap.innerHTML = `<b>${esc(w.title)}</b><br><span class="label">${ol(w)}</span>`; cap.href = `work/${w.slug}`; }
   };
   if (reel.length) { show(); setInterval(() => { k = (k + 1) % reel.length; show(); }, 5200); }
 

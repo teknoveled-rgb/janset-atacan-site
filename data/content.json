@@ -1008,10 +1008,11 @@
       "featured": true,
       "excerpt": "Baran Mengüç on the art of being yourself.",
       "description": "Müzik Kafası: \"Kalıpların dışında: Baran Mengüç'le kendi olma sanatı üzerine\" (Outside the moulds: on the art of being yourself), an interview with the musician, alongside the month's agenda, new arrivals and reviews of new albums.",
-      "source": "kafadergi.com/arsiv"
+      "source": "kafadergi.com/arsiv",
+      "cardTitle": "A conversation with Baran Mengüç"
     },
     {
-      "title": "Müzik Kafası · September 2025",
+      "title": "Aleyna Tilki · Edis · Ceren Kaçar",
       "outlet": "KAFA",
       "date": "2025-09",
       "url": "",
@@ -1030,7 +1031,9 @@
       "lang": "tr",
       "slug": "muzik-kafasi-eylul-2025",
       "id": "w209",
-      "issue": 132
+      "issue": 132,
+      "section": "Müzik Kafası",
+      "cardTitle": "A conversation with Ceren Kaçar"
     },
     {
       "title": "Karanlık, kaotik ve ihtişamlı bir delilik hali: Wednesday 2. sezon incelemesi",
@@ -1242,7 +1245,8 @@
       "featured": true,
       "excerpt": "Bengü Beker in conversation for Müzik Kafası.",
       "description": "Janset's interview with the musician Bengü Beker, published in her Müzik Kafası pages under the title \"Kökleri tanıdık, nostaljik bir ses\" (A voice with familiar roots, a nostalgic sound).",
-      "source": "kafadergi.com/arsiv"
+      "source": "kafadergi.com/arsiv",
+      "cardTitle": "A conversation with Bengü Beker"
     },
     {
       "title": "İstifa zinciri: CEO'lar neden koltuk bırakıyor?",
@@ -1353,7 +1357,8 @@
       "featured": true,
       "excerpt": "Seray Şahiner on Vatan Millet Samatya.",
       "description": "For the Kitap Kafası pages, Janset talked to Seray Şahiner about her book Vatan Millet Samatya. The title, \"Sevgili Melek, numara 10 kat 2'de buluşalım mı?\", translates as \"Dear Melek, shall we meet at number 10, second floor?\"",
-      "source": "kafadergi.com/arsiv"
+      "source": "kafadergi.com/arsiv",
+      "cardTitle": "A conversation with Seray Şahiner"
     },
     {
       "title": "Oscar 2025: Kaos, gıybet ve yakışıksız tartışmalar",
@@ -1417,7 +1422,8 @@
       "featured": true,
       "excerpt": "Melisa Kesmez on Çiçeklenmeler, and a to-do list for while life isn't over yet.",
       "description": "A conversation with the writer Melisa Kesmez about her book Çiçeklenmeler, for the Kitap Kafası pages, under the title \"Melisa Kesmez ve hayat henüz bitmemişken yapılacaklar listesi\".",
-      "source": "kafadergi.com/arsiv"
+      "source": "kafadergi.com/arsiv",
+      "cardTitle": "A conversation with Melisa Kesmez"
     },
     {
       "title": "Melankolik mutluluklar içinde bir keşif yolculuğu: Nilüfer Yanya",
@@ -1464,7 +1470,7 @@
     {
       "id": "wo-kafa-124",
       "slug": "kafa-sayi-124-selin",
-      "title": "KAFA · Sayı 124 · Selin · Jenny Valentine",
+      "title": "Selin · Jenny Valentine",
       "outlet": "KAFA",
       "date": "2025-01",
       "role": "Interviewer",
@@ -1483,7 +1489,8 @@
       "excerpt": "Selin in a full-page interview, and Jenny Valentine in conversation.",
       "description": "Two interviews in the same issue. For Müzik Kafası, a full-page interview with the musician Selin.\n\nFor the books pages, a conversation with the British young-adult author Jenny Valentine about her novel Senden Önce Senden Sonra. Janset conducted it in English and translated it into Turkish for print.",
       "source": "kafadergi.com/arsiv",
-      "issue": 124
+      "issue": 124,
+      "cardTitle": "Conversations with Selin and Jenny Valentine"
     },
     {
       "title": "Dikkat dikkat: Aradığınız sopranoya ulaşılamıyor",
@@ -1571,7 +1578,8 @@
       "featured": true,
       "excerpt": "The Turkish rock band looks back on two decades.",
       "description": "\"20 yıllık bir hikaye, redd'le baş başa bir sohbet\" (A 20-year story: a one-on-one conversation with redd), an interview with the Turkish rock band for Müzik Kafası.",
-      "source": "kafadergi.com/arsiv"
+      "source": "kafadergi.com/arsiv",
+      "cardTitle": "A conversation with redd"
     },
     {
       "title": "Mutlu hissettiren müziklerin insanı Şenceylik ile hayallerinin peşinden gitmeye dair bir sohbet",
@@ -1640,7 +1648,7 @@
     {
       "id": "wo-kafa-121",
       "slug": "kafa-sayi-121-muzik-kafasi",
-      "title": "KAFA · Sayı 121 · Müzik Kafası",
+      "title": "Yasemin Mori · Kanye West",
       "outlet": "KAFA",
       "date": "2024-10",
       "role": "Writer and editor, Müzik Kafası",
@@ -1658,7 +1666,8 @@
       "excerpt": "Yasemin Mori answers the questionnaire; Kanye West under the microscope.",
       "description": "Janset's Müzik Kafası pages: a questionnaire-style interview with Yasemin Mori, an analysis of Kanye West, reviews of new albums, news from the music world and the month's agenda.",
       "source": "kafadergi.com/arsiv",
-      "issue": 121
+      "issue": 121,
+      "cardTitle": "A conversation with Yasemin Mori"
     },
     {
       "title": "Sevdiğimiz dizinin yeni sezonunu izlemek için yıllarca beklemek zorunda mıyız?",
@@ -1728,7 +1737,7 @@
       "outlet": "KAFA",
       "date": "2024-09",
       "role": "Writer",
-      "section": "10th anniversary issue",
+      "section": "Kitap Kafası",
       "lang": "tr",
       "categories": [
         "basili",
@@ -1741,7 +1750,8 @@
       "excerpt": "A personal essay on Tezer Özlü, for KAFA's tenth anniversary.",
       "description": "\"Ortancaların İzinde: Tezer ve Ben\" (In the Footsteps of the Hydrangeas: Tezer and Me) ran in the special issue marking KAFA's tenth year and 120 issues.\n\nTezer Özlü (1943–1986), born in Simav and died in Zürich, wrote about childhood, madness, psychiatric treatment and the inner life with rare directness, in books such as Çocukluğun Soğuk Geceleri (1980) and Yaşamın Ucuna Yolculuk (1984), which follows the traces of Cesare Pavese, Franz Kafka and Fernando Pessoa.",
       "source": "kafadergi.com/arsiv",
-      "issue": 120
+      "issue": 120,
+      "cardTitle": "An essay on Tezer Özlü"
     },
     {
       "title": "Nancy Meyers filmlerinin gücü: Ben artık çiçekli kırlentler seven bir kadınım",
@@ -1848,7 +1858,8 @@
       "excerpt": "Fatih Akın's Istanbul music documentary, revisited, and Ayşe Kulin on what history teaches.",
       "description": "\"Zamansız, Hesapsız, Yeniden\" (Timeless, Unplanned, Again) reviews İstanbul Hatırası: Köprüyü Geçmek (Crossing the Bridge: The Sound of Istanbul, 2005), in which Alexander Hacke travels through the city's music scene, from street musicians and arabesk to rock and hip-hop.\n\nFor the Kitap Kafası pages, Janset interviewed Ayşe Kulin about the lessons of history, on the occasion of her novel 4 Gün 3 Gece (Everest Yayınları). Born in Istanbul in 1941, Kulin is one of Türkiye's most widely read novelists; books such as Adı: Aylin, Sevdalinka, Füreya and Nefes Nefese are built on real lives and historical events.",
       "source": "kafadergi.com/arsiv",
-      "issue": 118
+      "issue": 118,
+      "cardTitle": "A conversation with Ayşe Kulin"
     },
     {
       "title": "Son arzun nedir diye, gelip de bana sorsalar Nicholas Galitzine derim",
@@ -1955,7 +1966,8 @@
       "featured": true,
       "excerpt": "On Cüret, a novel that is first a woman's story, then the story of everyone made into the other.",
       "description": "Janset interviewed Neslihan Önderoğlu about her novel Cüret (Everest Yayınları) under the title \"Derin bir kaygının gölgesinde: Neslihan Önderoğlu ile ötekinin mücadelesi üzerine\" (In the shadow of a deep anxiety: on the struggle of the other).",
-      "source": "kafadergi.com/arsiv"
+      "source": "kafadergi.com/arsiv",
+      "cardTitle": "A conversation with Neslihan Önderoğlu"
     },
     {
       "title": "Başka bir country mümkün: Beyoncé’nin Cowboy Carter albümünü neden sevdik?",
@@ -1985,7 +1997,7 @@
       "outlet": "KAFA",
       "date": "2024-04",
       "role": "Writer and interviewer",
-      "section": "Portrait · Müzik Kafası",
+      "section": "Portrait",
       "lang": "tr",
       "categories": [
         "basili",
@@ -2000,7 +2012,8 @@
       "excerpt": "Orhan Veli at 110, and Emir Can İğrek answers the Müzik Kafası questionnaire.",
       "description": "Two pieces in the issue whose cover celebrated the poet's 110th birthday.\n\n\"Türk Şiirinin Fedaisi 110 Yaşında\" (The Devotee of Turkish Poetry Turns 110) is a portrait of Orhan Veli Kanık (1914–1950), who founded the Garip movement with Oktay Rifat and Melih Cevdet Anday and brought everyday speech into Turkish poetry.\n\nFor Müzik Kafası, a questionnaire-style interview with the musician Emir Can İğrek.",
       "source": "kafadergi.com/arsiv",
-      "issue": 115
+      "issue": 115,
+      "cardTitle": "A portrait of Orhan Veli"
     },
     {
       "title": "Televizyon dizilerinde kadın temsili problemi: ‘‘Sevim koş, feminist geldi!’’",
@@ -2061,7 +2074,8 @@
       "lang": "tr",
       "source": "",
       "slug": "kafa-yurutucu-editorluk",
-      "id": "w210"
+      "id": "w210",
+      "draft": true
     },
     {
       "title": "Seçilmiş kişiler ve dünyayı ele geçirmeye çalışan büyük kötüler: Avatar: The Last Airbender incelemesi",
@@ -2126,7 +2140,8 @@
       "image": "uploads/kafa-121-ekim-2024.jpg",
       "lang": "tr",
       "slug": "muzik-kafasi",
-      "id": "w208"
+      "id": "w208",
+      "section": "Müzik Kafası"
     },
     {
       "title": "Bir tatlı huzur ve sonsuz düşlere seyahat: Almanya’da bir Füsun Onur sergisi",
@@ -2749,7 +2764,7 @@
         "id": "7-5eK5LZ9VI",
         "short": false
       },
-      "image": "https://i.ytimg.com/vi/7-5eK5LZ9VI/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/ZcQpwEu7lLk/maxresdefault.jpg",
       "excerpt": "Medyascope's documentary trilogy on the 6 February 2023 earthquakes.",
       "description": "Janset ran social media and community management for Medyascope's documentary trilogy on the February 2023 earthquakes.\n\nIn the days of the earthquake she was also the newsroom's field editor, coordinating around ten reporters on the ground, verifying incoming copy, footage and phone reports, and directing the real-time response.",
       "lang": "tr",
@@ -5098,7 +5113,7 @@
       "date": "2017-09",
       "url": "http://www.hurriyet.com.tr/kitap-sanat/arabeskin-kiyisinda-40571550",
       "categories": [
-        "basili",
+        "dijital",
         "kultur"
       ],
       "role": "Intern editor, Kitap Sanat",
@@ -5118,7 +5133,7 @@
       "date": "2017-08",
       "url": "http://www.hurriyet.com.tr/kelebek/hurriyet-cumartesi/sanat-tatile-cikti-40546802",
       "categories": [
-        "basili",
+        "dijital",
         "kultur"
       ],
       "role": "Intern editor, Kitap Sanat",
@@ -5138,7 +5153,7 @@
       "date": "2017-07",
       "url": "http://www.hurriyet.com.tr/kitap-sanat/adalarda-sanat-surgun-kayiklari-40525862",
       "categories": [
-        "basili",
+        "dijital",
         "kultur"
       ],
       "role": "Intern editor, Kitap Sanat",
@@ -5246,7 +5261,8 @@
       "role": "",
       "lang": "tr",
       "slug": "neslihan-onderoglu-nun-curet-i",
-      "id": "w214"
+      "id": "w214",
+      "section": "Kitap Kafası"
     },
     {
       "title": "Müzik Kafası · cities and sound",
@@ -5270,7 +5286,8 @@
       "role": "",
       "lang": "tr",
       "slug": "muzik-kafasi-sehir-ve-muzik",
-      "id": "w215"
+      "id": "w215",
+      "section": "Müzik Kafası"
     },
     {
       "title": "Ayşe Kulin's 4 Gün 3 Gece",
@@ -5294,7 +5311,8 @@
       "role": "",
       "lang": "tr",
       "slug": "ayse-kulin-in-4-gun-3-gece-si",
-      "id": "w216"
+      "id": "w216",
+      "section": "Kitap Kafası"
     },
     {
       "title": "Storm Daniel",

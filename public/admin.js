@@ -14,30 +14,54 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
 });
 
-// ---------- giriş (GitHub modu) ----------
+// ---------- giriş ----------
+const showForm = id => ['loginform', 'forgotform'].forEach(f => ($('#' + f).style.display = f === id ? '' : 'none'));
 function showLogin(msg) {
-  $('#login').classList.add('on');
+  $('#login').classList.add('on'); showForm('loginform');
   $('#loginmsg').textContent = msg || '';
-  $('#token').focus();
+  $('#user').focus();
 }
-$('#loginform')?.addEventListener('submit', async e => {
+$('#loginform').addEventListener('submit', async e => {
   e.preventDefault();
   $('#loginmsg').textContent = 'Kontrol ediliyor…';
-  try { await S.login($('#token').value, $('#remember').checked); $('#login').classList.remove('on'); $('#token').value = ''; boot(); }
-  catch (err) { $('#loginmsg').textContent = err.message; }
+  try {
+    const r = await S.login($('#user').value, $('#pass').value, $('#remember').checked);
+    $('#login').classList.remove('on'); $('#pass').value = ''; $('#who').textContent = r.user || ''; boot();
+  } catch (err) { $('#loginmsg').textContent = err.message; }
 });
-$('#logout')?.addEventListener('click', () => { S.logout(); location.reload(); });
-window.addEventListener('ja:published', () => {
-  const p = $('#pub'); if (!p) return;
-  p.innerHTML = `Kaydedildi. Site yaklaşık bir dakika içinde güncellenir · <a href="https://github.com/${S.repo}/actions" target="_blank" rel="noopener">yayın durumu ↗</a>`;
-  p.classList.add('on'); clearTimeout(p._h); p._h = setTimeout(() => p.classList.remove('on'), 9000);
+$('#forgotlink').onclick = e => { e.preventDefault(); showForm('forgotform'); $('#fwho').value = $('#user').value; $('#fwho').focus(); };
+$('#backlink').onclick = e => { e.preventDefault(); showForm('loginform'); };
+$('#forgotform').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#forgotmsg').textContent = 'Gönderiliyor…';
+  try { await S.api('/forgot', 'POST', { who: $('#fwho').value }); $('#forgotmsg').textContent = 'Bu kullanıcı kayıtlıysa e-postasına bir bağlantı gönderildi. Gelen kutusunda yoksa spam klasörüne bakın.'; }
+  catch (err) { $('#forgotmsg').textContent = err.message; }
+});
+$('#logout').addEventListener('click', async () => { try { await S.logout(); } catch {} location.reload(); });
+
+// şifre değiştir
+$('#pwbtn').onclick = () => { $('#pwbox').classList.add('on'); $('#pwmsg').textContent = ''; $('#pwcur').focus(); };
+$('#pwcancel').onclick = () => { $('#pwbox').classList.remove('on'); $('#pwform').reset(); };
+$('#pwform').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('#pwnew').value !== $('#pwnew2').value) { $('#pwmsg').textContent = 'Yeni şifreler aynı değil.'; return; }
+  $('#pwmsg').textContent = 'Kaydediliyor…';
+  try { await S.api('/password', 'POST', { current: $('#pwcur').value, new: $('#pwnew').value }); $('#pwform').reset(); $('#pwbox').classList.remove('on'); toast('Şifre değişti'); }
+  catch (err) { $('#pwmsg').textContent = err.message; }
 });
 
 async function start() {
-  if (S.mode === 'github') {
-    document.body.classList.add('gh');
-    if (await S.needsLogin()) return showLogin();
+  // e-postadaki sıfırlama bağlantısı: admin?reset=<anahtar>
+  const token = new URLSearchParams(location.search).get('reset');
+  if (token) {
+    history.replaceState(null, '', location.pathname);
+    try { await S.api('/reset', 'POST', { token }); return showLogin('Yeni şifreniz e-postanıza gönderildi. Onunla giriş yapabilirsiniz.'); }
+    catch (err) { return showLogin(err.message); }
   }
+  let me;
+  try { me = await S.me(); } catch (e) { return showLogin('Sunucuya ulaşılamadı: ' + e.message); }
+  if (!me.admin) return showLogin();
+  $('#who').textContent = me.user || '';
   boot();
 }
 
@@ -59,7 +83,7 @@ function renderWorks() {
     fmt.map(x => `<div><b>${D.works.filter(w => w.categories.includes(x.id)).length}</b><span class="label">${esc(x.name)}</span></div>`).join('');
   $('#rows').innerHTML = rows.map(w => `<tr class="row" data-id="${w.id}">
     <td><button class="star ${w.featured ? 'on' : ''}" data-star="${w.id}" title="Seçilmiş işlere ekle">★</button></td>
-    <td class="label" style="white-space:nowrap">${esc(w.date || '—')}</td><td>${esc(w.title)}${w.embed ? ` <span class="label">· ${w.embed.type}</span>` : ''}</td><td>${esc(w.outlet)}</td>
+    <td class="label" style="white-space:nowrap">${esc(w.date || '—')}</td><td>${esc(w.title)}${w.draft ? ' <span class="label" style="color:#C8102E">· taslak</span>' : ''}${w.embed ? ` <span class="label">· ${w.embed.type}</span>` : ''}</td><td>${esc(w.outlet)}</td>
     <td class="tags">${w.categories.map(id => cm[id] ? `<span>${esc(cm[id].name)}</span>` : '').join('')}</td></tr>`).join('');
 }
 ['#q', '#fc', '#fo', '#ff'].forEach(s => $(s).addEventListener('input', renderWorks));
@@ -105,11 +129,14 @@ function openWork(w) {
     <div class="two">
       <div class="f"><span class="label">Rol</span><input type="text" name="role" value="${esc(v.role)}" placeholder="Writer, producer, presenter…"></div>
       <div class="f"><span class="label">Dergi sayısı (KAFA vb.)</span><input type="text" name="issue" value="${esc(v.issue || '')}" placeholder="örn. 121"></div>
+        <div class="f"><span class="label">Kart başlığı (KAFA sayıları)</span><input type="text" name="cardTitle" value="${esc(v.cardTitle || '')}" placeholder="örn. A conversation with Baran Mengüç"></div>
       <div class="f"><span class="label">Dil</span><select name="lang"><option value="tr" ${v.lang === 'tr' ? 'selected' : ''}>Türkçe</option><option value="en" ${v.lang === 'en' ? 'selected' : ''}>İngilizce</option></select></div>
     </div>
     <div class="f"><span class="label">Biçim</span><div class="checks">${group('format')}</div></div>
     <div class="f"><span class="label">Konu</span><div class="checks">${group('topic')}</div></div>
-    <div class="f"><span class="label">Yazının / işin bağlantısı</span><input type="url" name="url" value="${esc(v.url)}" placeholder="https://"></div>
+    <div class="f"><span class="label">Yazının / işin bağlantısı</span>
+      <div style="display:flex;gap:8px"><input type="url" name="url" value="${esc(v.url)}" placeholder="https://" style="flex:1"><button type="button" class="btn" id="fetchmeta" style="white-space:nowrap">Bilgileri çek</button></div>
+      <span class="hint" id="metamsg">Bağlantıyı yapıştırıp "Bilgileri çek"e basın: başlık, spot, kapak, tarih ve kurum ${w ? 'boş olan alanlara' : ''} doldurulur. YouTube bağlantısı gömülü video olarak da eklenir.</span></div>
     <div class="f"><span class="label">Gömülü içerik (YouTube veya Instagram bağlantısı)</span><input type="url" name="embed" value="${esc(embedUrl(v.embed))}" placeholder="https://www.youtube.com/watch?v=… ya da https://www.instagram.com/p/…"><span class="hint">Bağlantıyı yapıştırın; video ya da gönderi iş sayfasında oynatılır.</span></div>
     <div class="f"><span class="label">Ek videolar / gönderiler (her satıra bir bağlantı)</span><textarea name="embeds" rows="2" placeholder="https://www.youtube.com/watch?v=…">${esc((v.embeds || []).map(embedUrl).join('\n'))}</textarea><span class="hint">Doluysa iş sayfasında yukarıdakinin yerine bunların hepsi alt alta gösterilir.</span></div>
     <div class="f"><span class="label">Kapak görseli</span>
@@ -119,12 +146,41 @@ function openWork(w) {
     <div class="preview" id="pv"></div>
     <div class="f"><span class="label">Spot</span><textarea name="excerpt" rows="2" placeholder="Tek cümle: bu iş ne?">${esc(v.excerpt)}</textarea><span class="hint">Kartlarda ve iş sayfasının başında görünür. Tarih ve sayı numarasını yazmaya gerek yok; künyede zaten var.</span></div>
     <div class="f"><span class="label">Detay</span><textarea name="description" rows="7" placeholder="Tam başlık, aynı sayıdaki diğer yazılar, kişiler hakkında kısa not, rol…">${esc(v.description)}</textarea><span class="hint">Spotta yazanı tekrar etmeyin; spottan sonra okunur. Paragrafları boş satırla ayırın.</span></div>
-    <label class="label"><input type="checkbox" name="featured" ${v.featured ? 'checked' : ''}> Ana sayfada "Seçilmiş işler"de göster</label>`;
+    <label class="label"><input type="checkbox" name="featured" ${v.featured ? 'checked' : ''}> Ana sayfada "Seçilmiş işler"de göster</label>
+    <label class="label"><input type="checkbox" name="draft" ${v.draft ? 'checked' : ''}> Taslak (sitede hiçbir yerde gösterme)</label>`;
   const pv = () => {
     const f = new FormData($('#wf')), e = parseEmbed(f.get('embed')), img = f.get('image');
-    $('#pv').innerHTML = e?.type === 'youtube' ? `<img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg">` : e ? `<span class="label">Instagram · ${esc(e.id)}</span>` : img ? `<img src="${esc(img.startsWith('uploads/') && S.mode === 'github' ? `https://raw.githubusercontent.com/${S.repo}/${window.JA_BRANCH || 'main'}/${img}` : img)}">` : '<span class="label">Önizleme yok</span>';
+    $('#pv').innerHTML = e?.type === 'youtube' ? `<img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg">` : e ? `<span class="label">Instagram · ${esc(e.id)}</span>` : img ? `<img src="${esc(img.startsWith('uploads/') ? `img?u=${encodeURIComponent(img)}&w=800` : img)}">` : '<span class="label">Önizleme yok</span>';
   };
   $('#wf').oninput = pv; pv();
+  $('#fetchmeta').onclick = async () => {
+    const form = $('#wf'), url = form.url.value.trim(), msg = $('#metamsg');
+    if (!/^https?:\/\//i.test(url)) { msg.textContent = 'Önce geçerli bir bağlantı yapıştırın.'; return; }
+    $('#fetchmeta').disabled = true; msg.textContent = 'Sayfa okunuyor…';
+    try {
+      const m = await api('/meta', 'POST', { url });
+      const filled = [];
+      // yeni işte tüm alanlar, var olan işte yalnızca boş alanlar doldurulur (elle yazılanın üstüne yazılmaz)
+      const put = (name, val, label) => { const el = form[name]; if (!el || !val || (w && el.value.trim())) return; el.value = val; filled.push(label); };
+      const tail = m.site ? new RegExp('\\s+[|·–—-]\\s+' + m.site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'i') : null;
+      put('title', tail ? m.title.replace(tail, '') : m.title, 'başlık');
+      put('excerpt', m.description, 'spot');
+      put('image', m.image, 'kapak');
+      put('date', m.date, 'tarih');
+      if (m.site || m.url) {
+        const host = (() => { try { return new URL(m.url || url).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+        const known = outlets.find(o => m.site && o.toLowerCase() === m.site.toLowerCase())
+          || outlets.find(o => host && host.split('.')[0].length > 3 && o.toLowerCase().replace(/[^a-z0-9]/g, '').includes(host.split('.')[0].replace(/[^a-z0-9]/g, '')));
+        put('outlet', known || m.site, 'kurum');
+      }
+      if (m.lang && !w) { form.lang.value = m.lang; }
+      const e = parseEmbed(url);
+      if (e) put('embed', url, 'gömülü video');
+      pv();
+      msg.textContent = filled.length ? `Dolduruldu: ${filled.join(', ')}. Kontrol edip kaydedin.` : 'Doldurulacak boş alan yoktu.';
+    } catch (err) { msg.textContent = 'Olmadı: ' + err.message + '. Alanları elle doldurabilirsiniz.'; }
+    finally { $('#fetchmeta').disabled = false; }
+  };
   $('#upl').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     $('#uplmsg').textContent = 'Yükleniyor…';
@@ -141,7 +197,7 @@ $('#save').onclick = async () => {
   const body = {
     title: f.get('title').trim(), outlet: f.get('outlet').trim(), date: f.get('date') || current?.date || '', role: f.get('role').trim(),
     lang: f.get('lang'), url: f.get('url').trim(), image: f.get('image').trim(), excerpt: f.get('excerpt').trim(),
-    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, categories: f.getAll('cat'), featured: !!f.get('featured'), embed: parseEmbed(f.get('embed')), embeds: f.get('embeds').split('\n').map(x => parseEmbed(x.trim())).filter(Boolean),
+    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, cardTitle: f.get('cardTitle').trim(), categories: f.getAll('cat'), featured: !!f.get('featured'), draft: !!f.get('draft'), embed: parseEmbed(f.get('embed')), embeds: f.get('embeds').split('\n').map(x => parseEmbed(x.trim())).filter(Boolean),
   };
   if (!body.image && body.embed?.type === 'youtube') body.image = `https://i.ytimg.com/vi/${body.embed.id}/hqdefault.jpg`;
   try {
@@ -249,3 +305,28 @@ $('#savesite').onclick = async () => {
 };
 
 start();
+
+// ---------- yedekler ----------
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+const when = t => new Date(t).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+async function renderBackups() {
+  $('#bkrows').innerHTML = '<tr><td colspan="4" class="label">Yükleniyor…</td></tr>';
+  try {
+    const r = await api('/backups');
+    $('#bkinfo').textContent = `Şu an sitede ${r.current} iş var · ${r.backups.length} yedek`;
+    $('#bkrows').innerHTML = r.backups.map(b => `<tr><td>${esc(when(b.time))}</td><td>${b.works}${b.works !== r.current ? ` <span class="label">(${b.works > r.current ? '+' : ''}${b.works - r.current})</span>` : ''}</td><td>${kb(b.size)}</td>
+      <td style="text-align:right;white-space:nowrap"><button class="btn" data-dl="${esc(b.name)}">İndir</button> <button class="btn warn" data-restore="${esc(b.name)}">Bu hâle dön</button></td></tr>`).join('')
+      || '<tr><td colspan="4" class="label">Henüz yedek yok. İlk kayıttan sonra burada görünür.</td></tr>';
+  } catch (e) { $('#bkrows').innerHTML = `<tr><td colspan="4">${esc(e.message)}</td></tr>`; }
+}
+document.querySelector('.tabs [data-tab=backups]').addEventListener('click', renderBackups);
+$('#dlcurrent').onclick = () => S.download('/backups/current', 'janset-icerik.json').catch(e => toast('Hata: ' + e.message));
+$('#bkrows').addEventListener('click', async e => {
+  const dl = e.target.dataset.dl, rs = e.target.dataset.restore;
+  if (dl) return S.download('/backups/' + dl, dl).catch(err => toast('Hata: ' + err.message));
+  if (!rs) return;
+  if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Emin misiniz? Tekrar basın'; return; }
+  e.target.disabled = true; e.target.textContent = 'Geri yükleniyor…';
+  try { const r = await api('/backups/' + rs, 'POST'); toast(`Geri yüklendi: ${r.works} iş`); setTimeout(() => location.reload(), 900); }
+  catch (err) { toast('Hata: ' + err.message); renderBackups(); }
+});

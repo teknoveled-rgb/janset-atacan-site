@@ -39,11 +39,32 @@ Bağımlılık yok (Node 18+). Fontlar Google Fonts'tan, yumuşak kaydırma Leni
 
 `tools/migrate-en.py` veriyi bir kez İngilizceye taşıdı. Yeniden çalıştırmayın; düzenlemeleri admin'den yapın.
 
-## Canlı: GitHub Pages
+## Yayın: Güzel Hosting (DirectAdmin, PHP)
 
-- Her push'ta `.github/workflows/deploy.yml` çalışır: `scripts/build.mjs` siteyi `_site/` klasörüne derler (adres başına sayfa, küçültülmüş görseller, `data.json`), sonra GitHub Pages'e yayınlar.
-- **Admin:** `<site>/admin`. Giriş için yalnızca bu repoya *Contents: Read and write* izni olan bir fine-grained token gerekir. Her kayıt `data/content.json`'a bir commit olur ve site yaklaşık bir dakikada güncellenir. Görseller `uploads/` klasörüne yüklenir.
-- **Adres kökü:** repo değişkeni `SITE_BASE`. Varsayılan `/<repo-adı>/`; özel alan adı (v2.jansetatacan.com) bağlanınca `/` yapılır.
-- **Arama motorları:** `SITE_NOINDEX` varsayılan `1` (önizleme). Asıl yayında `0` yapılır.
-- **Yerelden yayın:** `npm run publish` (önce `git pull`, sonra push; admin'den gelen kayıtlarla çakışmaz).
-- Repoya yalnızca yayınlanacak dosyalar girer. Ham envanter, yedekler, görsel önbelleği, `tools/` ve `php/` bilgisayarda kalır (`.gitignore`).
+Site, Güzel Hosting'de PHP ile çalışır. İçerik sunucudaki `data/content.json` dosyasında durur. Admin oraya yazar ve kaydedilen her şey anında yayında olur. GitHub yalnızca kodun yedeğidir, yayın akışında yer almaz.
+
+| Yol | Ne |
+|---|---|
+| `php/` | Sunucu: `api.php` (içerik + giriş + görsel yükleme), `img.php` (görsel küçültme), `lib.php`, `.htaccess` şablonları |
+| `scripts/hosting.mjs` | Paketi `_hosting/` klasörüne hazırlar ve FTP ile yükler |
+| `scripts/admin-user.mjs` | Admin kullanıcı adı + şifre → `.hosting/config.php` |
+| `.hosting/` | FTP bilgileri ve admin ayarı. **Repoya girmez.** |
+
+**Hedefler:** `v2` (deneme, `v2.jansetatacan.com`, arama motorlarına kapalı) ve `live` (`jansetatacan.com`).
+
+```
+npm run admin-user -- <kullanıcı-adı>     # şifreyi sorar
+npm run hosting -- --init                 # v2'ye ilk kurulum (kod + içerik + görseller + admin)
+npm run hosting                           # yalnızca kod güncellemesi (içeriğe dokunmaz)
+npm run hosting -- --config               # admin kullanıcısını/şifresini güncelle
+npm run hosting -- --pull                 # sunucudaki içeriği bilgisayara yedekle
+npm run hosting -- --promote              # canlıya geçiş: v2'nin içeriği ve görselleri + kod → jansetatacan.com
+```
+
+Canlıya geçmeden önce DirectAdmin'den mevcut `public_html` klasörünün yedeğini alın. `--promote` eski sitenin `index.html` ve `.htaccess` dosyalarının üzerine yazar.
+
+**Giriş:** `<site>/admin` adresinde kullanıcı adı ve şifre. "Hatırla" seçilirse 60 gün, seçilmezse 12 saat açık kalır. Aynı IP'den 15 dakikada 8 hatalı denemeden sonra giriş 15 dakika kilitlenir. Yerelde (`node server.js`) giriş sorulmaz.
+
+**Yedek:** sunucu her kayıttan önce `data/backups/` içine bir kopya alır (son 40 kayıt).
+
+GitHub Pages yayını 1 Aralık 2026'da kapatıldı; workflow silindi. `scripts/build.mjs` yalnızca statik derleme için duruyor.

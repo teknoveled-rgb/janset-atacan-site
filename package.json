@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
-  "description": "Janset Atacan · portfolio. Local: node server.js · Live: GitHub Pages (scripts/build.mjs)",
+  "description": "Janset Atacan · portfolio. Local: node server.js · Live: Güzel Hosting (PHP) via scripts/hosting.mjs",
   "scripts": {
     "start": "node server.js",
-    "build": "node scripts/build.mjs",
-    "publish": "git add -A && git commit -m \"Güncelleme\" ; git pull --rebase && git push"
+    "hosting": "node scripts/hosting.mjs",
+    "admin-setup": "node scripts/admin-setup.mjs",
+    "build": "node scripts/build.mjs"
   },
   "dependencies": {
     "sharp": "0.33.5"

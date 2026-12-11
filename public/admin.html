@@ -64,11 +64,10 @@
     .login { position:fixed; inset:0; background:var(--paper); z-index:40; display:none; place-items:center; padding:24px }
     .login.on { display:grid }
     .login form { width:min(460px,100%); display:grid; gap:12px }
-    .login input[type=password] { border:1px solid var(--line); background:#fbfaf7; border-radius:6px; padding:10px 12px; width:100%; font-family:var(--mono); font-size:13px }
+    .login input[type=password], .login input[type=text] { border:1px solid var(--line); background:#fbfaf7; border-radius:6px; padding:10px 12px; width:100%; font-family:var(--mono); font-size:13px }
     .pub { position:fixed; left:50%; bottom:70px; transform:translate(-50%,160px); background:#fbfaf7; border:1px solid var(--ink); padding:10px 16px; border-radius:999px; font-size:13px; transition:transform .4s cubic-bezier(.22,1,.36,1); z-index:30; white-space:nowrap }
     .pub.on { transform:translate(-50%,0) }
     .pub a { text-decoration:underline }
-    body.gh #logout { display:inline-block !important }
   </style>
 </head>
 <body>
@@ -79,8 +78,9 @@
       <button data-tab="cats">Kategoriler</button>
       <button data-tab="home">Ana sayfa</button>
       <button data-tab="site">Site bilgileri</button>
+      <button data-tab="backups">Yedekler</button>
     </nav>
-    <div style="display:flex;gap:8px"><a class="btn" href="./" target="_blank">Siteyi aç ↗</a><button class="btn" id="logout" style="display:none">Çıkış</button></div>
+    <div style="display:flex;gap:8px"><a class="btn" href="./" target="_blank">Siteyi aç ↗</a><span class="label" id="who"></span><button class="btn" id="pwbtn">Şifre</button><button class="btn" id="logout">Çıkış</button></div>
   </header>
   <main>
     <section class="panel on" id="p-works">
@@ -116,6 +116,13 @@
       <form id="siteform" class="cards" style="gap:14px"></form>
       <div class="bar" style="margin-top:16px"><button class="btn dark" id="savesite">Kaydet</button></div>
     </section>
+
+    <section class="panel" id="p-backups">
+      <h2>Yedekler</h2>
+      <p class="sub">Her kayıttan önce sitenin o anki hâli otomatik olarak yedeklenir; son 40 yedek saklanır. Bir şey yanlışlıkla silinir ya da bozulursa buradan önceki bir hâle dönebilirsiniz. Geri yüklemeden önce şimdiki hâl de yedeklenir, yani geri yükleme de geri alınabilir. Ayda bir "Şimdiki içeriği indir" ile bilgisayarınıza da bir kopya alın.</p>
+      <div class="bar"><button class="btn dark" id="dlcurrent">Şimdiki içeriği indir</button><span class="label" id="bkinfo"></span></div>
+      <table><thead><tr><th style="width:220px">Tarih</th><th style="width:120px">İş sayısı</th><th style="width:100px">Boyut</th><th></th></tr></thead><tbody id="bkrows"></tbody></table>
+    </section>
   </main>
 
   <aside class="drawer" id="drawer">
@@ -128,18 +135,30 @@
   <div class="login" id="login">
     <form id="loginform">
       <h2>Admin girişi</h2>
-      <p class="sub">Bu panel içeriği doğrudan GitHub'daki site reposuna kaydeder. Giriş için yalnızca bu repoya yazma izni olan bir GitHub erişim anahtarı gerekir.</p>
-      <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" required>
-      <label class="label"><input type="checkbox" id="remember"> Bu tarayıcıda hatırla</label>
+      <input type="text" id="user" placeholder="Kullanıcı adı ya da e-posta" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      <input type="password" id="pass" placeholder="Şifre" autocomplete="current-password" required>
+      <label class="label"><input type="checkbox" id="remember" checked> Bu tarayıcıda hatırla (60 gün)</label>
       <button class="btn dark" type="submit">Giriş</button>
       <p class="hint" id="loginmsg"></p>
-      <details class="hint"><summary>Anahtar nasıl alınır?</summary>
-        <ol style="margin:8px 0 0 18px;display:grid;gap:4px">
-          <li>GitHub'da Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
-          <li>Repository access: <b>Only select repositories</b> → bu sitenin reposu.</li>
-          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Başka izin gerekmez.</li>
-          <li>Oluşan anahtarı buraya yapıştırın. Anahtar yalnızca bu tarayıcıda durur.</li>
-        </ol></details>
+      <a href="#" class="hint" id="forgotlink" style="text-decoration:underline">Şifremi unuttum</a>
+    </form>
+    <form id="forgotform" style="display:none">
+      <h2>Şifremi unuttum</h2>
+      <p class="sub">Kullanıcı adınızı ya da e-postanızı yazın. Kayıtlı adresinize bir bağlantı gelir; bağlantıyı açınca yeni şifreniz e-postayla gönderilir.</p>
+      <input type="text" id="fwho" placeholder="Kullanıcı adı ya da e-posta" autocapitalize="off" spellcheck="false" required>
+      <button class="btn dark" type="submit">Bağlantı gönder</button>
+      <p class="hint" id="forgotmsg"></p>
+      <a href="#" class="hint" id="backlink" style="text-decoration:underline">Girişe dön</a>
+    </form>
+  </div>
+  <div class="login" id="pwbox">
+    <form id="pwform">
+      <h2>Şifre değiştir</h2>
+      <input type="password" id="pwcur" placeholder="Mevcut şifre" autocomplete="current-password" required>
+      <input type="password" id="pwnew" placeholder="Yeni şifre (en az 10 karakter)" autocomplete="new-password" minlength="10" required>
+      <input type="password" id="pwnew2" placeholder="Yeni şifre (tekrar)" autocomplete="new-password" minlength="10" required>
+      <div style="display:flex;gap:8px"><button class="btn dark" type="submit">Kaydet</button><button class="btn" type="button" id="pwcancel">Vazgeç</button></div>
+      <p class="hint" id="pwmsg"></p>
     </form>
   </div>
   <script src="admin-store.js"></script>
