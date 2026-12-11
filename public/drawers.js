@@ -94,7 +94,17 @@
   // YouTube covers that come as 4:3 frames carry black bars top and bottom: mark them so CSS crops the bars away
   document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && /ytimg/.test(decodeURIComponent(i.src)) && Math.abs(i.naturalWidth / i.naturalHeight - 4 / 3) < .02) i.classList.add('lb'); }, true);
   // Instagram posts load only when their drawer opens (or scrolls into view on phones)
-  const loadIG = root => root.querySelectorAll('[data-ig]:not(.on)').forEach(b => { b.classList.add('on'); b.innerHTML = `<iframe src="https://www.instagram.com/p/${esc(b.dataset.ig)}/embed/" title="Instagram post" scrolling="no"></iframe>`; });
+  // the address Instagram's own embed.js builds (with the embedding site); the bare /embed/ address can stay blank on phones
+  const igSrc = (id, cap) => `https://www.instagram.com/p/${encodeURIComponent(id)}/embed/${cap ? 'captioned/' : ''}?cr=1&v=14&wp=${Math.round(Math.min(540, innerWidth))}&rd=${encodeURIComponent(location.origin)}&rp=${encodeURIComponent(location.pathname)}`;
+  const loadIG = root => root.querySelectorAll('[data-ig]:not(.on)').forEach(b => { b.classList.add('on'); b.innerHTML = `<iframe src="${esc(igSrc(b.dataset.ig))}" title="Instagram post" scrolling="no" allowtransparency="true" frameborder="0"></iframe>`; igFallback(b); });
+  // a post that has not drawn itself after 8 s (blocked, offline) becomes a text tile instead of a blank box
+  const igOK = new WeakSet();
+  addEventListener('message', e => { if (/instagram\.com$/.test((() => { try { return new URL(e.origin).hostname; } catch { return ''; } })())) document.querySelectorAll('.igb iframe, iframe.ig').forEach(f => { if (f.contentWindow === e.source) igOK.add(f); }); });
+  const igFallback = b => setTimeout(() => {
+    const f = b.querySelector('iframe'); if (!f || igOK.has(f)) return;
+    const w = bySlug.get(b.closest('[data-s]')?.dataset.s); if (!w) return;
+    b.classList.add('fail'); b.innerHTML = `<div class="tile"><span class="up">${ol(w)} · Instagram</span><q lang="${langOf(w)}">${esc((w.excerpt || titleOf(w)).slice(0, 220))}</q></div>`;
+  }, 8000);
   const igIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { loadIG(e.target.parentNode); igIO.unobserve(e.target); } }), { rootMargin: '200px' });
 
   /* footer: contact */
@@ -123,7 +133,7 @@
     const { h } = head(w);
     const extra = (w.embeds || []).map(e => e.type === 'youtube' ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(e.id)}" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen></iframe></div>` : embedHTML(e)).join('');
     const media = yt(w) ? `<div class="vid"><img src="${esc(im(w, 1800))}" alt=""><button data-yt="${esc(yt(w))}" aria-label="Play"><span>${I.play}</span></button></div>`
-      : ig(w) && !w.image ? `<iframe class="ig" src="https://www.instagram.com/p/${esc(ig(w))}/embed/captioned/" title="Instagram post" scrolling="no"></iframe>`
+      : ig(w) && !w.image ? `<iframe class="ig" src="${esc(igSrc(ig(w), 1))}" title="Instagram post" scrolling="no" allowtransparency="true" frameborder="0"></iframe>`
       : cover(w) ? `<img src="${esc(im(w, 1800))}" alt="">` : '';
     const fm = (w.categories || []).filter(c => FMT[c]).map(c => FMT[c]).join(', ');
     const orig = w.titleEn && w.titleEn !== w.title ? w.title : '';
