@@ -30,7 +30,7 @@
   const lists = Object.fromEntries(DR.map(g => [g.k, g]));
   const C = [['#FDFDFD', '#1E1299'], ['#1E1299', '#FDFDFD'], ['#E8E6F6', '#1E1299'], ['#F3F1EC', '#1E1299'], ['#0F0B3D', '#FDFDFD'], ['#C9C4F0', '#1E1299'], ['#1E1299', '#FDFDFD'], ['#E8E6F6', '#1E1299']];
 
-  const card = (w, k, c) => { const [h, s] = head(w); return `<a class="card" href="work/${esc(w.slug)}" data-s="${esc(w.slug)}" data-k="${k}" style="--c:${Math.min(c, 7)}"><div class="im"><img src="${esc(im(w))}" alt="" decoding="async" loading="${c < 5 ? 'eager' : 'lazy'}"></div><div class="k up">${s}${w.date ? ' · ' + dt(w.date) : ''}</div><h3>${h}</h3>${k === 'sel' && w.excerpt ? `<p class="ex">${esc(w.excerpt)}</p>` : ''}</a>`; };
+  const card = (w, k, c) => { const [h, s] = head(w); return `<a class="card" href="work/${esc(w.slug)}" data-s="${esc(w.slug)}" data-k="${k}" style="--c:${Math.min(c, 7)}"><div class="im"><img src="${esc(im(w))}" alt="" decoding="async" loading="${c < 5 ? 'eager' : 'lazy'}"></div><div class="k up">${s}${w.date ? ' · ' + dt(w.date) : ''}</div><h3>${h}</h3>${k === 'sel' ? `<p class="ex">${esc(w.excerpt || '')}</p>` : ''}</a>`; };
 
   const st = document.getElementById('st');
   const [first, ...rest] = site.name.split(' ');
@@ -45,6 +45,8 @@
         <div class="row">${g.list.map((w, c) => card(w, g.k, c)).join('')}</div>
         <div class="prog"><i></i></div></div></div>`).join('');
   const drs = [...st.children], N = drs.length;
+  // YouTube covers that come as 4:3 frames carry black bars top and bottom: mark them so CSS crops the bars away
+  document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && /ytimg/.test(decodeURIComponent(i.src)) && Math.abs(i.naturalWidth / i.naturalHeight - 4 / 3) < .02) i.classList.add('lb'); }, true);
   drs.forEach((el, j) => { const [bg, fg] = C[j % C.length]; el.style.setProperty('--bg', bg); el.style.setProperty('--fg', fg); el.style.setProperty('--line', `color-mix(in srgb, ${fg} 22%, transparent)`); el.style.setProperty('--i', j); });
 
   /* footer */
