@@ -77,7 +77,7 @@
     DR.map(g => `<div class="dr fmt ${g.k === 'sel' ? 'sel' : ''} ${g.k === 'sosyal' ? 'feed' : ''}">
       <div class="sp"><span class="ar">${I.right}</span><span class="lb">${esc(g.v)}</span></div>
       <div class="bd"><div class="hd"><h2>${esc(g.v)}</h2>${g.more ? `<a class="all" href="category/${esc(g.slug)}" data-go="category/${esc(g.slug)}">See all <span>${I.right}</span></a>` : ''}</div>
-        <div class="row">${g.list.map((w, c) => card(w, g.k, c, { feed: g.k === 'sosyal' })).join('')}</div>
+        <div class="row">${g.list.map((w, c) => card(w, g.k, c, { feed: 1 })).join('')}</div>
         <div class="prog"><i></i></div></div></div>`).join('');
   const drs = [...st.children], N = drs.length;
   drs.forEach((el, j) => { const [bg, fg] = C[j % C.length]; el.style.setProperty('--bg', bg); el.style.setProperty('--fg', fg); el.style.setProperty('--line', `color-mix(in srgb, ${fg} 22%, transparent)`); el.style.setProperty('--i', j); });
@@ -128,7 +128,8 @@
           ${w.url ? `<a class="go" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(goLabel(w))} <span>${I.out}</span></a>` : ''}
           <dl>${orig ? `<dt>Original title</dt><dd lang="${trLike(orig) || w.lang === 'tr' ? 'tr' : 'en'}">${esc(orig)}</dd>` : ''}${w.role ? `<dt>Role</dt><dd>${esc(w.role)}</dd>` : ''}${fm ? `<dt>Format</dt><dd>${esc(fm)}</dd>` : ''}</dl>
         </div></div>
-      ${more.length ? `<div class="more"><h4>More in ${esc(g.v)}</h4><div class="rw">${more.map((x, c) => card(x, g.k, c, { lazy: 1 })).join('')}</div></div>` : ''}`;
+      ${more.length ? `<div class="more"><h4>More in ${esc(g.v)}</h4><div class="rw">${more.map((x, c) => card(x, g.k, c, { lazy: 1, feed: 1 })).join('')}</div></div>` : ''}`;
+    PN.querySelectorAll('.more [data-ig]').forEach(b => igIO.observe(b));
     PN.scrollTop = 0; reveal(); document.title = `${titleOf(w)} · ${site.name}`; return true;
   };
 
@@ -226,6 +227,9 @@
     if (i !== cur && (Math.floor(f) >= N - 1 || Math.abs(f - Math.round(f)) > 0.03)) open(i);   // small dead zone between drawers; none past the last
   };
   if (!mq.matches) st.querySelectorAll('[data-ig]').forEach(b => igIO.observe(b));
+  // phones: the section under the sticky header turns its arrow to point along the row; it turns back on leaving
+  const here = () => { if (mq.matches) return; drs.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('here', r.top <= 1 && r.bottom > innerHeight * .45); }); };
+  addEventListener('scroll', here, { passive: true }); here();
 
   /* smooth wheel (desktop pointer only); off while a full-page drawer is open */
   const fine = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
