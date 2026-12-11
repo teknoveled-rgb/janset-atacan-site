@@ -39,7 +39,16 @@
   const BEST = ['zirve-icinde-zirve', 'kaotik-hisler', 'kaliplarin-disinda', 'deprem-belgesel', 'almanyada-afd', 'sesli-ekonomi-ve-cnbc', 'derin-duygulara', 'eski-carsi', 'secim-101', 'muzik-kafasi-eylul', 'kokleri-tanidik', 'medyascope-english'];
   const rank = w => { const i = BEST.findIndex(p => w.slug.startsWith(p)); return i < 0 ? 99 : i; };
   const best = works.filter(w => cover(w) && (w.featured || rank(w) < 99) && !/bozcaada/.test(w.slug)).sort((a, b) => rank(a) - rank(b) || byDate(a, b)).slice(0, 12);
-  const pick = (k, max) => { const all = works.filter(w => has(w, k) && (k === 'sosyal' ? ig(w) : visual(w))); const f = all.filter(w => w.featured).sort(byDate); const r = all.filter(w => !w.featured).sort(byDate); return { list: [...f, ...r].slice(0, max), more: works.filter(w => has(w, k)).length > max }; };
+  const inSel = new Set(best.map(w => w.slug));
+  // a format drawer skips what Selected already shows (they stay in See all); starred first, then newest
+  const pick = (k, max) => {
+    const ok = w => has(w, k) && (k === 'sosyal' ? ig(w) : visual(w));
+    const order = l => [...l.filter(w => w.featured).sort(byDate), ...l.filter(w => !w.featured).sort(byDate)];
+    const own = order(works.filter(w => ok(w) && !inSel.has(w.slug)));
+    // a short drawer (Projects) keeps its Selected pieces, after its own
+    const list = (own.length < 6 ? [...own, ...order(works.filter(w => ok(w) && inSel.has(w.slug)))] : own).slice(0, max);
+    return { list, more: works.filter(w => has(w, k)).length > list.length };
+  };
 
   const formats = categories.filter(c => c.group === 'format');
   const topics = categories.filter(c => c.group !== 'format' && works.some(w => has(w, c.id)));
