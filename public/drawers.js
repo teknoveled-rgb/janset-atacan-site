@@ -42,8 +42,17 @@
   const inSel = new Set(best.map(w => w.slug));
   // a format drawer skips what Selected already shows (they stay in See all); starred first, then newest
   const pick = (k, max) => {
-    const ok = w => has(w, k) && (k === 'sosyal' ? ig(w) : visual(w));
-    const order = l => [...l.filter(w => w.featured).sort(byDate), ...l.filter(w => !w.featured).sort(byDate)];
+    // On Feed holds the Instagram posts; the other drawers show pictures and video
+    const ok = w => has(w, k) && (k === 'sosyal' ? ig(w) : !!cover(w));
+    const order = l => {
+      const f = l.filter(w => w.featured).sort(byDate), r = l.filter(w => !w.featured).sort(byDate);
+      if (k !== 'dijital') return [...f, ...r];
+      // Online: starred first, then the rest taken in turn from each outlet so one outlet does not fill the row
+      const pool = {}; r.forEach(w => (pool[w.outlet] = pool[w.outlet] || []).push(w));
+      const out = [...f], n = {}; f.forEach(w => (n[w.outlet] = (n[w.outlet] || 0) + 1));
+      while (Object.values(pool).some(a => a.length)) { const o = Object.keys(pool).filter(x => pool[x].length).sort((a, b) => (n[a] || 0) - (n[b] || 0) || byDate(pool[a][0], pool[b][0]))[0]; out.push(pool[o].shift()); n[o] = (n[o] || 0) + 1; }
+      return out;
+    };
     const own = order(works.filter(w => ok(w) && !inSel.has(w.slug)));
     // a short drawer (Projects) keeps its Selected pieces, after its own
     const list = (own.length < 6 ? [...own, ...order(works.filter(w => ok(w) && inSel.has(w.slug)))] : own).slice(0, max);
@@ -85,7 +94,7 @@
   // YouTube covers that come as 4:3 frames carry black bars top and bottom: mark them so CSS crops the bars away
   document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && /ytimg/.test(decodeURIComponent(i.src)) && Math.abs(i.naturalWidth / i.naturalHeight - 4 / 3) < .02) i.classList.add('lb'); }, true);
   // Instagram posts load only when their drawer opens (or scrolls into view on phones)
-  const loadIG = root => root.querySelectorAll('[data-ig]:not(.on)').forEach(b => { b.classList.add('on'); b.innerHTML = `<iframe src="https://www.instagram.com/p/${esc(b.dataset.ig)}/embed/" title="Instagram post" loading="lazy" scrolling="no"></iframe>`; });
+  const loadIG = root => root.querySelectorAll('[data-ig]:not(.on)').forEach(b => { b.classList.add('on'); b.innerHTML = `<iframe src="https://www.instagram.com/p/${esc(b.dataset.ig)}/embed/" title="Instagram post" scrolling="no"></iframe>`; });
   const igIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { loadIG(e.target.parentNode); igIO.unobserve(e.target); } }), { rootMargin: '200px' });
 
   /* footer: contact */
@@ -226,7 +235,8 @@
     const f = pos + 0.5, i = Math.min(N - 1, Math.floor(f));
     if (i !== cur && (Math.floor(f) >= N - 1 || Math.abs(f - Math.round(f)) > 0.03)) open(i);   // small dead zone between drawers; none past the last
   };
-  if (!mq.matches) st.querySelectorAll('[data-ig]').forEach(b => igIO.observe(b));
+  const rowIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { loadIG(e.target); rowIO.unobserve(e.target); } }), { rootMargin: '300px 0px' });
+  if (!mq.matches) st.querySelectorAll('.row').forEach(r => { if (r.querySelector('[data-ig]')) rowIO.observe(r); });
   // phones: the section under the sticky header turns its arrow to point along the row; it turns back on leaving
   const here = () => { if (mq.matches) return; drs.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle('here', r.top <= 1 && r.bottom > innerHeight * .45); }); };
   addEventListener('scroll', here, { passive: true }); here();
