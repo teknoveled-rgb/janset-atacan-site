@@ -27,12 +27,19 @@
   };
   const kline = w => `${head(w).s}${w.date ? ` · <span lang="en">${dt(w.date)}</span>` : ''}`;
   const visual = w => !!cover(w) || !!ig(w);
+  // icons are drawn, not typed: iOS and Android show ▶ ↗ → as coloured emoji
+  const svg = (d, vb = '0 0 24 24') => `<svg class="ic" viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const I = {
+    right: svg('<path d="M4 12h15M13 6l6 6-6 6"/>'), left: svg('<path d="M20 12H5M11 6l-6 6 6 6"/>'),
+    out: svg('<path d="M7 17 17 7M9 7h8v8"/>'), close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+    play: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`,
+  };
 
   // Selected: starred works; the agreed best-work order first, then newest
   const BEST = ['zirve-icinde-zirve', 'kaotik-hisler', 'kaliplarin-disinda', 'deprem-belgesel', 'almanyada-afd', 'sesli-ekonomi-ve-cnbc', 'derin-duygulara', 'eski-carsi', 'secim-101', 'muzik-kafasi-eylul', 'kokleri-tanidik', 'medyascope-english'];
   const rank = w => { const i = BEST.findIndex(p => w.slug.startsWith(p)); return i < 0 ? 99 : i; };
   const best = works.filter(w => cover(w) && (w.featured || rank(w) < 99) && !/bozcaada/.test(w.slug)).sort((a, b) => rank(a) - rank(b) || byDate(a, b)).slice(0, 12);
-  const pick = (k, max) => { const all = works.filter(w => has(w, k) && visual(w)); const f = all.filter(w => w.featured).sort(byDate); const r = all.filter(w => !w.featured).sort(byDate); return { list: [...f, ...r].slice(0, max), more: works.filter(w => has(w, k)).length > max }; };
+  const pick = (k, max) => { const all = works.filter(w => has(w, k) && (k === 'sosyal' ? ig(w) : visual(w))); const f = all.filter(w => w.featured).sort(byDate); const r = all.filter(w => !w.featured).sort(byDate); return { list: [...f, ...r].slice(0, max), more: works.filter(w => has(w, k)).length > max }; };
 
   const formats = categories.filter(c => c.group === 'format');
   const topics = categories.filter(c => c.group !== 'format' && works.some(w => has(w, c.id)));
@@ -45,7 +52,7 @@
   const card = (w, k, c, opt = {}) => {
     const { h } = head(w), st = `style="--c:${Math.min(c, 7)}"`;
     const meta = `<div class="k up">${kline(w)}</div><h3>${h}</h3>${k === 'sel' ? `<p class="ex">${esc(w.excerpt || '')}</p>` : ''}`;
-    if (opt.feed && ig(w) && !w.image) return `<div class="card post" ${st}><div class="im igb" data-ig="${esc(ig(w))}"></div><a class="pm" href="work/${esc(w.slug)}" data-s="${esc(w.slug)}" data-k="${k}">${meta}</a></div>`;
+    if (opt.feed && ig(w) && !w.image) return `<a class="card post" href="work/${esc(w.slug)}" data-s="${esc(w.slug)}" data-k="${k}" ${st}><div class="im igb" data-ig="${esc(ig(w))}"></div>${meta}</a>`;
     const pic = cover(w) ? `<img src="${esc(im(w))}" alt="" decoding="async" loading="${c < 5 && !opt.lazy ? 'eager' : 'lazy'}">`
       : `<div class="tile"><span class="up">${ol(w)}${ig(w) ? ' · Instagram' : ''}</span><q lang="${langOf(w)}">${esc((w.excerpt || titleOf(w)).slice(0, 220))}</q></div>`;
     return `<a class="card" href="work/${esc(w.slug)}" data-s="${esc(w.slug)}" data-k="${k}" ${st}><div class="im">${pic}</div>${meta}</a>`;
@@ -54,13 +61,13 @@
   const st = document.getElementById('st');
   const [first, ...rest] = site.name.split(' ');
   st.innerHTML = `<div class="dr hero open">
-      <div class="sp"><span class="ar">→</span><span class="lb">${esc(site.name)}</span></div>
+      <div class="sp"><span class="ar">${I.right}</span><span class="lb">${esc(site.name)}</span></div>
       <div class="bd"><div class="tx"><nav><a href="work" data-go="work">Work</a><a href="#about" data-about>About</a><a href="#contact" data-contact>Contact</a></nav><h1><span class="ln"><span>${esc(first)}</span></span><span class="ln"><span>${esc(rest.join(' '))}</span></span></h1>
         <div class="meta"><div class="up" lang="en"><div>${esc(site.title)}</div><div>${esc(site.location)}</div></div><p>${esc(site.intro)}</p></div></div>
         <div class="ph"><img src="assets/janset-hero.jpg" alt="${esc(site.name)}" decoding="async" fetchpriority="high"></div></div></div>` +
     DR.map(g => `<div class="dr fmt ${g.k === 'sel' ? 'sel' : ''} ${g.k === 'sosyal' ? 'feed' : ''}">
-      <div class="sp"><span class="ar">→</span><span class="lb">${esc(g.v)}</span></div>
-      <div class="bd"><div class="hd"><h2>${esc(g.v)}</h2>${g.more ? `<a class="all" href="category/${esc(g.slug)}" data-go="category/${esc(g.slug)}">See all <span>→</span></a>` : ''}</div>
+      <div class="sp"><span class="ar">${I.right}</span><span class="lb">${esc(g.v)}</span></div>
+      <div class="bd"><div class="hd"><h2>${esc(g.v)}</h2>${g.more ? `<a class="all" href="category/${esc(g.slug)}" data-go="category/${esc(g.slug)}">See all <span>${I.right}</span></a>` : ''}</div>
         <div class="row">${g.list.map((w, c) => card(w, g.k, c, { feed: g.k === 'sosyal' })).join('')}</div>
         <div class="prog"><i></i></div></div></div>`).join('');
   const drs = [...st.children], N = drs.length;
@@ -84,7 +91,7 @@
   let dtOpen = false, ctx = null, allState = { slug: '', q: '' };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const goLabel = w => /youtu/.test(w.url || '') ? 'Watch on YouTube' : /instagram\.com/.test(w.url || '') ? 'View on Instagram' : `Read on ${outletName(w) || host(w.url)}`;
-  const bar = (left, nav) => `<div class="bar"><div class="nv"><b>${esc(left)}</b>${nav ? `<button data-nav="-1">← Previous</button><button data-nav="1">Next →</button>` : ''}</div><button class="cl" data-close>Close <b>×</b></button></div>`;
+  const bar = (left, nav) => `<div class="bar"><div class="nv"><b>${esc(left)}</b>${nav ? `<button data-nav="-1">${I.left} Previous</button><button data-nav="1">Next ${I.right}</button>` : ''}</div><button class="cl" data-close>Close <b>${I.close}</b></button></div>`;
   const reveal = () => {
     if (!dtOpen) { dtOpen = true; DT.classList.add('on'); document.documentElement.style.overflow = 'hidden'; return; }
     const a = PN.querySelector('.art, .ab, .aw'); if (!a) return; a.style.transition = 'none'; a.style.opacity = 0;
@@ -97,7 +104,7 @@
     ctx = { k: g?.k, list, i: list.findIndex(x => x.slug === slug) };
     const { h } = head(w);
     const extra = (w.embeds || []).map(e => e.type === 'youtube' ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(e.id)}" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen></iframe></div>` : embedHTML(e)).join('');
-    const media = yt(w) ? `<div class="vid"><img src="${esc(im(w, 1800))}" alt=""><button data-yt="${esc(yt(w))}" aria-label="Play"><span>▶</span></button></div>`
+    const media = yt(w) ? `<div class="vid"><img src="${esc(im(w, 1800))}" alt=""><button data-yt="${esc(yt(w))}" aria-label="Play"><span>${I.play}</span></button></div>`
       : ig(w) && !w.image ? `<iframe class="ig" src="https://www.instagram.com/p/${esc(ig(w))}/embed/captioned/" title="Instagram post" scrolling="no"></iframe>`
       : cover(w) ? `<img src="${esc(im(w, 1800))}" alt="">` : '';
     const fm = (w.categories || []).filter(c => FMT[c]).map(c => FMT[c]).join(', ');
@@ -109,7 +116,7 @@
           <h2>${h}</h2>
           ${w.excerpt ? `<p class="lead">${esc(w.excerpt)}</p>` : ''}
           ${w.description ? `<p class="ds">${esc(w.description)}</p>` : ''}
-          ${w.url ? `<a class="go" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(goLabel(w))} <span>↗</span></a>` : ''}
+          ${w.url ? `<a class="go" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(goLabel(w))} <span>${I.out}</span></a>` : ''}
           <dl>${orig ? `<dt>Original title</dt><dd lang="${trLike(orig) || w.lang === 'tr' ? 'tr' : 'en'}">${esc(orig)}</dd>` : ''}${w.role ? `<dt>Role</dt><dd>${esc(w.role)}</dd>` : ''}${fm ? `<dt>Format</dt><dd>${esc(fm)}</dd>` : ''}</dl>
         </div></div>
       ${more.length ? `<div class="more"><h4>More in ${esc(g.v)}</h4><div class="rw">${more.map((x, c) => card(x, g.k, c, { lazy: 1 })).join('')}</div></div>` : ''}`;
