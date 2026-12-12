@@ -45,7 +45,8 @@
   // a format drawer skips what Selected already shows (they stay in See all); starred first, then newest
   const pick = (k, max) => {
     // On Feed holds the Instagram posts; the other drawers show pictures and video
-    const ok = w => has(w, k) && (k === 'sosyal' ? ig(w) : !!cover(w));
+    // Projects is short and every project counts: one without a picture shows as a text card
+    const ok = w => has(w, k) && (k === 'sosyal' ? ig(w) : k === 'proje' || !!cover(w));
     const order = l => {
       const f = l.filter(w => w.featured).sort(byDate), r = l.filter(w => !w.featured).sort(byDate);
       if (k !== 'dijital') return [...f, ...r];
