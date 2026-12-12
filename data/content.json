@@ -34,34 +34,39 @@
         "id": "hero",
         "type": "hero",
         "visible": true,
-        "title": ""
+        "title": "",
+        "subtitle": ""
       },
       {
         "id": "about",
         "type": "about",
         "visible": true,
-        "title": "About"
+        "title": "About",
+        "subtitle": ""
       },
       {
         "id": "panels",
         "type": "panels",
         "visible": true,
-        "title": ""
+        "title": "",
+        "subtitle": ""
       },
       {
         "id": "all",
         "type": "all",
         "visible": false,
-        "title": "All work"
+        "title": "All work",
+        "subtitle": ""
       }
     ],
     "theme": "drawers",
     "selected": [
       "w199",
       "w034",
-      "w216",
-      "w240",
+      "w114",
       "w195",
+      "w240",
+      "w216",
       "w115",
       "w192",
       "w194",
@@ -2030,7 +2035,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "12-sanatci-bir-album-iki-sehir-benim-sehrim-benim-sesim-ankarayi-kesfe",
       "id": "w001",
       "titleEn": "12 artists, one album, two cities: Benim Şehrim Benim Sesim sets out to explore Ankara"
@@ -2277,7 +2282,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "almanyada-asiri-sagin-onlenemeyen-yukselisi-afdnin-soylemleri-toplumda",
       "id": "w002",
       "titleEn": "The unstoppable rise of the far right in Germany: How is the AfD’s rhetoric resonating with the public?"
@@ -2320,7 +2325,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "dort-gun-173-galeri-1-000-eser-art-cologne-picassoyu-3-75-milyon",
       "id": "w003",
       "titleEn": "Four days, 173 galleries, 1,000 works: Art Cologne offers a Picasso for €3.75 million"
@@ -2343,7 +2348,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "platform-11de-baslayan-ic-ice-bir-yolculuk-anadolu-muzigi-almanyada",
       "id": "w004",
       "titleEn": "An “İç İçe” journey that began at Platform 11: Anatolian music lives on in Germany with new voices"
@@ -2366,7 +2371,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "ozgun-sesleri-bulusturan-beats-by-girlz-turkiye-festivali-devam-ediyor",
       "id": "w005",
       "titleEn": "The Beats by Girlz Türkiye Festival, bringing original voices together, continues | Eda Baba: “Being among talented women who excel in their fields is inspiring”"
@@ -2408,7 +2413,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "turkiyede-kalanlar-anlatiyor-kacmis-olmak-istemiyorum-gitmek-icin",
       "id": "w006",
       "titleEn": "Those who stayed in Turkey speak: “I don’t want to have fled, I don’t want to leave just for the sake of leaving”"
@@ -2451,7 +2456,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "almanyadan-turkiyeye-iki-doktorun-hikayesi-hayat-kolay-degil-ve-utopik",
       "id": "w007",
       "titleEn": "Two doctors’ story, from Germany to Turkey: “Life isn’t easy, and there’s no room for utopian thinking”"
@@ -2559,7 +2564,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "foca-film-gunleri-basliyor-festival-koordinatoru-deborah-demirtas",
       "id": "w008",
       "titleEn": "Foça Film Günleri begins | Festival coordinator Deborah Demirtaş: “We are losing local cultures in the process of globalisation”"
@@ -2581,7 +2586,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "bag-bozumu-domates-receli-ve-cazin-ritmi-bozcaadada-uc-gun",
       "id": "w009",
       "titleEn": "Grape harvest, tomato jam and the rhythm of jazz: Three days on Bozcaada"
@@ -2603,7 +2608,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "yine-yeni-yeniden-bag-bozumunun-eslikcisi-bozcaada-caz-festivali-cazin",
       "id": "w010",
       "titleEn": "Again, anew, once more: Bozcaada Jazz Festival, companion to the grape harvest, celebrates the universality of jazz"
@@ -2626,7 +2631,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "bogazda-acik-hava-sinemasi-deneyimi-klasik-sinemanin-ruhu-bir-yaz",
       "id": "w011",
       "titleEn": "Open-air cinema on the Bosphorus: The spirit of classic cinema lives on at Bir Yaz Gecesi Festivali"
@@ -2768,7 +2773,7 @@
         "video",
         "siyaset"
       ],
-      "role": "Creator, researcher, writer, shooter and editor",
+      "role": "Creator, researcher, writer, presenter, videographer and editor",
       "featured": true,
       "embed": {
         "type": "youtube",
@@ -2824,7 +2829,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "mekansal-determinizm-projesi-istanbul-finans-merkezi-kente-faydadan-cok",
       "id": "w012",
       "titleEn": "A project in spatial determinism: Will the Istanbul Finance Centre do the city more harm than good?"
@@ -2847,7 +2852,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "nedim-hazar-bora-almanya-turkulerini-anlatiyor-muzik-her-zaman",
       "id": "w013",
       "titleEn": "Nedim Hazar Bora on Almanya Türküleri: “Music is always oppositional”"
@@ -3042,7 +3047,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "cop27da-neler-oldu-turkiyenin-beyani-ne-anlama-geliyor-iklim-aktivisti",
       "id": "w014",
       "titleEn": "What happened at COP27, and what does Turkey’s statement mean? | Climate activist Atlas Sarrafoğlu: “Either we fight to exist or we vanish in this inaction”"
@@ -3065,7 +3070,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "suc-ve-ceza-film-festivali-icin-geri-sayim-festival-baskani-adem-sozuer",
       "id": "w015",
       "titleEn": "Countdown to the Crime and Punishment Film Festival | Festival president Adem Sözüer: “Limited pluralism in the media prevents objective debate on problems of justice”"
@@ -3088,7 +3093,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "bagimsiz-muzisyenlik-mumkun-mu-beats-by-girlz-turkiye-festivali-esit-ve",
       "id": "w016",
       "titleEn": "Is it possible to be an independent musician? | Beats By Girlz Türkiye Festival sets out on an equal and inclusive journey"
@@ -3131,7 +3136,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Reporter",
       "slug": "17-years-on-istanbul-biennial-is-still-as-glorious-and-captivating",
       "id": "w017"
     },
@@ -3194,7 +3199,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Reporter",
       "slug": "tekfen-philharmonic-roby-lakatos-captivates-the-audience",
       "id": "w018"
     },
@@ -3269,7 +3274,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "bagimsiz-sanat-mekani-loading-contemporary-istanbulda-diyarbakirdaki",
       "id": "w019",
       "titleEn": "Independent art space Loading at Contemporary Istanbul: “We aim to raise the visibility of the art scene in Diyarbakır”"
@@ -3292,7 +3297,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "ayvalik-uluslararasi-film-festivali-basliyor-direktor-azize-tan-kalici",
       "id": "w020",
       "titleEn": "Ayvalık International Film Festival begins | Director Azize Tan: “We aim to build a lasting film culture”"
@@ -3337,7 +3342,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "cazin-misafirperverligi-kesif-sahnesi-sifa-zamani-bozcaada-caz",
       "id": "w021",
       "titleEn": "Jazz’s hospitality, a stage for discovery, a time for healing: Bozcaada Jazz Festival begins"
@@ -3468,7 +3473,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer",
+      "role": "Writer and editor",
       "slug": "israil-disisleri-bakani-turkiyede-israil-iran-geriliminde-turkiyeyi",
       "id": "w022",
       "titleEn": "Israel’s foreign minister in Turkey: What awaits Turkey amid Israel-Iran tensions?"
@@ -3576,7 +3581,7 @@
       "description": "",
       "embed": null,
       "featured": false,
-      "role": "Writer and interviewer",
+      "role": "Reporter",
       "slug": "abd-kongresinden-f-16-onayi-gelecek-mi-prof-dr-serhat-guvenc-turkiye",
       "id": "w023",
       "titleEn": "Will the US Congress approve the F-16s? – Prof. Dr. Serhat Güvenç: “If Turkey doesn’t soften its stance on Swedish and Finnish membership, Turkey-US relations could worsen”"
@@ -5526,7 +5531,7 @@
     {
       "title": "Ayşe Kulin's 4 Gün 3 Gece",
       "outlet": "KAFA",
-      "date": "",
+      "date": "2024-07-01",
       "url": "https://www.instagram.com/p/C9R_ebGIrKl/",
       "categories": [
         "sosyal",
@@ -5546,7 +5551,11 @@
       "lang": "tr",
       "slug": "ayse-kulin-in-4-gun-3-gece-si",
       "id": "w216",
-      "section": "Kitap Kafası"
+      "section": "Kitap Kafası",
+      "titleEn": "",
+      "cardTitle": "",
+      "draft": false,
+      "embeds": []
     },
     {
       "title": "Storm Daniel",
@@ -5567,7 +5576,7 @@
       "source": "jansetatacan.com",
       "description": "",
       "image": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "lang": "tr",
       "slug": "daniel-kasirgasi",
       "id": "w217"
@@ -5784,7 +5793,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Social media and community manager",
       "slug": "bir-ses-duydum-medyascope-deprem-belgesel-uclemesi-1-6-subat-2023-saat",
       "id": "w226",
       "titleEn": "I heard a voice | Medyascope earthquake documentary trilogy (1) | 6 February 2023, 4:17 am"
@@ -5810,7 +5819,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "bag-bozumunun-eslikcisi-bozcaada-caz-festivali-cazin-evrenselligini",
       "id": "w227",
       "titleEn": "Bozcaada Jazz Festival, companion to the grape harvest, celebrates the universality of jazz"
@@ -5835,7 +5844,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Reporter",
       "slug": "the-17th-istanbul-biennial-the-city-as-a-fertile-ground-for-co-creation",
       "id": "w228"
     },
@@ -5859,7 +5868,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "kostumler-sarkilar-partiler-koln-karnavali-basladi",
       "id": "w229",
       "titleEn": "Costumes, songs, parties: The Cologne Carnival has begun"
@@ -5884,7 +5893,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Reporter",
       "slug": "tekfen-philharmonic-takes-the-stage-with-roby-lakatos",
       "id": "w230"
     },
@@ -5908,7 +5917,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "secim-2023-secim-gunu-yapmaniz-gerekenleri-biliyor-musunuz",
       "id": "w231",
       "titleEn": "Election 2023 | Do you know what to do on election day?"
@@ -5933,7 +5942,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "su-krizi-kapida-mi",
       "id": "w232",
       "titleEn": "Is a water crisis looming?"
@@ -5958,7 +5967,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "secim-2023-gecerli-oylar-nasil-hesaplanacak",
       "id": "w233",
       "titleEn": "Election 2023 | How will valid votes be counted?"
@@ -5983,7 +5992,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "twitter-a-kullanim-limiti-geldi-simdi-ne-olacak",
       "id": "w234",
       "titleEn": "Twitter introduces usage limits: What happens now?"
@@ -6008,7 +6017,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "peynir-ekmek-ve-anadolu-ezgileri-nedim-hazar-bora-almanya-turkuleri-ni",
       "id": "w235",
       "titleEn": "Cheese, bread and Anatolian melodies: Nedim Hazar Bora on Almanya Türküleri"
@@ -6033,7 +6042,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "podcast-bugun-ne-oldu-11-ocak-2024-ozcan-deniz-kizil-goncalar",
       "id": "w236",
       "titleEn": "PODCAST | Bugün Ne Oldu? (11 January 2024): Özcan Deniz: “Kızıl Goncalar is the most ethical work of my career”"
@@ -6085,7 +6094,7 @@
       "source": "jansetatacan.com / LinkedIn",
       "excerpt": "",
       "description": "",
-      "role": "",
+      "role": "Presenter and reporter",
       "slug": "kilicdaroglu-canakkale-de-soz-verdi-iktidar-olacagiz",
       "id": "w238",
       "titleEn": "Kılıçdaroğlu makes a promise in Çanakkale: “We will come to power”"
