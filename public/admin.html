@@ -41,7 +41,7 @@
     #sel { display:grid; gap:6px; margin-top:10px }
     .srow { display:grid; grid-template-columns:28px 64px 1fr auto; gap:12px; align-items:center; background:#fbfaf7; border:1px solid var(--line); border-radius:8px; padding:8px 12px }
     .srow .n { font-variant-numeric:tabular-nums; opacity:.5 } .srow img, .srow .ni { width:64px; height:80px; object-fit:cover; border-radius:4px; background:var(--line); display:block }
-    .srow .t b { font-weight:500; display:block } .srow .act { display:flex; gap:4px } .srow .act button { padding:4px 9px; line-height:1 }
+    .srow .t b { font-weight:500; display:block } .srow .noex { display:block; margin-top:4px; padding:2px 8px; border:1px solid #d9a640; color:#9a6f14; background:#fdf6e6; border-radius:4px; font-size:12px; cursor:pointer } .srow .act { display:flex; gap:4px } .srow .act button { padding:4px 9px; line-height:1 }
     .selbox { position:relative; max-width:560px } .selbox input { width:100% }
     #selres { position:absolute; left:0; right:0; top:100%; z-index:5; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.08); display:none }
     #selres.on { display:block } #selres button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:9px 12px; background:none }
@@ -117,7 +117,7 @@
       <div class="f" style="margin-bottom:26px"><span class="label">Selected</span>
         <div class="selbox"><input type="text" id="seladd" placeholder="Eklemek için başlık ya da kurum yazın…" autocomplete="off"><div id="selres"></div></div>
         <div id="sel"></div>
-        <p class="label" style="opacity:.6;margin:6px 0 0">İşler sekmesindeki ★ de aynı listeye ekler ya da çıkarır. Görseli olmayan iş Selected'da yazı kartı olarak görünür.</p></div>
+        <p class="label" style="opacity:.6;margin:6px 0 0">İşler sekmesindeki ★ de aynı listeye ekler ya da çıkarır. Selected'daki her kartın altında kısa açıklama görünür; açıklaması olmayan işte uyarı çıkar, tıklayıp ekleyin.</p></div>
       <div class="f" style="margin-bottom:18px"><span class="label">Tema</span><div id="theme"></div><p class="label" style="opacity:.6;margin:6px 0 0">Çekmeceler temasında aşağıdaki bölüm sırası kullanılmaz.</p></div>
       <div class="cards" id="sections"></div>
       <div class="bar" style="margin-top:16px"><button class="btn dark" id="savehome">Ana sayfayı kaydet</button></div>

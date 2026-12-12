@@ -136,7 +136,8 @@
     const extra = (w.embeds || []).map(e => e.type === 'youtube' ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(e.id)}" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen></iframe></div>` : embedHTML(e)).join('');
     const media = yt(w) ? `<div class="vid"><img src="${esc(im(w, 1800))}" alt=""><button data-yt="${esc(yt(w))}" aria-label="Play"><span>${I.play}</span></button></div>`
       : ig(w) && !w.image ? `<iframe class="ig" src="${esc(igSrc(ig(w), 1))}" title="Instagram post" scrolling="no" allowtransparency="true" frameborder="0"></iframe>`
-      : cover(w) ? `<img src="${esc(im(w, 1800))}" alt="">` : '';
+      // the cover is only the card picture when the work carries its own videos (embeds): the detail shows just those
+      : cover(w) && !(w.embeds || []).length ? `<img src="${esc(im(w, 1800))}" alt="">` : '';
     const fm = (w.categories || []).filter(c => FMT[c]).map(c => FMT[c]).join(', ');
     const orig = w.title; // every work shows its title as published
     const more = g ? g.list.filter(x => x.slug !== slug).slice(0, 4) : [];

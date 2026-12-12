@@ -300,17 +300,18 @@ async function saveSel(msg) {
 async function toggleSel(id, quiet) {
   const L = sel(), i = L.indexOf(id), w = D.works.find(x => x.id === id);
   if (i < 0) L.push(id); else L.splice(i, 1);
-  await saveSel(quiet ? 'Kaydedildi' : i < 0 ? `Selected'a eklendi (${L.length}. sırada)` : "Selected'dan çıkarıldı");
+  await saveSel(quiet ? 'Kaydedildi' : i < 0 ? `Selected'a eklendi (${L.length}. sırada)${(w?.excerpt || '').trim() ? '' : '. Kısa açıklaması yok, ekleyin'}` : "Selected'dan çıkarıldı");
 }
 function renderSel() {
   const L = sel();
   $('#sel').innerHTML = L.length ? L.map((id, i) => { const w = D.works.find(x => x.id === id); return `<div class="srow" data-id="${esc(id)}">
-    <span class="n">${i + 1}</span>${thumb(w)}<span class="t"><b>${esc(w.title)}</b><span class="label">${esc(w.outlet)}${w.date ? ' · ' + esc(w.date) : ''}${w.draft ? ' · taslak, sitede görünmez' : ''}</span></span>
+    <span class="n">${i + 1}</span>${thumb(w)}<span class="t"><b>${esc(w.title)}</b><span class="label">${esc(w.outlet)}${w.date ? ' · ' + esc(w.date) : ''}${w.draft ? ' · taslak, sitede görünmez' : ''}</span>${(w.excerpt || '').trim() ? '' : `<button class="noex" data-edit="${esc(id)}">Kısa açıklama yok · ekle</button>`}</span>
     <span class="act"><button data-m="-1" title="Öne al" ${i ? '' : 'disabled'}>↑</button><button data-m="1" title="Arkaya al" ${i < L.length - 1 ? '' : 'disabled'}>↓</button><button data-x title="Çıkar">×</button></span></div>`; }).join('')
     : '<p class="label" style="opacity:.6">Liste boş: Selected çekmecesi görünmez.</p>';
 }
 $('#sel').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.edit) return openWork(D.works.find(w => w.id === b.dataset.edit));
   const L = sel(), i = L.indexOf(b.closest('.srow').dataset.id);
   if (b.dataset.x !== undefined) { L.splice(i, 1); return saveSel("Selected'dan çıkarıldı"); }
   const j = i + +b.dataset.m; if (j < 0 || j >= L.length) return;
