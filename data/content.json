@@ -3,7 +3,7 @@
     "name": "Janset Atacan",
     "title": "Multimedia journalist",
     "location": "Istanbul",
-    "intro": "Janset Atacan is a multimedia journalist based in Istanbul, covering Turkish politics, international affairs, economics, technology and pop culture across print, screen, inbox and feed.",
+    "intro": "Janset Atacan is an Istanbul-based multimedia journalist who covers pop culture, from music to film criticism, along with the economy, tech and international affairs, plus a dash of Turkish news. She reports, writes, hosts podcasts, cuts video and runs social, bringing the story to every platform.",
     "bio": [
       "Janset Atacan is a multimedia journalist based in Istanbul, covering Turkish daily politics, international relations, economics, technology and pop culture. She works in two languages and across written, video, audio and social formats, with a soft spot for film, music and fashion journalism.",
       "She is a news editor and reporter at Gazete Oksijen, and has written about culture for Dadanizm alongside every full-time role since 2021. Before that she produced and directed YouTube programmes and ran the podcast studio at CNBC-e, led KAFA magazine as executive editor, built Medyascope's digital desk, and edited Aposto's morning newsletters.",
@@ -54,6 +54,21 @@
         "visible": false,
         "title": "All work"
       }
+    ],
+    "theme": "drawers",
+    "selected": [
+      "w199",
+      "w034",
+      "wo-kafa-118-fa",
+      "w240",
+      "w195",
+      "w241",
+      "w192",
+      "w194",
+      "w239",
+      "w209",
+      "wo-kafa-129",
+      "wo-ms-english"
     ]
   },
   "categories": [
@@ -341,7 +356,8 @@
       "role": "",
       "lang": "tr",
       "slug": "5-maddede-dadandik-haftalik-populer-kultur-raporu-23-kasim-27-kasim",
-      "id": "w024"
+      "id": "w024",
+      "titleEn": "5 things we got hooked on: Weekly pop culture report (23–27 November)"
     },
     {
       "title": "Hayatta kalmanın saykodelik halleri ve rengarenk bir kabus: The Hunger Games: Sunrise on the Reaping incelemesi",
@@ -361,7 +377,8 @@
       "role": "",
       "lang": "tr",
       "slug": "hayatta-kalmanin-saykodelik-halleri-ve-rengarenk-bir-kabus-the-hunger",
-      "id": "w025"
+      "id": "w025",
+      "titleEn": "The psychedelic side of survival and a technicolour nightmare: The Hunger Games: Sunrise on the Reaping review"
     },
     {
       "title": "5 maddede dadandık: Haftalık popüler kültür raporu (16 Kasım – 20 Kasım)",
@@ -383,7 +400,8 @@
       "role": "",
       "lang": "tr",
       "slug": "5-maddede-dadandik-haftalik-populer-kultur-raporu-16-kasim-20-kasim",
-      "id": "w026"
+      "id": "w026",
+      "titleEn": "5 things we got hooked on: Weekly pop culture report (16–20 November)"
     },
     {
       "title": "Doymak bilmeyen bir yıldız ve bitmeyen başrol mesaisi: Robert Pattinson’ın James Bond olmasına dair fikir ayrılıklarımız",
@@ -405,7 +423,8 @@
       "role": "",
       "lang": "tr",
       "slug": "doymak-bilmeyen-bir-yildiz-ve-bitmeyen-basrol-mesaisi-robert",
-      "id": "w027"
+      "id": "w027",
+      "titleEn": "An insatiable star and a never-ending run of leading roles: Why we disagree about Robert Pattinson as James Bond"
     },
     {
       "title": "5 maddede dadandık: Haftalık popüler kültür raporu (9 Kasım – 13 Kasım)",
@@ -427,7 +446,8 @@
       "role": "",
       "lang": "tr",
       "slug": "5-maddede-dadandik-haftalik-populer-kultur-raporu-9-kasim-13-kasim",
-      "id": "w028"
+      "id": "w028",
+      "titleEn": "5 things we got hooked on: Weekly pop culture report (9–13 November)"
     },
     {
       "title": "Eski çarşı, yeni sahne: Kreşendo Mekan, Unkapanı’nın müzikle bağını tazeleyebilir mi?",
@@ -449,7 +469,8 @@
       "embed": null,
       "featured": true,
       "slug": "eski-carsi-yeni-sahne-kresendo-mekan-unkapaninin-muzikle-bagini",
-      "id": "w194"
+      "id": "w194",
+      "titleEn": "Old market, new stage: Can Kreşendo Mekan renew Unkapanı’s bond with music?"
     },
     {
       "title": "Klostrofobi, panik atak, anksiyete: Gerçekliğin sinir uçlarına dokunan bir film olarak Primetime",
@@ -469,7 +490,8 @@
       "role": "",
       "lang": "tr",
       "slug": "klostrofobi-panik-atak-anksiyete-gercekligin-sinir-uclarina-dokunan-bir",
-      "id": "w029"
+      "id": "w029",
+      "titleEn": "Claustrophobia, panic attacks, anxiety: Primetime, a film that touches reality’s nerve endings"
     },
     {
       "title": "Kit Sebastian: music that runs through the rivers within us",
@@ -512,7 +534,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yeni-cadilar-eski-lanetler-ve-nostaljinin-bas-donduren-cazibesi",
-      "id": "w030"
+      "id": "w030",
+      "titleEn": "New witches, old curses and the dizzying pull of nostalgia: Practical Magic 2 review"
     },
     {
       "title": "Almanya’da AfD yükseliyor, Merz kan kaybediyor: \"Siyasi otoritesi zayıflamış durumda ve geleceği belirsiz\"",
@@ -534,7 +557,8 @@
       "embed": null,
       "featured": true,
       "slug": "almanyada-afd-yukseliyor-merz-kan-kaybediyor-siyasi-otoritesi",
-      "id": "w195"
+      "id": "w195",
+      "titleEn": "AfD rises in Germany as Merz bleeds support: “His political authority is weakened and his future is uncertain”"
     },
     {
       "title": "Orada, bir gençlik dizisi var uzakta: Sterling Point ve bize hissettirdiği deli dolu hüzünler",
@@ -554,7 +578,8 @@
       "role": "",
       "lang": "tr",
       "slug": "orada-bir-genclik-dizisi-var-uzakta-sterling-point-ve-bize",
-      "id": "w031"
+      "id": "w031",
+      "titleEn": "Far away, there is a teen series: Sterling Point and the wild, wistful feelings it left us with"
     },
     {
       "title": "Geri dönüş olsa bu kalp sana evet der: 2000’lerin sarabileceği yaralar ve MySpace’e bir ağıt",
@@ -575,7 +600,8 @@
       "role": "",
       "lang": "tr",
       "slug": "geri-donus-olsa-bu-kalp-sana-evet-der-2000lerin-sarabilecegi-yaralar-ve",
-      "id": "w032"
+      "id": "w032",
+      "titleEn": "If there were a way back, this heart would say yes to you: The wounds the 2000s might reopen, and an elegy for MySpace"
     },
     {
       "title": "30 yaşındaki Peter Parker’ın bitmeyen büyüme sancıları: Spider-Man: Brand New Day film incelemesi",
@@ -595,7 +621,8 @@
       "role": "",
       "lang": "tr",
       "slug": "30-yasindaki-peter-parkerin-bitmeyen-buyume-sancilari-spider-man-brand",
-      "id": "w033"
+      "id": "w033",
+      "titleEn": "Peter Parker at 30 and his never-ending growing pains: Spider-Man: Brand New Day review"
     },
     {
       "title": "Zirve içinde zirve: UNICEF Ulusal Çocuk Forumu’nu COP31’e getiriyor",
@@ -615,9 +642,10 @@
       "section": "Sürdürülebilir Yaşam",
       "description": "Janset interviewed Paolo Marchi, UNICEF Türkiye representative, as COP31 approached. The piece ran in Oksijen's Sustainable Living supplement.",
       "embed": null,
-      "featured": true,
+      "featured": false,
       "slug": "zirve-icinde-zirve-unicef-ulusal-cocuk-forumunu-cop31e-getiriyor",
-      "id": "w196"
+      "id": "w196",
+      "titleEn": "A summit within a summit: UNICEF brings the National Children’s Forum to COP31"
     },
     {
       "title": "Kaotik hisler içinde bir Westeros röportajı: House of the Dragon’ın üçüncü sezonuna dadandık",
@@ -638,7 +666,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kaotik-hisler-icinde-bir-westeros-roportaji-house-of-the-dragonin",
-      "id": "w034"
+      "id": "w034",
+      "titleEn": "A Westeros interview amid chaotic feelings: We got hooked on House of the Dragon season three"
     },
     {
       "title": "Şıkır şıkır, cıvıl cıvıl, gerçek bir pop star: Zara Larsson’ın önlenemez yükselişi",
@@ -659,7 +688,8 @@
       "role": "",
       "lang": "tr",
       "slug": "sikir-sikir-civil-civil-gercek-bir-pop-star-zara-larssonin-onlenemez",
-      "id": "w035"
+      "id": "w035",
+      "titleEn": "Sparkling, bubbly and a true pop star: Zara Larsson’s unstoppable rise"
     },
     {
       "title": "Sahnenin ötesinde: Mörç Studio ile müzik hatıraya dönüşüyor",
@@ -681,7 +711,8 @@
       "embed": null,
       "featured": false,
       "slug": "sahnenin-otesinde-morc-studio-ile-muzik-hatiraya-donusuyor",
-      "id": "w197"
+      "id": "w197",
+      "titleEn": "Beyond the stage: With Mörç Studio, music becomes a keepsake"
     },
     {
       "title": "Dumanı üzerinde tüten bir mutfak: Season Seven",
@@ -704,7 +735,8 @@
       "embed": null,
       "featured": false,
       "slug": "dumani-uzerinde-tuten-bir-mutfak-season-seven",
-      "id": "w198"
+      "id": "w198",
+      "titleEn": "A kitchen still hot off the stove: Season Seven"
     },
     {
       "title": "İklim krizi tarlaya indi: Takvim şaştı, rekolte riskte",
@@ -724,9 +756,10 @@
       "section": "Sürdürülebilir Yaşam",
       "description": "Janset spoke to Anadolu Meraları CEO Yasemin Kireç, Adana Agriculture Platform spokesperson Cahit İncefikir and Prof. Önder Çalmaşur about regenerative farming and yields. The piece ran in Oksijen's Sustainable Living supplement.",
       "embed": null,
-      "featured": false,
+      "featured": true,
       "slug": "iklim-krizi-tarlaya-indi-takvim-sasti-rekolte-riskte",
-      "id": "w199"
+      "id": "w199",
+      "titleEn": "The climate crisis reaches the fields: Seasons out of sync, harvests at risk"
     },
     {
       "title": "Göçmen mutfaklarının hafızasını kayıt altına alıyor",
@@ -748,7 +781,8 @@
       "embed": null,
       "featured": false,
       "slug": "gocmen-mutfaklarinin-hafizasini-kayit-altina-aliyor",
-      "id": "w200"
+      "id": "w200",
+      "titleEn": "Preserving the memory of migrant kitchens"
     },
     {
       "title": "Aşka inandıran, kendine hayran bir hikaye: JFK Jr. & Carolyn Bessette’in zamansız masalı ve fırtınalı düşler üzerine",
@@ -769,7 +803,8 @@
       "role": "",
       "lang": "tr",
       "slug": "aska-inandiran-kendine-hayran-bir-hikaye-jfk-jr-carolyn-bessettein",
-      "id": "w036"
+      "id": "w036",
+      "titleEn": "A self-admiring story that makes you believe in love: On the timeless fairy tale and stormy dreams of JFK Jr. & Carolyn Bessette"
     },
     {
       "title": "Kışkırtıcı, erotik ve aslını inkar eden bir uyarlama: Uğultulu Tepeler’e dair düşünceler",
@@ -790,7 +825,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kiskirtici-erotik-ve-aslini-inkar-eden-bir-uyarlama-ugultulu-tepelere",
-      "id": "w037"
+      "id": "w037",
+      "titleEn": "Provocative, erotic and disowning its source: Thoughts on Wuthering Heights"
     },
     {
       "title": "Kıpır kıpır bir çarşı: anababagünü",
@@ -813,7 +849,8 @@
       "embed": null,
       "featured": false,
       "slug": "kipir-kipir-bir-carsi-anababagunu",
-      "id": "w201"
+      "id": "w201",
+      "titleEn": "A buzzing market: anababagünü"
     },
     {
       "title": "Kalbe zarar aşklar ve gerçekleşmesi imkansız hayaller: Bridgerton dördüncü sezon incelemesi",
@@ -834,7 +871,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kalbe-zarar-asklar-ve-gerceklesmesi-imkansiz-hayaller-bridgerton",
-      "id": "w038"
+      "id": "w038",
+      "titleEn": "Loves bad for the heart and dreams that can never come true: Bridgerton season four review"
     },
     {
       "title": "High School Musical 20 yaşında: Sonsuza dek Wildcat olmanın incelikleri ve torunlarımıza anlatacağımız hikayeler",
@@ -856,7 +894,8 @@
       "role": "",
       "lang": "tr",
       "slug": "high-school-musical-20-yasinda-sonsuza-dek-wildcat-olmanin-incelikleri",
-      "id": "w039"
+      "id": "w039",
+      "titleEn": "High School Musical turns 20: The finer points of being a Wildcat forever, and stories we’ll tell our grandchildren"
     },
     {
       "title": "MasterChef’lerin restoran yolculuğu",
@@ -878,7 +917,8 @@
       "embed": null,
       "featured": false,
       "slug": "mastercheflerin-restoran-yolculugu",
-      "id": "w202"
+      "id": "w202",
+      "titleEn": "MasterChef contestants on the road to the restaurant"
     },
     {
       "title": "Stranger Things beşinci sezon birinci kısımdan bildiriyoruz!",
@@ -898,7 +938,8 @@
       "role": "",
       "lang": "tr",
       "slug": "stranger-things-besinci-sezon-birinci-kisimdan-bildiriyoruz",
-      "id": "w040"
+      "id": "w040",
+      "titleEn": "Reporting from Stranger Things season five, part one!"
     },
     {
       "title": "Dünyanın en güzel arkadaşlığının hikayesi – Wicked: For Good film incelemesi",
@@ -919,7 +960,8 @@
       "role": "",
       "lang": "tr",
       "slug": "dunyanin-en-guzel-arkadasliginin-hikayesi-wicked-for-good-film",
-      "id": "w041"
+      "id": "w041",
+      "titleEn": "The story of the world’s most beautiful friendship – Wicked: For Good review"
     },
     {
       "title": "Avrupa savunmasında yeni dönem: Türkiye’nin rolü ne olacak?",
@@ -940,7 +982,8 @@
       "embed": null,
       "featured": false,
       "slug": "avrupa-savunmasinda-yeni-donem-turkiyenin-rolu-ne-olacak",
-      "id": "w203"
+      "id": "w203",
+      "titleEn": "A new era for European defence: What will Turkey’s role be?"
     },
     {
       "title": "Kadere başkaldırmanın dayanılmaz hafifliği: Ova Ceren ile Kalp Kırıklığı Kitabı üzerine",
@@ -963,7 +1006,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kadere-baskaldirmanin-dayanilmaz-hafifligi-ova-ceren-ile-kalp-kirikligi",
-      "id": "w042"
+      "id": "w042",
+      "titleEn": "The unbearable lightness of defying fate: On Kalp Kırıklığı Kitabı with Ova Ceren"
     },
     {
       "title": "Nazarlara gelmesi muhtemel bir ilişkinin anatomisi: Nobody Wants This ikinci sezon incelemesi",
@@ -985,7 +1029,8 @@
       "role": "",
       "lang": "tr",
       "slug": "nazarlara-gelmesi-muhtemel-bir-iliskinin-anatomisi-nobody-wants-this",
-      "id": "w043"
+      "id": "w043",
+      "titleEn": "Anatomy of a relationship that might just attract the evil eye: Nobody Wants This season two review"
     },
     {
       "id": "wo-kafa-133",
@@ -1009,7 +1054,8 @@
       "excerpt": "Janset talks to the musician Baran Mengüç about the art of being yourself.",
       "description": "The interview ran in KAFA's Müzik Kafası section under the title \"Kalıpların dışında: Baran Mengüç'le kendi olma sanatı üzerine\" (Outside the moulds: on the art of being yourself), alongside the month's agenda, new arrivals and reviews of new albums.",
       "source": "kafadergi.com/arsiv",
-      "cardTitle": "A conversation with Baran Mengüç"
+      "cardTitle": "A conversation with Baran Mengüç",
+      "titleEn": "Outside the mould: Baran Mengüç on the art of being yourself"
     },
     {
       "title": "Aleyna Tilki · Edis · Ceren Kaçar",
@@ -1054,7 +1100,8 @@
       "role": "",
       "lang": "tr",
       "slug": "karanlik-kaotik-ve-ihtisamli-bir-delilik-hali-wednesday-2-sezon",
-      "id": "w044"
+      "id": "w044",
+      "titleEn": "A dark, chaotic and magnificent madness: Wednesday season 2 review"
     },
     {
       "title": "Geleceğe Mektuplar ve Netflix’in nostalji takıntısı üzerine düşünceler",
@@ -1074,7 +1121,8 @@
       "role": "",
       "lang": "tr",
       "slug": "gelecege-mektuplar-ve-netflixin-nostalji-takintisi-uzerine-dusunceler",
-      "id": "w045"
+      "id": "w045",
+      "titleEn": "Thoughts on Geleceğe Mektuplar and Netflix’s nostalgia obsession"
     },
     {
       "title": "Marvel küllerinden doğuyor | Fantastic Four: First Steps’i neden sevdik?",
@@ -1095,7 +1143,8 @@
       "role": "",
       "lang": "tr",
       "slug": "marvel-kullerinden-doguyor-fantastic-four-first-stepsi-neden-sevdik",
-      "id": "w046"
+      "id": "w046",
+      "titleEn": "Marvel rises from the ashes | Why we loved Fantastic Four: First Steps"
     },
     {
       "title": "Freakier Friday neden çekildi?",
@@ -1137,7 +1186,8 @@
       "embed": null,
       "featured": false,
       "slug": "schengende-yeni-donem-avrupa-da-sinir-kontrolleri-artiyor-turkiye-icin",
-      "id": "w114"
+      "id": "w114",
+      "titleEn": "A new era for Schengen: Border checks increase across Europe, Cascade rule on the table for Turkey"
     },
     {
       "title": "Türk dizileri dünyanın en büyük ikinci dizi ihracatçısı",
@@ -1159,7 +1209,8 @@
       "embed": null,
       "featured": false,
       "slug": "turk-dizileri-dunyanin-en-buyuk-ikinci-dizi-ihracatcisi",
-      "id": "w115"
+      "id": "w115",
+      "titleEn": "Turkish TV series make up the world’s second-largest series export"
     },
     {
       "title": "Zaddy, daddy, pepsi: Pedro Pascal’ı neden seviyoruz?",
@@ -1181,7 +1232,8 @@
       "role": "",
       "lang": "tr",
       "slug": "zaddy-daddy-pepsi-pedro-pascali-neden-seviyoruz",
-      "id": "w047"
+      "id": "w047",
+      "titleEn": "Zaddy, daddy, pepsi: Why do we love Pedro Pascal?"
     },
     {
       "title": "Harry Potter’ın dizisi neden çekilmemeli?",
@@ -1202,7 +1254,8 @@
       "role": "",
       "lang": "tr",
       "slug": "harry-potterin-dizisi-neden-cekilmemeli",
-      "id": "w048"
+      "id": "w048",
+      "titleEn": "Why the Harry Potter series shouldn’t be made"
     },
     {
       "title": "Ataerkil toplumlarda var olma sancıları: Uzak Şehir dizisinde kadın temsilleri",
@@ -1223,7 +1276,8 @@
       "role": "",
       "lang": "tr",
       "slug": "ataerkil-toplumlarda-var-olma-sancilari-uzak-sehir-dizisinde-kadin",
-      "id": "w049"
+      "id": "w049",
+      "titleEn": "The pains of existing in patriarchal societies: Women’s representation in Uzak Şehir"
     },
     {
       "id": "wo-kafa-129",
@@ -1247,7 +1301,8 @@
       "excerpt": "Janset talks to the musician Bengü Beker for Müzik Kafası.",
       "description": "The interview ran in KAFA's Müzik Kafası pages under the title \"Kökleri tanıdık, nostaljik bir ses\" (A voice with familiar roots, a nostalgic sound).",
       "source": "kafadergi.com/arsiv",
-      "cardTitle": "A conversation with Bengü Beker"
+      "cardTitle": "A conversation with Bengü Beker",
+      "titleEn": "A nostalgic sound with familiar roots"
     },
     {
       "title": "İstifa zinciri: CEO'lar neden koltuk bırakıyor?",
@@ -1268,7 +1323,8 @@
       "embed": null,
       "featured": false,
       "slug": "istifa-zinciri-ceo-lar-neden-koltuk-birakiyor",
-      "id": "w116"
+      "id": "w116",
+      "titleEn": "A chain of resignations: Why are CEOs stepping down?"
     },
     {
       "title": "Ortadoğu'da bir ilk: Disney yeni tema parkı için neden Abu Dabi'yi seçti?",
@@ -1290,7 +1346,8 @@
       "embed": null,
       "featured": false,
       "slug": "ortadogu-da-bir-ilk-disney-yeni-tema-parki-icin-neden-abu-dabi-yi-secti",
-      "id": "w117"
+      "id": "w117",
+      "titleEn": "A first for the Middle East: Why did Disney choose Abu Dhabi for its new theme park?"
     },
     {
       "title": "Lüks modanın DNA’sı değişiyor: Prada’nın Versace’yi satın alması ne anlama geliyor?",
@@ -1311,7 +1368,8 @@
       "embed": null,
       "featured": false,
       "slug": "luks-modanin-dnasi-degisiyor-pradanin-versaceyi-satin-almasi-ne-anlama",
-      "id": "w118"
+      "id": "w118",
+      "titleEn": "Luxury fashion’s DNA is changing: What does Prada’s purchase of Versace mean?"
     },
     {
       "title": "Sesli Ekonomi and two YouTube programmes",
@@ -1359,7 +1417,8 @@
       "excerpt": "Janset talks to Seray Şahiner about her book Vatan Millet Samatya.",
       "description": "The interview ran in KAFA's Kitap Kafası pages under the title \"Sevgili Melek, numara 10 kat 2'de buluşalım mı?\" (Dear Melek, shall we meet at number 10, second floor?).",
       "source": "kafadergi.com/arsiv",
-      "cardTitle": "A conversation with Seray Şahiner"
+      "cardTitle": "A conversation with Seray Şahiner",
+      "titleEn": "Dear Melek, shall we meet at number 10, second floor?"
     },
     {
       "title": "Oscar 2025: Kaos, gıybet ve yakışıksız tartışmalar",
@@ -1379,7 +1438,8 @@
       "role": "",
       "lang": "tr",
       "slug": "oscar-2025-kaos-giybet-ve-yakisiksiz-tartismalar",
-      "id": "w050"
+      "id": "w050",
+      "titleEn": "Oscars 2025: Chaos, gossip and unseemly quarrels"
     },
     {
       "title": "Dar alanda derinliksiz çatışmalar ve yarım kalan hikayeler: Umami film incelemesi",
@@ -1400,7 +1460,8 @@
       "role": "",
       "lang": "tr",
       "slug": "dar-alanda-derinliksiz-catismalar-ve-yarim-kalan-hikayeler-umami-film",
-      "id": "w051"
+      "id": "w051",
+      "titleEn": "Shallow conflicts in a cramped space and unfinished stories: Umami review"
     },
     {
       "id": "wo-kafa-125",
@@ -1424,7 +1485,8 @@
       "excerpt": "Janset talks to the writer Melisa Kesmez about her book Çiçeklenmeler.",
       "description": "The interview ran in KAFA's Kitap Kafası pages under the title \"Melisa Kesmez ve hayat henüz bitmemişken yapılacaklar listesi\" (Melisa Kesmez and a to-do list for while life isn't over yet).",
       "source": "kafadergi.com/arsiv",
-      "cardTitle": "A conversation with Melisa Kesmez"
+      "cardTitle": "A conversation with Melisa Kesmez",
+      "titleEn": "Melisa Kesmez and a to-do list for while life isn’t over yet"
     },
     {
       "title": "Melankolik mutluluklar içinde bir keşif yolculuğu: Nilüfer Yanya",
@@ -1445,7 +1507,8 @@
       "embed": null,
       "featured": false,
       "slug": "melankolik-mutluluklar-icinde-bir-kesif-yolculugu-nilufer-yanya",
-      "id": "w190"
+      "id": "w190",
+      "titleEn": "A journey of discovery through melancholy happiness: Nilüfer Yanya"
     },
     {
       "title": "Olağanın dışında olağanüstü bir zeka: David Lynch ve ona söylemek istediklerimiz",
@@ -1466,7 +1529,8 @@
       "role": "",
       "lang": "tr",
       "slug": "olaganin-disinda-olaganustu-bir-zeka-david-lynch-ve-ona-soylemek",
-      "id": "w052"
+      "id": "w052",
+      "titleEn": "An extraordinary mind outside the ordinary: David Lynch and what we want to tell him"
     },
     {
       "id": "wo-kafa-124",
@@ -1513,7 +1577,8 @@
       "embed": null,
       "featured": false,
       "slug": "dikkat-dikkat-aradiginiz-sopranoya-ulasilamiyor",
-      "id": "w191"
+      "id": "w191",
+      "titleEn": "Attention, please: The soprano you are calling cannot be reached"
     },
     {
       "title": "Derin duygulara yelken açan bir ikili: Kit Sebastian",
@@ -1536,7 +1601,8 @@
       "embed": null,
       "featured": true,
       "slug": "derin-duygulara-yelken-acan-bir-ikili-kit-sebastian",
-      "id": "w192"
+      "id": "w192",
+      "titleEn": "A duo setting sail on deep emotions: Kit Sebastian"
     },
     {
       "title": "The Room Next Door: Ölüm bir başlangıç mı yoksa son mu?",
@@ -1556,7 +1622,8 @@
       "role": "",
       "lang": "tr",
       "slug": "the-room-next-door-olum-bir-baslangic-mi-yoksa-son-mu",
-      "id": "w053"
+      "id": "w053",
+      "titleEn": "The Room Next Door: Is death a beginning or an end?"
     },
     {
       "id": "wo-kafa-122",
@@ -1580,7 +1647,8 @@
       "excerpt": "The Turkish rock band redd looks back on two decades.",
       "description": "Janset's one-on-one conversation with the band ran in Müzik Kafası as \"20 yıllık bir hikaye, redd'le baş başa bir sohbet\" (A 20-year story: a one-on-one conversation with redd).",
       "source": "kafadergi.com/arsiv",
-      "cardTitle": "A conversation with redd"
+      "cardTitle": "A conversation with redd",
+      "titleEn": "A 20-year story, a one-on-one conversation with redd"
     },
     {
       "title": "Mutlu hissettiren müziklerin insanı Şenceylik ile hayallerinin peşinden gitmeye dair bir sohbet",
@@ -1601,7 +1669,8 @@
       "role": "",
       "lang": "tr",
       "slug": "mutlu-hissettiren-muziklerin-insani-senceylik-ile-hayallerinin-pesinden",
-      "id": "w054"
+      "id": "w054",
+      "titleEn": "A conversation with Şenceylik, maker of music that feels happy, on chasing your dreams"
     },
     {
       "title": "Yolunu kaybetmiş bir karakter ve yönetmenin filmi- Joker: İkili Delilik",
@@ -1622,7 +1691,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yolunu-kaybetmis-bir-karakter-ve-yonetmenin-filmi-joker-ikili-delilik",
-      "id": "w055"
+      "id": "w055",
+      "titleEn": "A character who has lost his way, and a director’s film – Joker: Folie à Deux"
     },
     {
       "title": "Kamala Harris seçimi kazanabilir mi?",
@@ -1644,7 +1714,8 @@
       "embed": null,
       "featured": false,
       "slug": "kamala-harris-secimi-kazanabilir-mi",
-      "id": "w193"
+      "id": "w193",
+      "titleEn": "Can Kamala Harris win the election?"
     },
     {
       "id": "wo-kafa-121",
@@ -1688,7 +1759,8 @@
       "role": "",
       "lang": "tr",
       "slug": "sevdigimiz-dizinin-yeni-sezonunu-izlemek-icin-yillarca-beklemek-zorunda",
-      "id": "w056"
+      "id": "w056",
+      "titleEn": "Do we really have to wait years for a new season of the shows we love?"
     },
     {
       "title": "Gel gönlümü yerden yere vur Sauron: The Rings of Power’a dair hayal kırıklıklarımız",
@@ -1709,7 +1781,8 @@
       "role": "",
       "lang": "tr",
       "slug": "gel-gonlumu-yerden-yere-vur-sauron-the-rings-of-powera-dair-hayal",
-      "id": "w057"
+      "id": "w057",
+      "titleEn": "Go on, break my heart, Sauron: Our disappointments with The Rings of Power"
     },
     {
       "title": "Gotik, çılgın ve neşeli bir hayalet öyküsü: Beetlejuice Beetlejuice",
@@ -1729,7 +1802,8 @@
       "role": "",
       "lang": "tr",
       "slug": "gotik-cilgin-ve-neseli-bir-hayalet-oykusu-beetlejuice-beetlejuice",
-      "id": "w058"
+      "id": "w058",
+      "titleEn": "A gothic, wild and cheerful ghost story: Beetlejuice Beetlejuice"
     },
     {
       "id": "wo-kafa-120",
@@ -1752,7 +1826,8 @@
       "description": "\"Ortancaların İzinde: Tezer ve Ben\" (In the Footsteps of the Hydrangeas: Tezer and Me) ran in the special issue marking KAFA's tenth year and 120 issues.\n\nTezer Özlü (1943–1986) was born in Simav and died in Zürich. She wrote about childhood, madness, psychiatric treatment and the inner life with rare directness in books such as Çocukluğun Soğuk Geceleri (1980) and Yaşamın Ucuna Yolculuk (1984), the latter following the traces of Cesare Pavese, Franz Kafka and Fernando Pessoa.",
       "source": "kafadergi.com/arsiv",
       "issue": 120,
-      "cardTitle": "An essay on Tezer Özlü"
+      "cardTitle": "An essay on Tezer Özlü",
+      "titleEn": "In the footsteps of the hydrangeas: Tezer and me"
     },
     {
       "title": "Nancy Meyers filmlerinin gücü: Ben artık çiçekli kırlentler seven bir kadınım",
@@ -1772,7 +1847,8 @@
       "role": "",
       "lang": "tr",
       "slug": "nancy-meyers-filmlerinin-gucu-ben-artik-cicekli-kirlentler-seven-bir",
-      "id": "w059"
+      "id": "w059",
+      "titleEn": "The power of Nancy Meyers films: I’m now a woman who loves floral cushions"
     },
     {
       "title": "Gıybet kazanı: Blake Lively ve Justin Baldoni arasında neler oluyor?",
@@ -1794,7 +1870,8 @@
       "role": "",
       "lang": "tr",
       "slug": "giybet-kazani-blake-lively-ve-justin-baldoni-arasinda-neler-oluyor",
-      "id": "w060"
+      "id": "w060",
+      "titleEn": "The gossip cauldron: What’s going on between Blake Lively and Justin Baldoni?"
     },
     {
       "title": "Bir efsanenin dönüşü: Robert Downey Jr, Marvel’ı kurtarabilir mi?",
@@ -1814,7 +1891,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bir-efsanenin-donusu-robert-downey-jr-marveli-kurtarabilir-mi",
-      "id": "w061"
+      "id": "w061",
+      "titleEn": "The return of a legend: Can Robert Downey Jr save Marvel?"
     },
     {
       "title": "Tarihin acımasız gerçekliğine inat solmayan kız neşesi: My Lady Jane",
@@ -1834,7 +1912,8 @@
       "role": "",
       "lang": "tr",
       "slug": "tarihin-acimasiz-gercekligine-inat-solmayan-kiz-nesesi-my-lady-jane",
-      "id": "w062"
+      "id": "w062",
+      "titleEn": "Girlish joy that won’t fade in the face of history’s brutal reality: My Lady Jane"
     },
     {
       "id": "wo-kafa-118-fa",
@@ -1860,7 +1939,8 @@
       "description": "\"Zamansız, Hesapsız, Yeniden\" (Timeless, Unplanned, Again) reviews İstanbul Hatırası: Köprüyü Geçmek (Crossing the Bridge: The Sound of Istanbul, 2005), in which Alexander Hacke travels through the city's music scene, from street musicians and arabesk to rock and hip-hop.\n\nThe Ayşe Kulin interview, for the Kitap Kafası pages, came on the occasion of her novel 4 Gün 3 Gece (Everest Yayınları). Born in Istanbul in 1941, Kulin is one of Türkiye's most widely read novelists; books such as Adı: Aylin, Sevdalinka, Füreya and Nefes Nefese are built on real lives and historical events.",
       "source": "kafadergi.com/arsiv",
       "issue": 118,
-      "cardTitle": "A conversation with Ayşe Kulin"
+      "cardTitle": "A conversation with Ayşe Kulin",
+      "titleEn": "Timeless, carefree, once more · On the lessons of history with Ayşe Kulin"
     },
     {
       "title": "Son arzun nedir diye, gelip de bana sorsalar Nicholas Galitzine derim",
@@ -1880,7 +1960,8 @@
       "role": "",
       "lang": "tr",
       "slug": "son-arzun-nedir-diye-gelip-de-bana-sorsalar-nicholas-galitzine-derim",
-      "id": "w063"
+      "id": "w063",
+      "titleEn": "If they came and asked me my last wish, I’d say Nicholas Galitzine"
     },
     {
       "title": "Tabiatı kendine has sanatçı, bay rock yıldızı: Teoman",
@@ -1903,7 +1984,8 @@
       "embed": null,
       "featured": true,
       "slug": "tabiati-kendine-has-sanatci-bay-rock-yildizi-teoman",
-      "id": "w119"
+      "id": "w119",
+      "titleEn": "An artist with a nature all his own, Mr Rock Star: Teoman"
     },
     {
       "title": "Romantik komedilerin söylediği yalanlar: Gazeteci kimdir, ne değildir?",
@@ -1923,7 +2005,8 @@
       "role": "",
       "lang": "tr",
       "slug": "romantik-komedilerin-soyledigi-yalanlar-gazeteci-kimdir-ne-degildir",
-      "id": "w064"
+      "id": "w064",
+      "titleEn": "The lies romantic comedies tell: What is a journalist, and what isn’t?"
     },
     {
       "title": "12 sanatçı, bir albüm, iki şehir: Benim Şehrim Benim Sesim, Ankara’yı keşfe çıkıyor",
@@ -1944,7 +2027,8 @@
       "featured": false,
       "role": "",
       "slug": "12-sanatci-bir-album-iki-sehir-benim-sehrim-benim-sesim-ankarayi-kesfe",
-      "id": "w001"
+      "id": "w001",
+      "titleEn": "12 artists, one album, two cities: Benim Şehrim Benim Sesim sets out to explore Ankara"
     },
     {
       "id": "wo-kafa-116",
@@ -1968,7 +2052,8 @@
       "excerpt": "Janset talks to Neslihan Önderoğlu about Cüret, a novel that is first a woman's story and then the story of everyone who has been made the other.",
       "description": "The interview ran in KAFA's Kitap Kafası pages under the title \"Derin bir kaygının gölgesinde: Neslihan Önderoğlu ile ötekinin mücadelesi üzerine\" (In the shadow of a deep anxiety: on the struggle of the other). Cüret is published by Everest Yayınları.",
       "source": "kafadergi.com/arsiv",
-      "cardTitle": "A conversation with Neslihan Önderoğlu"
+      "cardTitle": "A conversation with Neslihan Önderoğlu",
+      "titleEn": "In the shadow of a deep anxiety: Neslihan Önderoğlu on the struggle of the other"
     },
     {
       "title": "Başka bir country mümkün: Beyoncé’nin Cowboy Carter albümünü neden sevdik?",
@@ -1989,7 +2074,8 @@
       "role": "",
       "lang": "tr",
       "slug": "baska-bir-country-mumkun-beyoncenin-cowboy-carter-albumunu-neden-sevdik",
-      "id": "w065"
+      "id": "w065",
+      "titleEn": "Another country is possible: Why we loved Beyoncé’s Cowboy Carter"
     },
     {
       "id": "wo-kafa-115-ov",
@@ -2014,7 +2100,8 @@
       "description": "Both pieces ran in the issue whose cover celebrated the poet's 110th birthday.\n\n\"Türk Şiirinin Fedaisi 110 Yaşında\" (The Devotee of Turkish Poetry Turns 110) is a portrait of Orhan Veli Kanık (1914–1950), who founded the Garip movement with Oktay Rifat and Melih Cevdet Anday and brought everyday speech into Turkish poetry.\n\nFor Müzik Kafası, Janset interviewed the musician Emir Can İğrek in questionnaire form.",
       "source": "kafadergi.com/arsiv",
       "issue": 115,
-      "cardTitle": "A portrait of Orhan Veli"
+      "cardTitle": "A portrait of Orhan Veli",
+      "titleEn": "Turkish poetry’s champion turns 110 · Emir Can İğrek"
     },
     {
       "title": "Televizyon dizilerinde kadın temsili problemi: ‘‘Sevim koş, feminist geldi!’’",
@@ -2034,7 +2121,8 @@
       "role": "",
       "lang": "tr",
       "slug": "televizyon-dizilerinde-kadin-temsili-problemi-sevim-kos-feminist-geldi",
-      "id": "w066"
+      "id": "w066",
+      "titleEn": "The problem with women’s representation in TV series: “Run, Sevim, a feminist’s here!”"
     },
     {
       "title": "Kimlik çatışması ve aidiyetsizlikle boğuşanlara bir öğüt: Kuvvetli Bir Alkış incelemesi",
@@ -2055,7 +2143,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kimlik-catismasi-ve-aidiyetsizlikle-bogusanlara-bir-ogut-kuvvetli-bir",
-      "id": "w067"
+      "id": "w067",
+      "titleEn": "Advice for those wrestling with identity conflict and not belonging: Kuvvetli Bir Alkış review"
     },
     {
       "title": "KAFA · Executive editor",
@@ -2096,7 +2185,8 @@
       "role": "",
       "lang": "tr",
       "slug": "secilmis-kisiler-ve-dunyayi-ele-gecirmeye-calisan-buyuk-kotuler-avatar",
-      "id": "w068"
+      "id": "w068",
+      "titleEn": "Chosen ones and big villains trying to take over the world: Avatar: The Last Airbender review"
     },
     {
       "title": "Yunan mitolojisinde binbir gece, sonsuz masallar: Percy Jackson’ın dönüşüne dadandık",
@@ -2116,7 +2206,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yunan-mitolojisinde-binbir-gece-sonsuz-masallar-percy-jacksonin",
-      "id": "w069"
+      "id": "w069",
+      "titleEn": "A thousand and one nights and endless tales from Greek mythology: We got hooked on Percy Jackson’s return"
     },
     {
       "title": "Müzik Kafası",
@@ -2125,8 +2216,7 @@
       "url": "https://www.instagram.com/reel/C7UYmh9IwMG/",
       "categories": [
         "proje",
-        "muzik",
-        "sosyal"
+        "muzik"
       ],
       "role": "Founder, writer and editor",
       "featured": true,
@@ -2162,7 +2252,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bir-tatli-huzur-ve-sonsuz-duslere-seyahat-almanyada-bir-fusun-onur",
-      "id": "w070"
+      "id": "w070",
+      "titleEn": "A sweet calm and a journey into endless dreams: A Füsun Onur exhibition in Germany"
     },
     {
       "title": "Almanya’da aşırı sağın önlenemeyen yükselişi: AfD’nin söylemleri toplumda nasıl karşılık buluyor?",
@@ -2183,7 +2274,8 @@
       "featured": false,
       "role": "",
       "slug": "almanyada-asiri-sagin-onlenemeyen-yukselisi-afdnin-soylemleri-toplumda",
-      "id": "w002"
+      "id": "w002",
+      "titleEn": "The unstoppable rise of the far right in Germany: How is the AfD’s rhetoric resonating with the public?"
     },
     {
       "title": "Güçlü kadın temsilinin yanlış anlaşılması ve ölümsüz bir karakterin sancıları: Sen Bihter’i hatırla",
@@ -2204,7 +2296,8 @@
       "role": "",
       "lang": "tr",
       "slug": "guclu-kadin-temsilinin-yanlis-anlasilmasi-ve-olumsuz-bir-karakterin",
-      "id": "w071"
+      "id": "w071",
+      "titleEn": "Strong female representation misunderstood and the pains of an immortal character: Remember Bihter"
     },
     {
       "title": "Dört gün, 173 galeri, 1.000 eser: Art Cologne, Picasso’yu 3,75 milyon euro’dan satışa sunuyor",
@@ -2224,7 +2317,8 @@
       "featured": false,
       "role": "",
       "slug": "dort-gun-173-galeri-1-000-eser-art-cologne-picassoyu-3-75-milyon",
-      "id": "w003"
+      "id": "w003",
+      "titleEn": "Four days, 173 galleries, 1,000 works: Art Cologne offers a Picasso for €3.75 million"
     },
     {
       "title": "Platform 11’de başlayan “İç İçe” bir yolculuk: Anadolu müziği Almanya’da yeni seslerle yaşıyor",
@@ -2246,7 +2340,8 @@
       "featured": false,
       "role": "",
       "slug": "platform-11de-baslayan-ic-ice-bir-yolculuk-anadolu-muzigi-almanyada",
-      "id": "w004"
+      "id": "w004",
+      "titleEn": "An “İç İçe” journey that began at Platform 11: Anatolian music lives on in Germany with new voices"
     },
     {
       "title": "Özgün sesleri buluşturan Beats by Girlz Türkiye Festivali devam ediyor | Eda Baba: “Yetenekli ve alanında başarılı kadınlarla olmak ilham verici”",
@@ -2268,7 +2363,8 @@
       "featured": false,
       "role": "",
       "slug": "ozgun-sesleri-bulusturan-beats-by-girlz-turkiye-festivali-devam-ediyor",
-      "id": "w005"
+      "id": "w005",
+      "titleEn": "The Beats by Girlz Türkiye Festival, bringing original voices together, continues | Eda Baba: “Being among talented women who excel in their fields is inspiring”"
     },
     {
       "title": "Başka bir evrende, en güzel halinle: Matthew Perry’e veda",
@@ -2288,7 +2384,8 @@
       "role": "",
       "lang": "tr",
       "slug": "baska-bir-evrende-en-guzel-halinle-matthew-perrye-veda",
-      "id": "w072"
+      "id": "w072",
+      "titleEn": "In another universe, at your most beautiful: Farewell to Matthew Perry"
     },
     {
       "title": "Türkiye’de kalanlar anlatıyor: “Kaçmış olmak istemiyorum, gitmek için gitmek istemiyorum”",
@@ -2308,7 +2405,8 @@
       "featured": false,
       "role": "",
       "slug": "turkiyede-kalanlar-anlatiyor-kacmis-olmak-istemiyorum-gitmek-icin",
-      "id": "w006"
+      "id": "w006",
+      "titleEn": "Those who stayed in Turkey speak: “I don’t want to have fled, I don’t want to leave just for the sake of leaving”"
     },
     {
       "title": "‘‘Az önce ne izledim ben?’’ etkisi yaratan bir film: May December",
@@ -2329,7 +2427,8 @@
       "role": "",
       "lang": "tr",
       "slug": "az-once-ne-izledim-ben-etkisi-yaratan-bir-film-may-december",
-      "id": "w073"
+      "id": "w073",
+      "titleEn": "A film that leaves you asking “What did I just watch?”: May December"
     },
     {
       "title": "Almanya’dan Türkiye’ye iki doktorun hikâyesi: ‘‘Hayat kolay değil ve ütopik düşüncelere yer yok’’",
@@ -2349,7 +2448,8 @@
       "featured": false,
       "role": "",
       "slug": "almanyadan-turkiyeye-iki-doktorun-hikayesi-hayat-kolay-degil-ve-utopik",
-      "id": "w007"
+      "id": "w007",
+      "titleEn": "Two doctors’ story, from Germany to Turkey: “Life isn’t easy, and there’s no room for utopian thinking”"
     },
     {
       "title": "Sistematik savaşlar ve erkeklerin dünyasında yaşamanın bedeli: Fair Play film incelemesi",
@@ -2371,7 +2471,8 @@
       "role": "",
       "lang": "tr",
       "slug": "sistematik-savaslar-ve-erkeklerin-dunyasinda-yasamanin-bedeli-fair-play",
-      "id": "w074"
+      "id": "w074",
+      "titleEn": "Systematic wars and the price of living in a man’s world: Fair Play review"
     },
     {
       "title": "Deutschlandfunk · Johannes Rau bursary",
@@ -2410,7 +2511,8 @@
       "role": "",
       "lang": "tr",
       "slug": "atesli-sarkilarin-kolesiyiz-ama-bu-sefer-olmadi-charlotte-cardinin-99",
-      "id": "w075"
+      "id": "w075",
+      "titleEn": "We’re slaves to fiery songs, but not this time: Charlotte Cardin’s album 99 Nights and assorted dissatisfactions"
     },
     {
       "title": "Hayal kırıklıkları ve büyüme sancıları: Olivia Rodrigo’nun yeni albümü Guts’ı konuşuyoruz",
@@ -2430,7 +2532,8 @@
       "role": "",
       "lang": "tr",
       "slug": "hayal-kirikliklari-ve-buyume-sancilari-olivia-rodrigonun-yeni-albumu",
-      "id": "w076"
+      "id": "w076",
+      "titleEn": "Disappointments and growing pains: Talking about Olivia Rodrigo’s new album, Guts"
     },
     {
       "title": "Foça Film Günleri başlıyor | Festival koordinatörü Deborah Demirtaş: “Küreselleşme sürecinde yerel kültürleri kaybediyoruz”",
@@ -2452,7 +2555,8 @@
       "featured": false,
       "role": "",
       "slug": "foca-film-gunleri-basliyor-festival-koordinatoru-deborah-demirtas",
-      "id": "w008"
+      "id": "w008",
+      "titleEn": "Foça Film Günleri begins | Festival coordinator Deborah Demirtaş: “We are losing local cultures in the process of globalisation”"
     },
     {
       "title": "Bağ bozumu, domates reçeli ve cazın ritmi: Bozcaada’da üç gün",
@@ -2473,7 +2577,8 @@
       "featured": false,
       "role": "",
       "slug": "bag-bozumu-domates-receli-ve-cazin-ritmi-bozcaadada-uc-gun",
-      "id": "w009"
+      "id": "w009",
+      "titleEn": "Grape harvest, tomato jam and the rhythm of jazz: Three days on Bozcaada"
     },
     {
       "title": "Yine, yeni, yeniden: Bağ bozumunun eşlikçisi Bozcaada Caz Festivali, cazın evrenselliğini kutluyor",
@@ -2494,7 +2599,8 @@
       "featured": false,
       "role": "",
       "slug": "yine-yeni-yeniden-bag-bozumunun-eslikcisi-bozcaada-caz-festivali-cazin",
-      "id": "w010"
+      "id": "w010",
+      "titleEn": "Again, anew, once more: Bozcaada Jazz Festival, companion to the grape harvest, celebrates the universality of jazz"
     },
     {
       "title": "Boğaz’da açık hava sineması deneyimi: Klasik sinemanın ruhu Bir Yaz Gecesi Festivali’nde yaşıyor",
@@ -2516,7 +2622,8 @@
       "featured": false,
       "role": "",
       "slug": "bogazda-acik-hava-sinemasi-deneyimi-klasik-sinemanin-ruhu-bir-yaz",
-      "id": "w011"
+      "id": "w011",
+      "titleEn": "Open-air cinema on the Bosphorus: The spirit of classic cinema lives on at Bir Yaz Gecesi Festivali"
     },
     {
       "title": "The Lumineers’ın Türkiye çıkarması: Gürcistan’a yolunuz düşerse, siz de kendi Cleopatra’nızı bulabilirsiniz",
@@ -2536,7 +2643,8 @@
       "role": "",
       "lang": "tr",
       "slug": "the-lumineersin-turkiye-cikarmasi-gurcistana-yolunuz-duserse-siz-de",
-      "id": "w077"
+      "id": "w077",
+      "titleEn": "The Lumineers come to Turkey: If your road leads to Georgia, you too might find your own Cleopatra"
     },
     {
       "title": "Yanlışlıkla Taylor Swift hayranı oldum: Hiç beklemediğin anda oluyor kuzum",
@@ -2556,7 +2664,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yanlislikla-taylor-swift-hayrani-oldum-hic-beklemedigin-anda-oluyor",
-      "id": "w078"
+      "id": "w078",
+      "titleEn": "I accidentally became a Taylor Swift fan: It happens when you least expect it, darling"
     },
     {
       "title": "Kraliçelere yakışır bir aşk, nazar değmemesi gereken bir tutku: Queen Charlotte dizi incelemesi",
@@ -2576,7 +2685,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kralicelere-yakisir-bir-ask-nazar-degmemesi-gereken-bir-tutku-queen",
-      "id": "w079"
+      "id": "w079",
+      "titleEn": "A love fit for queens, a passion we’d hate to jinx: Queen Charlotte review"
     },
     {
       "title": "Alexa, Toygar Işıklı’dan ‘‘Bu Bir Veda’’ çal: Guardians of the Galaxy Vol. 3 değerlendirmesi",
@@ -2596,7 +2706,8 @@
       "role": "",
       "lang": "tr",
       "slug": "alexa-toygar-isiklidan-bu-bir-veda-cal-guardians-of-the-galaxy-vol-3",
-      "id": "w080"
+      "id": "w080",
+      "titleEn": "Alexa, play Toygar Işıklı’s “Bu Bir Veda”: Guardians of the Galaxy Vol. 3 review"
     },
     {
       "title": "İş, aş, emek: Hollywood düşük maaşa karşı grevde ahali!",
@@ -2618,7 +2729,8 @@
       "role": "",
       "lang": "tr",
       "slug": "is-as-emek-hollywood-dusuk-maasa-karsi-grevde-ahali",
-      "id": "w081"
+      "id": "w081",
+      "titleEn": "Jobs, bread, labour: Hollywood is on strike against low pay, folks!"
     },
     {
       "title": "Post-apokaliptik düşler ve kıyamet sonrası yalanlar: Sweet Tooth 2. sezon değerlendirmesi",
@@ -2638,7 +2750,8 @@
       "role": "",
       "lang": "tr",
       "slug": "post-apokaliptik-dusler-ve-kiyamet-sonrasi-yalanlar-sweet-tooth-2-sezon",
-      "id": "w082"
+      "id": "w082",
+      "titleEn": "Post-apocalyptic dreams and lies after the end of the world: Sweet Tooth season 2 review"
     },
     {
       "title": "Seçim 101",
@@ -2662,7 +2775,8 @@
       "lang": "tr",
       "source": "",
       "slug": "secim-101",
-      "id": "w239"
+      "id": "w239",
+      "titleEn": "Election 101"
     },
     {
       "title": "Anneler ve kızları, aramızdaki tüm sözler: Tiny Beautiful Things’i neden sevdik?",
@@ -2683,7 +2797,8 @@
       "role": "",
       "lang": "tr",
       "slug": "anneler-ve-kizlari-aramizdaki-tum-sozler-tiny-beautiful-thingsi-neden",
-      "id": "w083"
+      "id": "w083",
+      "titleEn": "Mothers and daughters, all the words between us: Why we loved Tiny Beautiful Things"
     },
     {
       "title": "Mekansal determinizm projesi: İstanbul Finans Merkezi, kente faydadan çok zarar mı getirecek?",
@@ -2705,7 +2820,8 @@
       "featured": false,
       "role": "",
       "slug": "mekansal-determinizm-projesi-istanbul-finans-merkezi-kente-faydadan-cok",
-      "id": "w012"
+      "id": "w012",
+      "titleEn": "A project in spatial determinism: Will the Istanbul Finance Centre do the city more harm than good?"
     },
     {
       "title": "Nedim Hazar Bora, Almanya Türküleri’ni anlatıyor: “Müzik her zaman muhaliftir”",
@@ -2727,7 +2843,8 @@
       "featured": false,
       "role": "",
       "slug": "nedim-hazar-bora-almanya-turkulerini-anlatiyor-muzik-her-zaman",
-      "id": "w013"
+      "id": "w013",
+      "titleEn": "Nedim Hazar Bora on Almanya Türküleri: “Music is always oppositional”"
     },
     {
       "title": "Gözden kaçan hazineler ve normal olmanın can sıkıcılığı: Extraordinary",
@@ -2747,7 +2864,8 @@
       "role": "",
       "lang": "tr",
       "slug": "gozden-kacan-hazineler-ve-normal-olmanin-can-sikiciligi-extraordinary",
-      "id": "w084"
+      "id": "w084",
+      "titleEn": "Overlooked treasures and the tedium of being normal: Extraordinary"
     },
     {
       "title": "Earthquake documentary trilogy",
@@ -2793,7 +2911,8 @@
       "role": "",
       "lang": "tr",
       "slug": "beyaz-giyme-toz-olur-siyah-giyme-soz-olur-beyoncenin-tartisma-yaratan",
-      "id": "w085"
+      "id": "w085",
+      "titleEn": "Damned if you do, damned if you don’t: What happened at Beyoncé’s controversial Dubai concert?"
     },
     {
       "title": "Çocuklarım olmadan asla: Ginny and Georgia’nın ikinci sezon değerlendirmesi",
@@ -2814,7 +2933,8 @@
       "role": "",
       "lang": "tr",
       "slug": "cocuklarim-olmadan-asla-ginny-and-georgianin-ikinci-sezon",
-      "id": "w086"
+      "id": "w086",
+      "titleEn": "Not without my children: Ginny and Georgia season two review"
     },
     {
       "title": "Medyascope morning news podcast",
@@ -2874,7 +2994,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bir-feministin-itiraflari-ve-zamansiz-bir-kelimenin-can-yakici-gucu",
-      "id": "w087"
+      "id": "w087",
+      "titleEn": "Confessions of a feminist and the searing power of a timeless word: Gaslighting"
     },
     {
       "title": "Gotik, ürkütücü ve neredeyse insancıl bir uyarlama: Tim Burton’ın Wednesday’ini neden sevdik?",
@@ -2895,7 +3016,8 @@
       "role": "",
       "lang": "tr",
       "slug": "gotik-urkutucu-ve-neredeyse-insancil-bir-uyarlama-tim-burtonin",
-      "id": "w088"
+      "id": "w088",
+      "titleEn": "A gothic, eerie and almost humane adaptation: Why we loved Tim Burton’s Wednesday"
     },
     {
       "title": "COP27’da neler oldu? Türkiye’nin beyanı ne anlama geliyor? | İklim aktivisti Atlas Sarrafoğlu: “Ya var olmak için mücadele edeceğiz ya da bu hareketsizlik içinde yok olacağız”",
@@ -2916,7 +3038,8 @@
       "featured": false,
       "role": "",
       "slug": "cop27da-neler-oldu-turkiyenin-beyani-ne-anlama-geliyor-iklim-aktivisti",
-      "id": "w014"
+      "id": "w014",
+      "titleEn": "What happened at COP27, and what does Turkey’s statement mean? | Climate activist Atlas Sarrafoğlu: “Either we fight to exist or we vanish in this inaction”"
     },
     {
       "title": "Suç ve Ceza Film Festivali için geri sayım | Festival Başkanı Adem Sözüer: “Medyada çoğulculuğun sınırlı olması adalet konusundaki sorunların objektif tartışılmasını engelliyor”",
@@ -2938,7 +3061,8 @@
       "featured": false,
       "role": "",
       "slug": "suc-ve-ceza-film-festivali-icin-geri-sayim-festival-baskani-adem-sozuer",
-      "id": "w015"
+      "id": "w015",
+      "titleEn": "Countdown to the Crime and Punishment Film Festival | Festival president Adem Sözüer: “Limited pluralism in the media prevents objective debate on problems of justice”"
     },
     {
       "title": "Bağımsız müzisyenlik mümkün mü? | Beats By Girlz Türkiye Festivali eşit ve kapsayıcı bir yolculuğa çıkıyor",
@@ -2960,7 +3084,8 @@
       "featured": false,
       "role": "",
       "slug": "bagimsiz-muzisyenlik-mumkun-mu-beats-by-girlz-turkiye-festivali-esit-ve",
-      "id": "w016"
+      "id": "w016",
+      "titleEn": "Is it possible to be an independent musician? | Beats By Girlz Türkiye Festival sets out on an equal and inclusive journey"
     },
     {
       "title": "Yürü yüreğim gidelim buralardan, aşk bizimle değil: The Rings of Power’ı neden sevemedik?",
@@ -2981,7 +3106,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yuru-yuregim-gidelim-buralardan-ask-bizimle-degil-the-rings-of-poweri",
-      "id": "w089"
+      "id": "w089",
+      "titleEn": "Come, my heart, let’s leave this place, love isn’t with us: Why we couldn’t love The Rings of Power"
     },
     {
       "title": "17 years on, Istanbul Biennial is still as glorious and captivating",
@@ -3021,7 +3147,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bagimsizlik-maceralari-buyume-sancilari-ve-cocuklarimin-bilmesini",
-      "id": "w090"
+      "id": "w090",
+      "titleEn": "Adventures in independence, growing pains and stories I want my children to know: Farewell to Derry Girls"
     },
     {
       "title": "Bir kurban, bir hırsız, saykodelik sanrılar ve şeytani birliktelikler: Sick of Myself film incelemesi",
@@ -3042,7 +3169,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bir-kurban-bir-hirsiz-saykodelik-sanrilar-ve-seytani-birliktelikler",
-      "id": "w091"
+      "id": "w091",
+      "titleEn": "A victim, a thief, psychedelic delusions and devilish unions: Sick of Myself review"
     },
     {
       "title": "Tekfen Philharmonic — Roby Lakatos captivates the audience",
@@ -3115,7 +3243,8 @@
       "role": "",
       "lang": "tr",
       "slug": "sen-yeter-ki-sev-kulun-olayim-the-rings-of-power-incelemesi",
-      "id": "w092"
+      "id": "w092",
+      "titleEn": "Just love me and I’ll be your devoted servant: The Rings of Power review"
     },
     {
       "title": "Bağımsız sanat mekanı Loading, Contemporary Istanbul’da: “Diyarbakır’daki sanat ortamının görünürlüğünü artırmayı amaçlıyoruz”",
@@ -3136,7 +3265,8 @@
       "featured": false,
       "role": "",
       "slug": "bagimsiz-sanat-mekani-loading-contemporary-istanbulda-diyarbakirdaki",
-      "id": "w019"
+      "id": "w019",
+      "titleEn": "Independent art space Loading at Contemporary Istanbul: “We aim to raise the visibility of the art scene in Diyarbakır”"
     },
     {
       "title": "Ayvalık Uluslararası Film Festivali başlıyor | Direktör Azize Tan: “Kalıcı bir sinema kültürü oluşturmayı hedefliyoruz”",
@@ -3158,7 +3288,8 @@
       "featured": false,
       "role": "",
       "slug": "ayvalik-uluslararasi-film-festivali-basliyor-direktor-azize-tan-kalici",
-      "id": "w020"
+      "id": "w020",
+      "titleEn": "Ayvalık International Film Festival begins | Director Azize Tan: “We aim to build a lasting film culture”"
     },
     {
       "title": "Nostaljinin baştan çıkarıcı rahatlığı: 2000’ler neden geri dönüyor?",
@@ -3179,7 +3310,8 @@
       "role": "",
       "lang": "tr",
       "slug": "nostaljinin-bastan-cikarici-rahatligi-2000ler-neden-geri-donuyor",
-      "id": "w093"
+      "id": "w093",
+      "titleEn": "The seductive comfort of nostalgia: Why are the 2000s coming back?"
     },
     {
       "title": "Cazın misafirperverliği, keşif sahnesi, şifa zamanı: Bozcaada Caz Festivali başlıyor",
@@ -3201,7 +3333,8 @@
       "featured": false,
       "role": "",
       "slug": "cazin-misafirperverligi-kesif-sahnesi-sifa-zamani-bozcaada-caz",
-      "id": "w021"
+      "id": "w021",
+      "titleEn": "Jazz’s hospitality, a stage for discovery, a time for healing: Bozcaada Jazz Festival begins"
     },
     {
       "title": "Yine, yeni, yeniden, hep sen: Beyoncé’nin akla hayale sığmayan dönüşü",
@@ -3221,7 +3354,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yine-yeni-yeniden-hep-sen-beyoncenin-akla-hayale-sigmayan-donusu",
-      "id": "w094"
+      "id": "w094",
+      "titleEn": "Again, anew, always you: Beyoncé’s unimaginable return"
     },
     {
       "title": "Kraliçenin tahtını sarsmak: Albümü sızdırılan Beyoncé’nin amansız dönüşü",
@@ -3242,7 +3376,8 @@
       "embed": null,
       "featured": false,
       "slug": "kralicenin-tahtini-sarsmak-albumu-sizdirilan-beyoncenin-amansiz-donusu",
-      "id": "w120"
+      "id": "w120",
+      "titleEn": "Shaking the queen’s throne: The relentless return of Beyoncé after her album leaked"
     },
     {
       "title": "Bir yıldız doğuyor: Euphoria’nın yaralı prensesi ve dramatik liselisi Cassie’yi canlandıran Sydney Sweeney’e dadandık",
@@ -3263,7 +3398,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bir-yildiz-doguyor-euphorianin-yarali-prensesi-ve-dramatik-liselisi",
-      "id": "w095"
+      "id": "w095",
+      "titleEn": "A star is born: We got hooked on Sydney Sweeney, who plays Cassie, Euphoria’s wounded princess and dramatic high-schooler"
     },
     {
       "title": "Geri dönüş olsa kalp sana geri dönmez mi: Natalie Portman, Mighty Thor’un hikayesini anlatıyor",
@@ -3285,7 +3421,8 @@
       "role": "",
       "lang": "tr",
       "slug": "geri-donus-olsa-kalp-sana-geri-donmez-mi-natalie-portman-mighty-thorun",
-      "id": "w096"
+      "id": "w096",
+      "titleEn": "If there were a way back, wouldn’t the heart come back to you: Natalie Portman tells the story of the Mighty Thor"
     },
     {
       "title": "Sevdik, sevdalandık, kör düğümle yakışıklı bir tanrıya dadandık: Thor: Love and Thunder film incelemesi",
@@ -3305,7 +3442,8 @@
       "role": "",
       "lang": "tr",
       "slug": "sevdik-sevdalandik-kor-dugumle-yakisikli-bir-tanriya-dadandik-thor-love",
-      "id": "w097"
+      "id": "w097",
+      "titleEn": "We loved, we fell hard, and we got hooked on a handsome god in a tangled knot: Thor: Love and Thunder review"
     },
     {
       "title": "İsrail Dışişleri Bakanı Türkiye’de: İsrail-İran geriliminde Türkiye’yi neler bekliyor?",
@@ -3326,7 +3464,8 @@
       "featured": false,
       "role": "",
       "slug": "israil-disisleri-bakani-turkiyede-israil-iran-geriliminde-turkiyeyi",
-      "id": "w022"
+      "id": "w022",
+      "titleEn": "Israel’s foreign minister in Turkey: What awaits Turkey amid Israel-Iran tensions?"
     },
     {
       "title": "Yaz güneşinin ve karpuz tabaklarının eşliğinde ilk aşkların kusursuz heyecanlara kapıldık: The Summer I Turned Pretty değerlendirmesi",
@@ -3348,7 +3487,8 @@
       "role": "",
       "lang": "tr",
       "slug": "yaz-gunesinin-ve-karpuz-tabaklarinin-esliginde-ilk-asklarin-kusursuz",
-      "id": "w098"
+      "id": "w098",
+      "titleEn": "Swept up in the perfect thrill of first love with summer sun and plates of watermelon: The Summer I Turned Pretty review"
     },
     {
       "title": "Kuralsız, bağımsız ve isyankar: Avril Lavigne’in ilk albümü Let Go 20 yaşında!",
@@ -3368,7 +3508,8 @@
       "role": "",
       "lang": "tr",
       "slug": "kuralsiz-bagimsiz-ve-isyankar-avril-lavignein-ilk-albumu-let-go-20",
-      "id": "w099"
+      "id": "w099",
+      "titleEn": "Unruly, independent and rebellious: Avril Lavigne’s debut album Let Go turns 20!"
     },
     {
       "title": "Tatiana Maslany’nin dönüşü ve Marvel’ın bitmeyen psikolojik terapileri: She-Hulk ve Thor: Love and Thunder’a dadandık",
@@ -3388,7 +3529,8 @@
       "role": "",
       "lang": "tr",
       "slug": "tatiana-maslanynin-donusu-ve-marvelin-bitmeyen-psikolojik-terapileri",
-      "id": "w100"
+      "id": "w100",
+      "titleEn": "Tatiana Maslany’s return and Marvel’s never-ending therapy sessions: We got hooked on She-Hulk and Thor: Love and Thunder"
     },
     {
       "title": "Döviz kurunu yok sayan bir hayat: Netflix’te dadanmanız gereken 7 komedi programı",
@@ -3408,7 +3550,8 @@
       "role": "",
       "lang": "tr",
       "slug": "doviz-kurunu-yok-sayan-bir-hayat-netflixte-dadanmaniz-gereken-7-komedi",
-      "id": "w101"
+      "id": "w101",
+      "titleEn": "A life that ignores the exchange rate: 7 comedy specials on Netflix to get hooked on"
     },
     {
       "title": "ABD Kongresi’nden F-16 onayı gelecek mi? – Prof. Dr. Serhat Güvenç: “Türkiye, İsveç ve Finlandiya üyeliğine dair tutumunda esneme göstermezse Türkiye-ABD ilişkilerinde kötüleşme olabilir”",
@@ -3429,7 +3572,8 @@
       "featured": false,
       "role": "",
       "slug": "abd-kongresinden-f-16-onayi-gelecek-mi-prof-dr-serhat-guvenc-turkiye",
-      "id": "w023"
+      "id": "w023",
+      "titleEn": "Will the US Congress approve the F-16s? – Prof. Dr. Serhat Güvenç: “If Turkey doesn’t soften its stance on Swedish and Finnish membership, Turkey-US relations could worsen”"
     },
     {
       "title": "”Bu mutluluğu nasıl bulduğumuzla alakalı bir hikaye”: Wanda’nın çokluevrenlerdeki hikayesini Elizabeth Olsen’dan dinliyoruz",
@@ -3450,7 +3594,8 @@
       "role": "",
       "lang": "tr",
       "slug": "bu-mutlulugu-nasil-buldugumuzla-alakali-bir-hikaye-wandanin",
-      "id": "w102"
+      "id": "w102",
+      "titleEn": "“A story about how we found this happiness”: Elizabeth Olsen on Wanda’s story across the multiverse"
     },
     {
       "title": "Aklım buz gibi yanına koştu: Doctor Strange in the Multiverse of Madness film incelemesi",
@@ -3470,7 +3615,8 @@
       "role": "",
       "lang": "tr",
       "slug": "aklim-buz-gibi-yanina-kostu-doctor-strange-in-the-multiverse-of-madness",
-      "id": "w103"
+      "id": "w103",
+      "titleEn": "My mind rushed to you, ice-cold: Doctor Strange in the Multiverse of Madness review"
     },
     {
       "title": "Güçlü ve cesur bir keşif: Charlotte Cardin",
@@ -3490,7 +3636,8 @@
       "role": "",
       "lang": "tr",
       "slug": "guclu-ve-cesur-bir-kesif-charlotte-cardin",
-      "id": "w104"
+      "id": "w104",
+      "titleEn": "A strong, brave discovery: Charlotte Cardin"
     },
     {
       "title": "Nerede o eski büyülü dünya, nerede çocukluğum: Fantastik Canavarlar: Dumbledore’un Sırları",
@@ -3510,7 +3657,8 @@
       "role": "",
       "lang": "tr",
       "slug": "nerede-o-eski-buyulu-dunya-nerede-cocuklugum-fantastik-canavarlar",
-      "id": "w105"
+      "id": "w105",
+      "titleEn": "Where is that magical old world, where is my childhood: Fantastic Beasts: The Secrets of Dumbledore"
     },
     {
       "title": "Elon Musk, Twitter'da: Destekçi mi rakip mi?",
@@ -3532,7 +3680,8 @@
       "featured": true,
       "slug": "elon-musk-twitter-da-destekci-mi-rakip-mi",
       "id": "w121",
-      "embeds": []
+      "embeds": [],
+      "titleEn": "Elon Musk at Twitter: Supporter or rival?"
     },
     {
       "title": "Fransa seçimlerinde Ukrayna etkisi: Macron tekrar kazanabilir mi?",
@@ -3553,7 +3702,8 @@
       "embed": null,
       "featured": false,
       "slug": "fransa-secimlerinde-ukrayna-etkisi-macron-tekrar-kazanabilir-mi",
-      "id": "w122"
+      "id": "w122",
+      "titleEn": "The Ukraine effect on France’s election: Can Macron win again?"
     },
     {
       "title": "\"Aydan görünen zafer\": Orbán yeniden seçildi",
@@ -3574,7 +3724,8 @@
       "embed": null,
       "featured": false,
       "slug": "aydan-gorunen-zafer-orban-yeniden-secildi",
-      "id": "w123"
+      "id": "w123",
+      "titleEn": "“A victory visible from the moon”: Orbán re-elected"
     },
     {
       "title": "Doğal gaz zammı: Muhalefet ne dedi?",
@@ -3596,7 +3747,8 @@
       "embed": null,
       "featured": false,
       "slug": "dogal-gaz-zammi-muhalefet-ne-dedi",
-      "id": "w124"
+      "id": "w124",
+      "titleEn": "Natural gas price hike: What did the opposition say?"
     },
     {
       "title": "KDV indirimi enflasyonla mücadele için yeterli mi?",
@@ -3617,7 +3769,8 @@
       "embed": null,
       "featured": false,
       "slug": "kdv-indirimi-enflasyonla-mucadele-icin-yeterli-mi",
-      "id": "w125"
+      "id": "w125",
+      "titleEn": "Is the VAT cut enough to fight inflation?"
     },
     {
       "title": "Tutku, aşk, hayal kırıklığı: Bir Günah Gibi eşliğinde Bridgerton izlemenin faydaları",
@@ -3637,7 +3790,8 @@
       "role": "",
       "lang": "tr",
       "slug": "tutku-ask-hayal-kirikligi-bir-gunah-gibi-esliginde-bridgerton-izlemenin",
-      "id": "w106"
+      "id": "w106",
+      "titleEn": "Passion, love, disappointment: The benefits of watching Bridgerton to Bir Günah Gibi"
     },
     {
       "title": "İsrail'de tarihî görüşme: Normalleşme adımları devam ediyor",
@@ -3657,7 +3811,8 @@
       "embed": null,
       "featured": false,
       "slug": "israil-de-tarihi-gorusme-normallesme-adimlari-devam-ediyor",
-      "id": "w126"
+      "id": "w126",
+      "titleEn": "Historic meeting in Israel: Steps towards normalisation continue"
     },
     {
       "title": "Unutulan bir hikâye: Afganistan'da kız çocuklarının eğitimine ara verildi",
@@ -3678,7 +3833,8 @@
       "embed": null,
       "featured": false,
       "slug": "unutulan-bir-hikaye-afganistan-da-kiz-cocuklarinin-egitimine-ara-verildi",
-      "id": "w127"
+      "id": "w127",
+      "titleEn": "A forgotten story: Girls’ education halted in Afghanistan"
     },
     {
       "title": "Stratejik Pusula: Avrupa Birliği savunmasını güçlendiriyor",
@@ -3699,7 +3855,8 @@
       "embed": null,
       "featured": false,
       "slug": "stratejik-pusula-avrupa-birligi-savunmasini-guclendiriyor",
-      "id": "w128"
+      "id": "w128",
+      "titleEn": "Strategic Compass: The European Union strengthens its defence"
     },
     {
       "title": "1 yıl sonra: İstanbul Sözleşmesi için mücadele sürüyor",
@@ -3720,7 +3877,8 @@
       "embed": null,
       "featured": false,
       "slug": "1-yil-sonra-istanbul-sozlesmesi-icin-mucadele-suruyor",
-      "id": "w129"
+      "id": "w129",
+      "titleEn": "One year on: The fight for the Istanbul Convention goes on"
     },
     {
       "title": "Sanat dünyası Rusya'yla bağlarını koparıyor",
@@ -3742,7 +3900,8 @@
       "embed": null,
       "featured": false,
       "slug": "sanat-dunyasi-rusya-yla-baglarini-kopariyor",
-      "id": "w130"
+      "id": "w130",
+      "titleEn": "The art world cuts ties with Russia"
     },
     {
       "title": "Ücret uçurumu bir gün kapanır mı?",
@@ -3763,7 +3922,8 @@
       "embed": null,
       "featured": false,
       "slug": "ucret-ucurumu-bir-gun-kapanir-mi",
-      "id": "w131"
+      "id": "w131",
+      "titleEn": "Will the pay gap ever close?"
     },
     {
       "title": "Domee Shi'yle Turning Red ve ergenliğin evrenselliği üzerine kısa bir sohbet.",
@@ -3783,7 +3943,8 @@
       "embed": null,
       "featured": true,
       "slug": "domee-shi-yle-turning-red-ve-ergenligin-evrenselligi-uzerine-kisa-bir",
-      "id": "w132"
+      "id": "w132",
+      "titleEn": "A short conversation with Domee Shi on Turning Red and the universality of adolescence."
     },
     {
       "title": "Tarihî ziyaret: Herzog ve Erdoğan'dan iş birliği mesajı",
@@ -3803,7 +3964,8 @@
       "embed": null,
       "featured": false,
       "slug": "tarihi-ziyaret-herzog-ve-erdogan-dan-is-birligi-mesaji",
-      "id": "w133"
+      "id": "w133",
+      "titleEn": "A historic visit: Herzog and Erdoğan signal cooperation"
     },
     {
       "title": "Plastik kirliliğinde tarihî karar",
@@ -3824,7 +3986,8 @@
       "embed": null,
       "featured": false,
       "slug": "plastik-kirliliginde-tarihi-karar",
-      "id": "w134"
+      "id": "w134",
+      "titleEn": "A historic decision on plastic pollution"
     },
     {
       "title": "MUBI 15 yaşında!",
@@ -3844,7 +4007,8 @@
       "embed": null,
       "featured": false,
       "slug": "mubi-15-yasinda",
-      "id": "w135"
+      "id": "w135",
+      "titleEn": "MUBI turns 15!"
     },
     {
       "title": "Rusya-Ukrayna gerilimi: Teknoloji şirketleri taraf seçmeli mi?",
@@ -3866,7 +4030,8 @@
       "embed": null,
       "featured": false,
       "slug": "rusya-ukrayna-gerilimi-teknoloji-sirketleri-taraf-secmeli-mi",
-      "id": "w136"
+      "id": "w136",
+      "titleEn": "Russia-Ukraine tension: Should tech companies take sides?"
     },
     {
       "title": "Piyasalarda Ukrayna etkisi, finansal istikrar kaygısı",
@@ -3888,7 +4053,8 @@
       "embed": null,
       "featured": false,
       "slug": "piyasalarda-ukrayna-etkisi-finansal-istikrar-kaygisi",
-      "id": "w137"
+      "id": "w137",
+      "titleEn": "The Ukraine effect on markets and concerns over financial stability"
     },
     {
       "title": "Belarus sınırında müzakere ışığı: Ateşkes çağrıları artıyor",
@@ -3908,7 +4074,8 @@
       "embed": null,
       "featured": false,
       "slug": "belarus-sinirinda-muzakere-isigi-ateskes-cagrilari-artiyor",
-      "id": "w138"
+      "id": "w138",
+      "titleEn": "A glimmer of talks on the Belarus border: Calls for a ceasefire grow"
     },
     {
       "title": "Ukrayna'nın en zor saatleri",
@@ -3929,7 +4096,8 @@
       "embed": null,
       "featured": false,
       "slug": "ukrayna-nin-en-zor-saatleri",
-      "id": "w139"
+      "id": "w139",
+      "titleEn": "Ukraine’s hardest hours"
     },
     {
       "title": "Ukrayna gerilimi: Petrol piyasasına belirsizlik hâkim",
@@ -3951,7 +4119,8 @@
       "embed": null,
       "featured": false,
       "slug": "ukrayna-gerilimi-petrol-piyasasina-belirsizlik-hakim",
-      "id": "w140"
+      "id": "w140",
+      "titleEn": "Ukraine tension: Uncertainty grips the oil market"
     },
     {
       "title": "Ukrayna'da olağanüstü hâl hazırlığı: ihlaller ve yaptırımlar",
@@ -3972,7 +4141,8 @@
       "embed": null,
       "featured": false,
       "slug": "ukrayna-da-olaganustu-hal-hazirligi-ihlaller-ve-yaptirimlar",
-      "id": "w141"
+      "id": "w141",
+      "titleEn": "Ukraine prepares for a state of emergency: Violations and sanctions"
     },
     {
       "title": "Ukrayna krizi: Piyasalar nasıl tepki verdi?",
@@ -3994,7 +4164,8 @@
       "embed": null,
       "featured": false,
       "slug": "ukrayna-krizi-piyasalar-nasil-tepki-verdi",
-      "id": "w142"
+      "id": "w142",
+      "titleEn": "The Ukraine crisis: How did the markets react?"
     },
     {
       "title": "\"Avrupa'daki barut kokusu\": Ukrayna krizi",
@@ -4015,7 +4186,8 @@
       "embed": null,
       "featured": false,
       "slug": "avrupa-daki-barut-kokusu-ukrayna-krizi",
-      "id": "w143"
+      "id": "w143",
+      "titleEn": "“The smell of gunpowder in Europe”: The Ukraine crisis"
     },
     {
       "title": "Münih Güvenlik Konferansı'nda ikinci gün: Harris'in sınavı",
@@ -4035,7 +4207,8 @@
       "embed": null,
       "featured": false,
       "slug": "munih-guvenlik-konferansi-nda-ikinci-gun-harris-in-sinavi",
-      "id": "w144"
+      "id": "w144",
+      "titleEn": "Munich Security Conference, day two: Harris’s test"
     },
     {
       "title": "Bir istihdam meselesi: \"Bu ülkede hayat zor\"",
@@ -4057,7 +4230,8 @@
       "embed": null,
       "featured": false,
       "slug": "bir-istihdam-meselesi-bu-ulkede-hayat-zor",
-      "id": "w145"
+      "id": "w145",
+      "titleEn": "A question of employment: “Life is hard in this country”"
     },
     {
       "title": "Yastık altı altın sistemi, gıdada KDV indirimi",
@@ -4078,7 +4252,8 @@
       "embed": null,
       "featured": false,
       "slug": "yastik-alti-altin-sistemi-gidada-kdv-indirimi",
-      "id": "w146"
+      "id": "w146",
+      "titleEn": "The under-the-mattress gold scheme and a VAT cut on food"
     },
     {
       "title": "Yükselen fiyatlar, artan talepler",
@@ -4098,7 +4273,8 @@
       "embed": null,
       "featured": false,
       "slug": "yukselen-fiyatlar-artan-talepler",
-      "id": "w147"
+      "id": "w147",
+      "titleEn": "Rising prices, growing demands"
     },
     {
       "title": "\"Astronomik rakamlar\": elektrik zammı protestoları",
@@ -4119,7 +4295,8 @@
       "embed": null,
       "featured": false,
       "slug": "astronomik-rakamlar-elektrik-zammi-protestolari",
-      "id": "w148"
+      "id": "w148",
+      "titleEn": "“Astronomical figures”: Protests over electricity price hikes"
     },
     {
       "title": "\"Kültürel çölleşme\": edebiyat dergilerinin geleceği",
@@ -4141,7 +4318,8 @@
       "embed": null,
       "featured": false,
       "slug": "kulturel-collesme-edebiyat-dergilerinin-gelecegi",
-      "id": "w149"
+      "id": "w149",
+      "titleEn": "“Cultural desertification”: The future of literary magazines"
     },
     {
       "title": "İşçiler eylemde: \"sefalet zammı\" tepkileri",
@@ -4163,7 +4341,8 @@
       "embed": null,
       "featured": false,
       "slug": "isciler-eylemde-sefalet-zammi-tepkileri",
-      "id": "w150"
+      "id": "w150",
+      "titleEn": "Workers take action: Anger over the “poverty pay rise”"
     },
     {
       "title": "Mithat Alam Film Merkezi'nde buluşalım mı?",
@@ -4184,7 +4363,8 @@
       "embed": null,
       "featured": false,
       "slug": "mithat-alam-film-merkezi-nde-bulusalim-mi",
-      "id": "w151"
+      "id": "w151",
+      "titleEn": "Shall we meet at the Mithat Alam Film Centre?"
     },
     {
       "title": "Sedef Kabaş: suçlama, gözaltı, tutuklama",
@@ -4204,7 +4384,8 @@
       "embed": null,
       "featured": false,
       "slug": "sedef-kabas-suclama-gozalti-tutuklama",
-      "id": "w152"
+      "id": "w152",
+      "titleEn": "Sedef Kabaş: Accusation, detention, arrest"
     },
     {
       "title": "Afganistan'da hak mücadelesi: Kadın haklarında son durum",
@@ -4225,7 +4406,8 @@
       "embed": null,
       "featured": false,
       "slug": "afganistan-da-hak-mucadelesi-kadin-haklarinda-son-durum",
-      "id": "w153"
+      "id": "w153",
+      "titleEn": "The fight for rights in Afghanistan: Where women’s rights stand now"
     },
     {
       "title": "Üç taraf, bir ülke: BAE ve Yemen arasında neler oluyor?",
@@ -4245,7 +4427,8 @@
       "embed": null,
       "featured": false,
       "slug": "uc-taraf-bir-ulke-bae-ve-yemen-arasinda-neler-oluyor",
-      "id": "w154"
+      "id": "w154",
+      "titleEn": "Three sides, one country: What’s going on between the UAE and Yemen?"
     },
     {
       "title": "Coğrafi bir ikilem: Kuzey Akım 2",
@@ -4265,7 +4448,8 @@
       "embed": null,
       "featured": false,
       "slug": "cografi-bir-ikilem-kuzey-akim-2",
-      "id": "w155"
+      "id": "w155",
+      "titleEn": "A geographical dilemma: Nord Stream 2"
     },
     {
       "title": "En sıcak altıncı yıl",
@@ -4285,7 +4469,8 @@
       "embed": null,
       "featured": false,
       "slug": "en-sicak-altinci-yil",
-      "id": "w156"
+      "id": "w156",
+      "titleEn": "The sixth-hottest year"
     },
     {
       "title": "Küresel risk tahminleri: Dünyayı neler bekliyor?",
@@ -4305,7 +4490,8 @@
       "embed": null,
       "featured": false,
       "slug": "kuresel-risk-tahminleri-dunyayi-neler-bekliyor",
-      "id": "w157"
+      "id": "w157",
+      "titleEn": "Global risk forecasts: What lies ahead for the world?"
     },
     {
       "title": "İşsizlik verileri: \"Hangisi doğru?\"",
@@ -4326,7 +4512,8 @@
       "embed": null,
       "featured": false,
       "slug": "issizlik-verileri-hangisi-dogru",
-      "id": "w158"
+      "id": "w158",
+      "titleEn": "Unemployment figures: “Which one is right?”"
     },
     {
       "title": "İstifa: Tükenmişlik mi, tercih mi?",
@@ -4346,7 +4533,8 @@
       "embed": null,
       "featured": false,
       "slug": "istifa-tukenmislik-mi-tercih-mi",
-      "id": "w159"
+      "id": "w159",
+      "titleEn": "Resignation: Burnout or choice?"
     },
     {
       "title": "Olağanüstü hâl: Kazakistan'da neler oluyor?",
@@ -4366,7 +4554,8 @@
       "embed": null,
       "featured": false,
       "slug": "olaganustu-hal-kazakistan-da-neler-oluyor",
-      "id": "w160"
+      "id": "w160",
+      "titleEn": "State of emergency: What’s happening in Kazakhstan?"
     },
     {
       "title": "\"Fakirleşen ülke\": 2021 enflasyonu",
@@ -4387,7 +4576,8 @@
       "embed": null,
       "featured": false,
       "slug": "fakirlesen-ulke-2021-enflasyonu",
-      "id": "w161"
+      "id": "w161",
+      "titleEn": "“A country growing poorer”: Inflation in 2021"
     },
     {
       "title": "2022'nin ilk sabahı: yeni zamlar",
@@ -4408,7 +4598,8 @@
       "embed": null,
       "featured": false,
       "slug": "2022-nin-ilk-sabahi-yeni-zamlar",
-      "id": "w162"
+      "id": "w162",
+      "titleEn": "The first morning of 2022: New price hikes"
     },
     {
       "title": "2022'de Türkiye-ABD ilişkileri nasıl olacak?",
@@ -4428,7 +4619,8 @@
       "embed": null,
       "featured": false,
       "slug": "2022-de-turkiye-abd-iliskileri-nasil-olacak",
-      "id": "w163"
+      "id": "w163",
+      "titleEn": "What will Turkey-US relations look like in 2022?"
     },
     {
       "title": "Güvenlik meselesi mi, gündem kaydırma çabası mı?",
@@ -4448,7 +4640,8 @@
       "embed": null,
       "featured": false,
       "slug": "guvenlik-meselesi-mi-gundem-kaydirma-cabasi-mi",
-      "id": "w164"
+      "id": "w164",
+      "titleEn": "A security issue, or an attempt to change the subject?"
     },
     {
       "title": "Anlaşmazlık sarmalı: Libya seçimleri",
@@ -4469,7 +4662,8 @@
       "embed": null,
       "featured": false,
       "slug": "anlasmazlik-sarmali-libya-secimleri",
-      "id": "w165"
+      "id": "w165",
+      "titleEn": "A spiral of disagreement: Libya’s elections"
     },
     {
       "title": "Şili'nin en genç cumhurbaşkanı: Gabriel Boric",
@@ -4490,7 +4684,8 @@
       "embed": null,
       "featured": false,
       "slug": "sili-nin-en-genc-cumhurbaskani-gabriel-boric",
-      "id": "w166"
+      "id": "w166",
+      "titleEn": "Chile’s youngest president: Gabriel Boric"
     },
     {
       "title": "Doktorlar grevde, \"bıçak kemikte\"",
@@ -4510,7 +4705,8 @@
       "embed": null,
       "featured": false,
       "slug": "doktorlar-grevde-bicak-kemikte",
-      "id": "w167"
+      "id": "w167",
+      "titleEn": "Doctors on strike: “We’ve reached breaking point”"
     },
     {
       "title": "Orta Doğu'da \"yeni bir gerçeklik\": İsrail ve BAE görüşmesi",
@@ -4530,7 +4726,8 @@
       "embed": null,
       "featured": false,
       "slug": "orta-dogu-da-yeni-bir-gerceklik-israil-ve-bae-gorusmesi",
-      "id": "w168"
+      "id": "w168",
+      "titleEn": "A “new reality” in the Middle East: Israel and the UAE meet"
     },
     {
       "title": "Almanya'da değişim: Başbakan Olaf Scholz",
@@ -4550,7 +4747,8 @@
       "embed": null,
       "featured": false,
       "slug": "almanya-da-degisim-basbakan-olaf-scholz",
-      "id": "w169"
+      "id": "w169",
+      "titleEn": "Change in Germany: Chancellor Olaf Scholz"
     },
     {
       "title": "İki uçlu dünya: Biden-Putin'in Ukrayna zirvesi",
@@ -4571,7 +4769,8 @@
       "embed": null,
       "featured": false,
       "slug": "iki-uclu-dunya-biden-putin-in-ukrayna-zirvesi",
-      "id": "w170"
+      "id": "w170",
+      "titleEn": "A bipolar world: The Biden-Putin summit on Ukraine"
     },
     {
       "title": "MEDYADA KADIN TEMSİLİ",
@@ -4591,7 +4790,8 @@
       "embed": null,
       "featured": false,
       "slug": "medyada-kadin-temsili",
-      "id": "w171"
+      "id": "w171",
+      "titleEn": "Women’s representation in the media"
     },
     {
       "title": "Rusya'nın \"kırmızı çizgisi\": Ukrayna sınırında neler oluyor?",
@@ -4612,7 +4812,8 @@
       "embed": null,
       "featured": false,
       "slug": "rusya-nin-kirmizi-cizgisi-ukrayna-sinirinda-neler-oluyor",
-      "id": "w172"
+      "id": "w172",
+      "titleEn": "Russia’s “red line”: What’s happening on the Ukrainian border?"
     },
     {
       "title": "Türkiye’de kadın mücadelesi: Şiddet, isyan ve dayanışma",
@@ -4632,7 +4833,8 @@
       "embed": null,
       "featured": false,
       "slug": "turkiyede-kadin-mucadelesi-siddet-isyan-ve-dayanisma",
-      "id": "w173"
+      "id": "w173",
+      "titleEn": "The women’s struggle in Turkey: Violence, revolt and solidarity"
     },
     {
       "title": "Beklentiler ve anlaşmazlıklar: İran nükleer müzakereleri",
@@ -4652,7 +4854,8 @@
       "embed": null,
       "featured": false,
       "slug": "beklentiler-ve-anlasmazliklar-iran-nukleer-muzakereleri",
-      "id": "w174"
+      "id": "w174",
+      "titleEn": "Expectations and disagreements: The Iran nuclear talks"
     },
     {
       "title": "\"Sürdürülebilir ekonomik ortaklık\"",
@@ -4673,7 +4876,8 @@
       "embed": null,
       "featured": false,
       "slug": "surdurulebilir-ekonomik-ortaklik",
-      "id": "w175"
+      "id": "w175",
+      "titleEn": "“Sustainable economic partnership”"
     },
     {
       "title": "Yoksulluk sınırındaki halk: Asgari ücret tartışmaları",
@@ -4694,7 +4898,8 @@
       "embed": null,
       "featured": false,
       "slug": "yoksulluk-sinirindaki-halk-asgari-ucret-tartismalari",
-      "id": "w176"
+      "id": "w176",
+      "titleEn": "A people on the poverty line: The minimum wage debate"
     },
     {
       "title": "Avrupa ordusu: Hayal mi, gerçek mi?",
@@ -4715,7 +4920,8 @@
       "embed": null,
       "featured": false,
       "slug": "avrupa-ordusu-hayal-mi-gercek-mi",
-      "id": "w177"
+      "id": "w177",
+      "titleEn": "A European army: Dream or reality?"
     },
     {
       "title": "Araf: Belarus ve Polonya sınırındaki göçmenler",
@@ -4735,7 +4941,8 @@
       "embed": null,
       "featured": false,
       "slug": "araf-belarus-ve-polonya-sinirindaki-gocmenler",
-      "id": "w178"
+      "id": "w178",
+      "titleEn": "Limbo: Migrants on the Belarus-Poland border"
     },
     {
       "title": "Süper kahraman olmanın dayanılmaz klişeleri: Eternals",
@@ -4755,7 +4962,8 @@
       "role": "",
       "lang": "tr",
       "slug": "super-kahraman-olmanin-dayanilmaz-kliseleri-eternals",
-      "id": "w107"
+      "id": "w107",
+      "titleEn": "The unbearable clichés of being a superhero: Eternals"
     },
     {
       "title": "Zincirin son halkası: Boğaziçi Üniversitesi Yayınevi",
@@ -4776,7 +4984,8 @@
       "embed": null,
       "featured": false,
       "slug": "zincirin-son-halkasi-bogazici-universitesi-yayinevi",
-      "id": "w179"
+      "id": "w179",
+      "titleEn": "The last link in the chain: Boğaziçi University Press"
     },
     {
       "title": "G20: F-16 çıkmazı, Covid-19, iklim krizi",
@@ -4797,7 +5006,8 @@
       "embed": null,
       "featured": false,
       "slug": "g20-f-16-cikmazi-covid-19-iklim-krizi",
-      "id": "w180"
+      "id": "w180",
+      "titleEn": "G20: The F-16 impasse, Covid-19, the climate crisis"
     },
     {
       "title": "Filmekimi kimin için?",
@@ -4818,7 +5028,8 @@
       "embed": null,
       "featured": false,
       "slug": "filmekimi-kimin-icin",
-      "id": "w181"
+      "id": "w181",
+      "titleEn": "Who is Filmekimi for?"
     },
     {
       "title": "Protesto hakkı kime aittir?",
@@ -4838,7 +5049,8 @@
       "embed": null,
       "featured": false,
       "slug": "protesto-hakki-kime-aittir",
-      "id": "w182"
+      "id": "w182",
+      "titleEn": "Who does the right to protest belong to?"
     },
     {
       "title": "“Anti-kapitalist” kraliçe: Alexandria Ocasio-Cortez’in Met çıkışı",
@@ -4858,7 +5070,8 @@
       "embed": null,
       "featured": false,
       "slug": "anti-kapitalist-kralice-alexandria-ocasio-cortezin-met-cikisi",
-      "id": "w183"
+      "id": "w183",
+      "titleEn": "The “anti-capitalist” queen: Alexandria Ocasio-Cortez’s statement at the Met"
     },
     {
       "title": "Angela Merkel’e veda: Dünyayı neler bekliyor?",
@@ -4879,7 +5092,8 @@
       "embed": null,
       "featured": false,
       "slug": "angela-merkele-veda-dunyayi-neler-bekliyor",
-      "id": "w184"
+      "id": "w184",
+      "titleEn": "Farewell to Angela Merkel: What awaits the world?"
     },
     {
       "title": "Deli gönlüm Tony Leung’a tutuldu: Shang-Chi ve On Halka Efsanesi",
@@ -4899,7 +5113,8 @@
       "role": "",
       "lang": "tr",
       "slug": "deli-gonlum-tony-leunga-tutuldu-shang-chi-ve-on-halka-efsanesi",
-      "id": "w108"
+      "id": "w108",
+      "titleEn": "My foolish heart has fallen for Tony Leung: Shang-Chi and the Legend of the Ten Rings"
     },
     {
       "title": "ABD'de kürtaj tartışması: Kalp atışı yasası",
@@ -4919,7 +5134,8 @@
       "embed": null,
       "featured": false,
       "slug": "abd-de-kurtaj-tartismasi-kalp-atisi-yasasi",
-      "id": "w185"
+      "id": "w185",
+      "titleEn": "The abortion debate in the US: The heartbeat law"
     },
     {
       "title": "Belirsiz bir gelecek: Afgan kadınlarının hak mücadelesi",
@@ -4940,7 +5156,8 @@
       "embed": null,
       "featured": false,
       "slug": "belirsiz-bir-gelecek-afgan-kadinlarinin-hak-mucadelesi",
-      "id": "w186"
+      "id": "w186",
+      "titleEn": "An uncertain future: Afghan women’s fight for their rights"
     },
     {
       "title": "Afgan kadınları: \"Tüm dünya bizi yalnızlığa terk etti.\"",
@@ -4961,7 +5178,8 @@
       "embed": null,
       "featured": false,
       "slug": "afgan-kadinlari-tum-dunya-bizi-yalnizliga-terk-etti",
-      "id": "w187"
+      "id": "w187",
+      "titleEn": "Afghan women: “The whole world has abandoned us.”"
     },
     {
       "title": "Taliban Kabil'de",
@@ -4982,7 +5200,8 @@
       "embed": null,
       "featured": false,
       "slug": "taliban-kabil-de",
-      "id": "w188"
+      "id": "w188",
+      "titleEn": "The Taliban in Kabul"
     },
     {
       "title": "Soyut gerçekliklerde özgürleşmenin çekiciliği: Atypical’a veda",
@@ -5003,7 +5222,8 @@
       "role": "",
       "lang": "tr",
       "slug": "soyut-gercekliklerde-ozgurlesmenin-cekiciligi-atypicala-veda",
-      "id": "w109"
+      "id": "w109",
+      "titleEn": "The allure of freedom in abstract realities: Farewell to Atypical"
     },
     {
       "title": "Hüzünlü prenses Olivia Rodrigo’nun melankolik albümü: Sen de bizdensin Olivia",
@@ -5023,7 +5243,8 @@
       "role": "",
       "lang": "tr",
       "slug": "huzunlu-prenses-olivia-rodrigonun-melankolik-albumu-sen-de-bizdensin",
-      "id": "w110"
+      "id": "w110",
+      "titleEn": "Sad princess Olivia Rodrigo’s melancholy album: You’re one of us, Olivia"
     },
     {
       "title": "Radikal bir prensesin kraliçeliğe yükselişi: Miley Cyrus’un sıra dışı kariyeri",
@@ -5043,7 +5264,8 @@
       "role": "",
       "lang": "tr",
       "slug": "radikal-bir-prensesin-kralicelige-yukselisi-miley-cyrusun-sira-disi",
-      "id": "w111"
+      "id": "w111",
+      "titleEn": "A radical princess’s rise to queen: Miley Cyrus’s extraordinary career"
     },
     {
       "title": "Karanlıklar içinde kaybolan bir dünya: Shadow and Bone incelemesi",
@@ -5065,7 +5287,8 @@
       "role": "",
       "lang": "tr",
       "slug": "karanliklar-icinde-kaybolan-bir-dunya-shadow-and-bone-incelemesi",
-      "id": "w112"
+      "id": "w112",
+      "titleEn": "A world lost in darkness: Shadow and Bone review"
     },
     {
       "title": "İflah olmaz romantiklerin gizli hazinesi: Güney Kore dizileri",
@@ -5086,7 +5309,8 @@
       "role": "",
       "lang": "tr",
       "slug": "iflah-olmaz-romantiklerin-gizli-hazinesi-guney-kore-dizileri",
-      "id": "w113"
+      "id": "w113",
+      "titleEn": "The hidden treasure of hopeless romantics: South Korean dramas"
     },
     {
       "title": "Aposto",
@@ -5126,7 +5350,8 @@
       "featured": false,
       "lang": "tr",
       "slug": "arabeskin-kiyisinda",
-      "id": "w204"
+      "id": "w204",
+      "titleEn": "On the edge of arabesk"
     },
     {
       "title": "Sanat Tatile Çıktı",
@@ -5146,7 +5371,8 @@
       "featured": false,
       "lang": "tr",
       "slug": "sanat-tatile-cikti",
-      "id": "w205"
+      "id": "w205",
+      "titleEn": "Art goes on holiday"
     },
     {
       "title": "Adalarda Sanat: Sürgün Kayıkları",
@@ -5166,7 +5392,8 @@
       "featured": false,
       "lang": "tr",
       "slug": "adalarda-sanat-surgun-kayiklari",
-      "id": "w206"
+      "id": "w206",
+      "titleEn": "Art on the Islands: Boats of exile"
     },
     {
       "title": "Melike Şahin on 'Merhem'",
@@ -5553,7 +5780,8 @@
       "description": "",
       "role": "",
       "slug": "bir-ses-duydum-medyascope-deprem-belgesel-uclemesi-1-6-subat-2023-saat",
-      "id": "w226"
+      "id": "w226",
+      "titleEn": "I heard a voice | Medyascope earthquake documentary trilogy (1) | 6 February 2023, 4:17 am"
     },
     {
       "title": "Bağ bozumunun eşlikçisi Bozcaada Caz Festivali, cazın evrenselliğini kutluyor",
@@ -5578,7 +5806,8 @@
       "description": "",
       "role": "",
       "slug": "bag-bozumunun-eslikcisi-bozcaada-caz-festivali-cazin-evrenselligini",
-      "id": "w227"
+      "id": "w227",
+      "titleEn": "Bozcaada Jazz Festival, companion to the grape harvest, celebrates the universality of jazz"
     },
     {
       "title": "The 17th Istanbul Biennial | The city as a fertile ground for co-creation and collaboration",
@@ -5626,7 +5855,8 @@
       "description": "",
       "role": "",
       "slug": "kostumler-sarkilar-partiler-koln-karnavali-basladi",
-      "id": "w229"
+      "id": "w229",
+      "titleEn": "Costumes, songs, parties: The Cologne Carnival has begun"
     },
     {
       "title": "Tekfen Philharmonic takes the stage with Roby Lakatos",
@@ -5674,7 +5904,8 @@
       "description": "",
       "role": "",
       "slug": "secim-2023-secim-gunu-yapmaniz-gerekenleri-biliyor-musunuz",
-      "id": "w231"
+      "id": "w231",
+      "titleEn": "Election 2023 | Do you know what to do on election day?"
     },
     {
       "title": "Su krizi kapıda mı?",
@@ -5698,7 +5929,8 @@
       "description": "",
       "role": "",
       "slug": "su-krizi-kapida-mi",
-      "id": "w232"
+      "id": "w232",
+      "titleEn": "Is a water crisis looming?"
     },
     {
       "title": "Seçim 2023 | Geçerli oylar nasıl hesaplanacak?",
@@ -5722,7 +5954,8 @@
       "description": "",
       "role": "",
       "slug": "secim-2023-gecerli-oylar-nasil-hesaplanacak",
-      "id": "w233"
+      "id": "w233",
+      "titleEn": "Election 2023 | How will valid votes be counted?"
     },
     {
       "title": "Twitter'a kullanım limiti geldi, şimdi ne olacak?",
@@ -5746,7 +5979,8 @@
       "description": "",
       "role": "",
       "slug": "twitter-a-kullanim-limiti-geldi-simdi-ne-olacak",
-      "id": "w234"
+      "id": "w234",
+      "titleEn": "Twitter introduces usage limits: What happens now?"
     },
     {
       "title": "Peynir, ekmek ve Anadolu ezgileri: Nedim Hazar Bora, Almanya Türküleri'ni anlatıyor",
@@ -5770,7 +6004,8 @@
       "description": "",
       "role": "",
       "slug": "peynir-ekmek-ve-anadolu-ezgileri-nedim-hazar-bora-almanya-turkuleri-ni",
-      "id": "w235"
+      "id": "w235",
+      "titleEn": "Cheese, bread and Anatolian melodies: Nedim Hazar Bora on Almanya Türküleri"
     },
     {
       "title": "PODCAST | Bugün Ne Oldu? (11 Ocak 2024): Özcan Deniz: \"Kızıl Goncalar, kariyerimin en ahlaklı işi\"",
@@ -5794,7 +6029,8 @@
       "description": "",
       "role": "",
       "slug": "podcast-bugun-ne-oldu-11-ocak-2024-ozcan-deniz-kizil-goncalar",
-      "id": "w236"
+      "id": "w236",
+      "titleEn": "PODCAST | Bugün Ne Oldu? (11 January 2024): Özcan Deniz: “Kızıl Goncalar is the most ethical work of my career”"
     },
     {
       "title": "Sesli Ekonomi · Gümrük Birliği tıkandı",
@@ -5819,7 +6055,8 @@
       "description": "",
       "role": "",
       "slug": "sesli-ekonomi-gumruk-birligi-tikandi",
-      "id": "w237"
+      "id": "w237",
+      "titleEn": "Sesli Ekonomi · The Customs Union has stalled"
     },
     {
       "title": "Kılıçdaroğlu Çanakkale'de söz verdi: \"İktidar olacağız\"",
@@ -5844,7 +6081,8 @@
       "description": "",
       "role": "",
       "slug": "kilicdaroglu-canakkale-de-soz-verdi-iktidar-olacagiz",
-      "id": "w238"
+      "id": "w238",
+      "titleEn": "Kılıçdaroğlu makes a promise in Çanakkale: “We will come to power”"
     },
     {
       "id": "wo-kafa-plus",

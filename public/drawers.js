@@ -35,10 +35,12 @@
     play: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`,
   };
 
-  // Selected: starred works; the agreed best-work order first, then newest
+  // Selected: the ordered list from admin (home.selected, work ids); without it, the old rule (starred works, agreed order first)
   const BEST = ['zirve-icinde-zirve', 'kaotik-hisler', 'kaliplarin-disinda', 'deprem-belgesel', 'almanyada-afd', 'sesli-ekonomi-ve-cnbc', 'derin-duygulara', 'eski-carsi', 'secim-101', 'muzik-kafasi-eylul', 'kokleri-tanidik', 'medyascope-english'];
   const rank = w => { const i = BEST.findIndex(p => w.slug.startsWith(p)); return i < 0 ? 99 : i; };
-  const best = works.filter(w => cover(w) && (w.featured || rank(w) < 99) && !/bozcaada/.test(w.slug)).sort((a, b) => rank(a) - rank(b) || byDate(a, b)).slice(0, 12);
+  const byId = new Map(works.map(w => [w.id, w]));
+  const best = Array.isArray(d.home?.selected) ? d.home.selected.map(id => byId.get(id)).filter(Boolean)
+    : works.filter(w => cover(w) && (w.featured || rank(w) < 99) && !/bozcaada/.test(w.slug)).sort((a, b) => rank(a) - rank(b) || byDate(a, b)).slice(0, 12);
   const inSel = new Set(best.map(w => w.slug));
   // a format drawer skips what Selected already shows (they stay in See all); starred first, then newest
   const pick = (k, max) => {

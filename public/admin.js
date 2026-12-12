@@ -69,20 +69,20 @@ async function boot() {
   D = await api('');
   $('#fc').innerHTML = '<option value="">Tüm kategoriler</option>' + D.categories.map(c => `<option value="${c.id}">${esc(c.name)} (${c.group})</option>`).join('');
   $('#fo').innerHTML = '<option value="">Tüm kurumlar</option>' + [...new Set(D.works.map(w => w.outlet))].sort().map(o => `<option>${esc(o)}</option>`).join('');
-  renderWorks(); renderCats(); renderHome(); renderSite();
+  renderWorks(); renderCats(); renderHome(); renderSel(); renderSite();
 }
 
 // ---------- işler ----------
 function renderWorks() {
   const q = $('#q').value.toLocaleLowerCase('tr'), c = $('#fc').value, o = $('#fo').value, f = $('#ff').checked;
   const cm = Object.fromEntries(D.categories.map(x => [x.id, x]));
-  const rows = D.works.filter(w => (!q || (w.title + ' ' + w.outlet).toLocaleLowerCase('tr').includes(q)) && (!c || w.categories.includes(c)) && (!o || w.outlet === o) && (!f || w.featured));
+  const rows = D.works.filter(w => (!q || (w.title + ' ' + w.outlet).toLocaleLowerCase('tr').includes(q)) && (!c || w.categories.includes(c)) && (!o || w.outlet === o) && (!f || inSel(w.id)));
   $('#cnt').textContent = `${rows.length} / ${D.works.length}`;
   const fmt = D.categories.filter(x => x.group === 'format');
-  $('#stats').innerHTML = `<div><b>${D.works.length}</b><span class="label">iş</span></div><div><b>${new Set(D.works.map(w => w.outlet)).size}</b><span class="label">kurum</span></div><div><b>${D.works.filter(w => w.featured).length}</b><span class="label">öne çıkan</span></div>` +
+  $('#stats').innerHTML = `<div><b>${D.works.length}</b><span class="label">iş</span></div><div><b>${new Set(D.works.map(w => w.outlet)).size}</b><span class="label">kurum</span></div><div><b>${sel().length}</b><span class="label">Selected</span></div>` +
     fmt.map(x => `<div><b>${D.works.filter(w => w.categories.includes(x.id)).length}</b><span class="label">${esc(x.name)}</span></div>`).join('');
   $('#rows').innerHTML = rows.map(w => `<tr class="row" data-id="${w.id}">
-    <td><button class="star ${w.featured ? 'on' : ''}" data-star="${w.id}" title="Seçilmiş işlere ekle">★</button></td>
+    <td><button class="star ${inSel(w.id) ? 'on' : ''}" data-star="${w.id}" title="Selected'a ekle / çıkar">★</button></td>
     <td class="label" style="white-space:nowrap">${esc(w.date || '—')}</td><td>${esc(w.title)}${w.draft ? ' <span class="label" style="color:#C8102E">· taslak</span>' : ''}${w.embed ? ` <span class="label">· ${w.embed.type}</span>` : ''}</td><td>${esc(w.outlet)}</td>
     <td class="tags">${w.categories.map(id => cm[id] ? `<span>${esc(cm[id].name)}</span>` : '').join('')}</td></tr>`).join('');
 }
@@ -91,9 +91,7 @@ $('#rows').addEventListener('click', async e => {
   const s = e.target.closest('[data-star]');
   if (s) {
     e.stopPropagation();
-    const w = D.works.find(x => x.id === s.dataset.star);
-    w.featured = !w.featured; await api('/works/' + w.id, 'PUT', { featured: w.featured });
-    renderWorks(); toast(w.featured ? 'Seçilmiş işlere eklendi' : 'Seçilmiş işlerden çıkarıldı'); return;
+    await toggleSel(s.dataset.star); return;
   }
   const tr = e.target.closest('tr.row'); if (tr) openWork(D.works.find(w => w.id === tr.dataset.id));
 });
@@ -147,7 +145,7 @@ function openWork(w) {
     <div class="preview" id="pv"></div>
     <div class="f"><span class="label">Spot</span><textarea name="excerpt" rows="2" placeholder="Tek cümle: bu iş ne?">${esc(v.excerpt)}</textarea><span class="hint">Kartlarda ve iş sayfasının başında görünür. Tarih ve sayı numarasını yazmaya gerek yok; künyede zaten var.</span></div>
     <div class="f"><span class="label">Detay</span><textarea name="description" rows="7" placeholder="Tam başlık, aynı sayıdaki diğer yazılar, kişiler hakkında kısa not, rol…">${esc(v.description)}</textarea><span class="hint">Spotta yazanı tekrar etmeyin; spottan sonra okunur. Paragrafları boş satırla ayırın.</span></div>
-    <label class="label"><input type="checkbox" name="featured" ${v.featured ? 'checked' : ''}> Ana sayfada "Seçilmiş işler"de göster</label>
+    <label class="label"><input type="checkbox" name="insel" ${w && inSel(w.id) ? 'checked' : ''}> Ana sayfada Selected'da göster (sırası Ana sayfa sekmesinden)</label>
     <label class="label"><input type="checkbox" name="draft" ${v.draft ? 'checked' : ''}> Taslak (sitede hiçbir yerde gösterme)</label>`;
   const pv = () => {
     const f = new FormData($('#wf')), e = parseEmbed(f.get('embed')), img = f.get('image');
@@ -198,13 +196,14 @@ $('#save').onclick = async () => {
   const body = {
     title: f.get('title').trim(), titleEn: f.get('titleEn').trim(), outlet: f.get('outlet').trim(), date: f.get('date') || current?.date || '', role: f.get('role').trim(),
     lang: f.get('lang'), url: f.get('url').trim(), image: f.get('image').trim(), excerpt: f.get('excerpt').trim(),
-    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, cardTitle: f.get('cardTitle').trim(), categories: f.getAll('cat'), featured: !!f.get('featured'), draft: !!f.get('draft'), embed: parseEmbed(f.get('embed')), embeds: f.get('embeds').split('\n').map(x => parseEmbed(x.trim())).filter(Boolean),
+    description: f.get('description').trim(), issue: f.get('issue').trim() ? Number(f.get('issue').trim()) || f.get('issue').trim() : undefined, cardTitle: f.get('cardTitle').trim(), categories: f.getAll('cat'), draft: !!f.get('draft'), embed: parseEmbed(f.get('embed')), embeds: f.get('embeds').split('\n').map(x => parseEmbed(x.trim())).filter(Boolean),
   };
   if (!body.image && body.embed?.type === 'youtube') body.image = `https://i.ytimg.com/vi/${body.embed.id}/hqdefault.jpg`;
   try {
     if (current) Object.assign(current, await api('/works/' + current.id, 'PUT', body));
     else { const w = await api('/works', 'POST', body); D.works.unshift(w); current = w; }
     D.works.sort((a, b) => (b.date || '0').localeCompare(a.date || '0'));
+    if (!!f.get('insel') !== inSel(current.id)) await toggleSel(current.id, true);
     renderWorks(); $('#drawer').classList.remove('on'); toast('Kaydedildi');
   } catch (e) { toast('Hata: ' + e.message); }
 };
@@ -287,6 +286,48 @@ function collectHome() {
 }
 $('#theme').addEventListener('change', () => { collectHome(); renderHome(); });
 $('#savehome').onclick = async () => { collectHome(); D.home = await api('/home', 'PUT', D.home); renderHome(); toast('Ana sayfa kaydedildi'); };
+
+// ---------- Selected (home.selected: iş id'leri, sitedeki sırayla) ----------
+const sel = () => (D.home.selected = (D.home.selected || []).filter(id => D.works.some(w => w.id === id)));
+const inSel = id => (D.home.selected || []).includes(id);
+const thumb = w => { const u = w.image || (w.embed?.type === 'youtube' ? `https://i.ytimg.com/vi/${w.embed.id}/hqdefault.jpg` : ''); return u ? `<img src="${esc(u.startsWith('uploads/') ? `img?u=${encodeURIComponent(u)}&w=200` : u)}" alt="" loading="lazy">` : '<span class="ni"></span>'; };
+async function saveSel(msg) {
+  const before = JSON.stringify(D.home.selected);
+  try { D.home = await api('/home', 'PUT', { ...D.home, selected: sel() }); toast(msg); }
+  catch (e) { toast('Kaydedilemedi: ' + e.message); }
+  renderSel(); renderWorks();
+}
+async function toggleSel(id, quiet) {
+  const L = sel(), i = L.indexOf(id), w = D.works.find(x => x.id === id);
+  if (i < 0) L.push(id); else L.splice(i, 1);
+  await saveSel(quiet ? 'Kaydedildi' : i < 0 ? `Selected'a eklendi (${L.length}. sırada)` : "Selected'dan çıkarıldı");
+}
+function renderSel() {
+  const L = sel();
+  $('#sel').innerHTML = L.length ? L.map((id, i) => { const w = D.works.find(x => x.id === id); return `<div class="srow" data-id="${esc(id)}">
+    <span class="n">${i + 1}</span>${thumb(w)}<span class="t"><b>${esc(w.title)}</b><span class="label">${esc(w.outlet)}${w.date ? ' · ' + esc(w.date) : ''}${w.draft ? ' · taslak, sitede görünmez' : ''}</span></span>
+    <span class="act"><button data-m="-1" title="Öne al" ${i ? '' : 'disabled'}>↑</button><button data-m="1" title="Arkaya al" ${i < L.length - 1 ? '' : 'disabled'}>↓</button><button data-x title="Çıkar">×</button></span></div>`; }).join('')
+    : '<p class="label" style="opacity:.6">Liste boş: Selected çekmecesi görünmez.</p>';
+}
+$('#sel').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const L = sel(), i = L.indexOf(b.closest('.srow').dataset.id);
+  if (b.dataset.x !== undefined) { L.splice(i, 1); return saveSel("Selected'dan çıkarıldı"); }
+  const j = i + +b.dataset.m; if (j < 0 || j >= L.length) return;
+  [L[i], L[j]] = [L[j], L[i]]; saveSel('Sıra kaydedildi');
+});
+$('#seladd').addEventListener('input', () => {
+  const q = $('#seladd').value.trim().toLocaleLowerCase('tr');
+  const r = q.length < 2 ? [] : D.works.filter(w => !inSel(w.id) && `${w.title} ${w.titleEn || ''} ${w.outlet}`.toLocaleLowerCase('tr').includes(q)).slice(0, 8);
+  $('#selres').innerHTML = r.map(w => `<button data-add="${esc(w.id)}">${esc(w.title)} <span class="label">· ${esc(w.outlet)}${w.date ? ' · ' + esc(w.date) : ''}</span></button>`).join('');
+  $('#selres').classList.toggle('on', r.length > 0);
+});
+$('#selres').addEventListener('click', async e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  $('#seladd').value = ''; $('#selres').classList.remove('on');
+  await toggleSel(b.dataset.add);
+});
+document.addEventListener('click', e => { if (!e.target.closest('.selbox')) $('#selres').classList.remove('on'); });
 
 // ---------- site ----------
 function renderSite() {
