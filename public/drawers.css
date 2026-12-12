@@ -136,6 +136,8 @@
   .aw .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); opacity: 1; }
   .aw .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 40px 22px; }
   .aw .none { font-size: 20px; opacity: .7; }
+  /* Selected: an Instagram post takes the same size and top line as the picture cards */
+  .sel .card.post { width: min(24vw, calc((100vh - 300px) * .8)); } .sel .card.post .im.igb { height: auto; aspect-ratio: 4 / 5; }
   .aw .card.post, .dt .more .card.post { width: auto; } .aw .card.post .im.igb, .dt .more .card.post .im.igb { height: auto; aspect-ratio: 4 / 5; }
 
   /* ---------- mobile: stacked drawers, native scroll ---------- */
@@ -173,6 +175,7 @@
     .dt .more { padding: 0 20px 40px; }
     .dt .more .rw { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .card.post { width: 82vw; } .card.post .im.igb { height: calc(82vw * 1.25 + 58px); }
+    .sel .card.post { width: 72vw; } .sel .card.post .im.igb { height: auto; aspect-ratio: 4 / 5; }
     .aw .grid > * { min-width: 0; }
     .aw { padding: 20px; } .aw .ah { flex-direction: column; align-items: stretch; } .aw .q { width: 100%; }
     .aw .grid { grid-template-columns: repeat(2, 1fr); gap: 26px 14px; } .aw .card h3 { font-size: 15px; }
