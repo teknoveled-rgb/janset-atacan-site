@@ -82,7 +82,7 @@
   const [first, ...rest] = site.name.split(' ');
   st.innerHTML = `<div class="dr hero open">
       <div class="sp"><span class="ar">${I.right}</span><span class="lb">${esc(site.name)}</span></div>
-      <div class="bd"><div class="tx"><nav><a href="work" data-go="work">Work</a><a href="#about" data-about>About</a><a href="#contact" data-contact>Contact</a></nav><h1><span class="ln"><span>${esc(first)}</span></span><span class="ln"><span>${esc(rest.join(' '))}</span></span></h1>
+      <div class="bd"><div class="tx"><nav><a href="work" data-go="work">All work</a><a href="#about" data-about>About</a><a href="#contact" data-contact>Contact</a></nav><h1><span class="ln"><span>${esc(first)}</span></span><span class="ln"><span>${esc(rest.join(' '))}</span></span></h1>
         <div class="meta"><div class="up" lang="en"><div>${esc(site.title)}</div><div>${esc(site.location)}</div></div><p>${esc(site.intro)}</p></div></div>
         <div class="ph"><img src="assets/janset-hero.jpg" alt="${esc(site.name)}" decoding="async" fetchpriority="high"></div></div></div>` +
     DR.map(g => `<div class="dr fmt ${g.k === 'sel' ? 'sel' : ''} ${g.k === 'sosyal' ? 'feed' : ''}">
@@ -138,9 +138,9 @@
       : ig(w) && !w.image ? `<iframe class="ig" src="${esc(igSrc(ig(w), 1))}" title="Instagram post" scrolling="no" allowtransparency="true" frameborder="0"></iframe>`
       : cover(w) ? `<img src="${esc(im(w, 1800))}" alt="">` : '';
     const fm = (w.categories || []).filter(c => FMT[c]).map(c => FMT[c]).join(', ');
-    const orig = w.titleEn && w.titleEn !== w.title ? w.title : '';
+    const orig = w.title; // every work shows its title as published
     const more = g ? g.list.filter(x => x.slug !== slug).slice(0, 4) : [];
-    PN.innerHTML = bar(g ? g.v : 'Work', list.length > 1) + `
+    PN.innerHTML = bar(g ? g.v : 'All work', list.length > 1) + `
       <div class="art"><div class="md">${media}${extra}</div>
         <div class="tx"><div class="k up">${kline(w)}</div>
           <h2>${h}</h2>
@@ -169,7 +169,7 @@
     const fresh = !PN.querySelector('.aw');
     allState.slug = c ? slug : '';
     if (fresh) allState.q = '';
-    PN.innerHTML = bar('Work', false) + `<div class="aw">
+    PN.innerHTML = bar('All work', false) + `<div class="aw">
       <div class="ah"><div><h2>${esc(c ? c.name : 'All work')}</h2>${c?.description ? `<p>${esc(c.description)}</p>` : ''}</div>
         <input class="q" type="search" placeholder="Search" value="${esc(allState.q)}" aria-label="Search work"></div>
       <div class="chips">${chip(null, !c)}${formats.map(f => chip(f, c?.id === f.id)).join('')}</div>
