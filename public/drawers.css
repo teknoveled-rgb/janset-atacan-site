@@ -138,6 +138,9 @@
   .aw .none { font-size: 20px; opacity: .7; }
   /* Selected: an Instagram post takes the same size and top line as the picture cards */
   .sel .card.post { width: min(24vw, calc((100vh - 300px) * .8)); } .sel .card.post .im.igb { height: auto; aspect-ratio: 4 / 5; }
+  /* in a 4:5 box the post's own picture fills the box: Instagram's 54px account bar is moved out of view above it */
+  .sel .card.post .im.igb, .aw .card.post .im.igb, .dt .more .card.post .im.igb { position: relative; }
+  .sel .card.post .igb iframe, .aw .card.post .igb iframe, .dt .more .card.post .igb iframe { position: absolute; left: 0; top: -54px; height: calc(100% + 260px); }
   .aw .card.post, .dt .more .card.post { width: auto; } .aw .card.post .im.igb, .dt .more .card.post .im.igb { height: auto; aspect-ratio: 4 / 5; }
 
   /* ---------- mobile: stacked drawers, native scroll ---------- */
